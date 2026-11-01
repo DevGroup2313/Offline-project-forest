@@ -4,19 +4,21 @@ without the author's written permission. Every distributed copy carries a build 
 
 # The Offline Project: the master demonstration, as a website
 
-**Built on 1 November 2026** from Carpe Diem 1080, The Forge 656 (9s88), Ingenium 6.9.2 and Inkwell 7.52.
+**Built on 1 November 2026** from Carpe Diem 1080, The Forge 656 (9s88), Ingenium 6.9.3 and Inkwell 7.52.
 
 This repository is the website itself. Its top level is the site of four apps; `without-inkwell/` is the site of three
 (Carpe Diem, The Forge and Ingenium). Each opens with the master seal; each of its seals opens that app's live
 demonstration in the page. Every app runs on the visitor's own device, and nothing a visitor makes leaves it.
+`the-forge-demo/` is the Forge's demonstration on its own, outside the master demonstration.
 
 ## What each room carries
 
-- **Carpe Diem 1080, the Committee demo.** It is sealed: it opens only with the access code the author gives to each
-  committee.
-- **The Forge 656, its demonstration.** It carries Carpe Diem's Public sample alone, makes no app and no install
-  package, keeps its storage under a name of its own, and carries no signature of the author's.
-- **Ingenium 6.9.2, its demo edition.** It has no Lector page, no app of the author's carried inside it, and no Ingenium
+- **Carpe Diem 1080, the Public sample.**
+- **The Forge 656, its demonstration.** In the site of four apps it carries Carpe Diem's Public sample, its own page,
+  Inkwell and Ingenium's demo edition to work on; in the site of three, all but Inkwell; on its own
+  (`the-forge-demo/`), Carpe Diem's Public sample and its own page. It makes no app and no install package, keeps its
+  storage under a name of its own, and carries no signature of the author's.
+- **Ingenium 6.9.3, its demo edition.** It has no Lector page, no app of the author's carried inside it, and no Ingenium
   of its own to package.
 - **Inkwell 7.52.** Its word lists, citation styles and PDF reader are in `apps/vendor/`.
 
@@ -25,6 +27,13 @@ demonstration in the page. Every app runs on the visitor's own device, and nothi
 Settings, Pages, Build and deployment: Source "Deploy from a branch"; Branch `claude/magical-darwin-ppq4pn`, folder
 `/ (root)`; Save. The address GitHub then shows serves the site of four apps, and the same address with
 `without-inkwell/` the site of three. The `.nojekyll` file makes GitHub serve the files exactly as they are.
+
+## Its icon
+
+The shield of the master seal, with the gold book, as the site's own crest draws it: on nothing in the browser's tab,
+bookmarks and an installed app that keeps its icon's shape; on a white square where a device asks for a square it fills
+itself (the iPhone's and iPad's home screen, Android). When the page is dark (Night chosen, or Auto with the device
+dark), the tab's icon is the shield by night.
 
 ## Installing it
 
