@@ -21,13 +21,22 @@ WHAT I WANT
   at the same level of quality as my other apps.
 - Fully translated to French and Haitian Creole, done the way Carpe Diem's French was done and verified so nothing is
   left untranslated or wrong (my parents are native French speakers).
-- I disliked the first seal (a lantern) and its forest-green colours, and asked for new name and seal choices.
+- I disliked the first seal (a lantern) and its forest-green colours ("super basic compared to the rest of my other
+  apps"), and asked for new name and seal choices. No green. The seals must match the richness of Carpe Diem's.
+- I want a REAL app like my other apps: the Python wrap (pywebview), its icon on my devices, installed and
+  uninstalled as an app on all my devices (Mac, Windows, Fire tablet, iPhone/iPad), not an HTML file.
 
 STATE (see lucerna/README.md and the stage list below)
 - Stage 1 shipped: the working app (provisional name, seal and colours), smoke test 73/73 passing
   (tests/t_smoke.js, every outside answer mocked by tests/mock.js), index.html works by double-click (vendor data
   embedded, gzip+base64, unpacked by LV.res in src/core.js).
-- Next: Stage 2 (name, seal and colour choices for me to pick), Stage 3 (French + Haitian Creole, Carpe Diem's way:
+- Stage 2 shipped: six choices of name + seal + colours in lucerna/concepts/ (index.html, concepts.png), drawn by
+  lucerna/tools/seal_engine.py (lit SVG: carved Cinzel Black letters, enamel rim, bevelled gold) with
+  emblems.py/emblems2.py, from tools/make_concepts.py. WAITING FOR MY CHOICE (a number, or a mix).
+- Stage 2b (real apps, in progress): Mac (pywebview, universal2, port 42071), Windows (installer + uninstaller),
+  Fire tablet APK, iPhone/iPad unsigned IPA (The Forge's recipe from DevGroup2313/the-forge-ios, installed with
+  Sideloadly), each built by GitHub Actions onto the Releases page, as Carpe-Diem-Gift does.
+- Next: Stage 3 (French + Haitian Creole, Carpe Diem's way:
   English at the call site, dictionaries keyed by the English line, number/plural patterns, a translation layer for the
   shared English-only panels, a Playwright harvest that fails on any English left in FR/HT, a review sheet for native
   speakers), Stage 4 (apply my chosen identity), Stage 5 (devices, polish, a link from the website's hall).
@@ -52,7 +61,8 @@ THE FAMILY'S CONVENTIONS (keep them)
 | Stage | What | State |
 | --- | --- | --- |
 | 1 | The working app, smoke-tested, works by double-click | shipped |
-| 2 | New name, seal and colour choices | next |
+| 2 | New name, seal and colour choices | shipped, waiting for the owner's choice |
+| 2b | Real installable apps: Mac, Windows, Fire tablet, iPhone/iPad | in progress |
 | 3 | French and Haitian Creole, verified | to do |
 | 4 | Apply the chosen name, seal and colours | waits for the owner's choice |
 | 5 | Devices, polish, the website's hall | to do |
