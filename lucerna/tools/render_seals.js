@@ -5,7 +5,8 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const here = path.resolve(__dirname, '..');
 const b64 = f => fs.readFileSync(path.join(here, 'fonts', f)).toString('base64');
-const FONTS = `@font-face{font-family:'Lucerna Cinzel B';src:url(data:font/woff2;base64,${b64('cinzel-var.woff2')}) format('woff2');font-weight:400 900}
+const FONTS = `@font-face{font-family:'Lucerna Cinzel';src:url(data:font/woff2;base64,${b64('cinzel-600.woff2')}) format('woff2');font-weight:600}
+@font-face{font-family:'Lucerna Cinzel B';src:url(data:font/woff2;base64,${b64('cinzel-var.woff2')}) format('woff2');font-weight:400 900}
 @font-face{font-family:'Lucerna Cinzel Deco';src:url(data:font/woff2;base64,${b64('cinzeldeco-900.woff2')}) format('woff2');font-weight:900}
 @font-face{font-family:'Lucerna Cormorant';src:url(data:font/woff2;base64,${b64('cormorant-700.woff2')}) format('woff2');font-weight:700}`;
 (async () => {

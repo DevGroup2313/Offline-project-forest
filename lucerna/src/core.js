@@ -48,7 +48,17 @@ LV.debounce=function(f,ms){var t=0;return function(){var a=arguments,s=this;clea
 LV.copy=function(text){var done=function(){LV.toast(T("Copied.","Copié."));};
   try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text).then(done,fallback);}catch(e){}fallback();
   function fallback(){var t=LV.h("textarea",{style:{position:"fixed",opacity:"0"}});t.value=text;document.body.appendChild(t);t.select();try{document.execCommand("copy");done();}catch(e){}t.remove();}};
-LV.download=function(name,text,type){try{var b=new Blob([text],{type:type||"text/plain;charset=utf-8"}),a=LV.h("a",{href:URL.createObjectURL(b),download:name});
+/* inside the family's app shells a file is saved through the app: the Mac and Windows apps' Save dialog
+   (window.pywebview.api.save_file), the iPhone's and iPad's share sheet and the tablet's Save as (window.CarpeNative,
+   the family's bridge name); in a browser, by a download */
+LV.shell=function(){try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.save_file)return "desktop";if(window.CarpeNative&&window.CarpeNative.saveFile)return "mobile";}catch(e){}return "";};
+function b64utf8(text){var bytes=new TextEncoder().encode(String(text)),bin="";for(var i=0;i<bytes.length;i+=32768)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+32768));return btoa(bin);}
+LV.openUrl=function(u){u=LV.safeUrl(u);if(!u)return;try{if(window.pywebview&&window.pywebview.api&&window.pywebview.api.open_url){window.pywebview.api.open_url(u);return;}
+  if(window.CarpeNative&&window.CarpeNative.openUrl){window.CarpeNative.openUrl(u);return;}}catch(e){}window.open(u,"_blank","noopener");};
+LV.download=function(name,text,type){var sh=LV.shell();
+  if(sh){try{var b64=b64utf8(text),mime=type||"text/plain";if(sh==="desktop"){Promise.resolve(window.pywebview.api.save_file(name,mime,b64)).then(function(r){if(r&&r!=="cancelled"&&typeof r==="string")LV.toast(LV.T("Saved: ")+r);});}
+    else window.CarpeNative.saveFile(name,mime,b64);return;}catch(e){}}
+  try{var b=new Blob([text],{type:type||"text/plain;charset=utf-8"}),a=LV.h("a",{href:URL.createObjectURL(b),download:name});
   document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},1500);}catch(e){LV.toast(T("The file could not be made.","Le fichier n’a pas pu être créé."));}};
 
 /* ---------- words of a query ---------- */

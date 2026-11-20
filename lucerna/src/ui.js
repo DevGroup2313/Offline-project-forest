@@ -249,7 +249,7 @@ UI.paperId=function(x){return x.doi?"doi:"+x.doi:x.oaid?"oa:"+x.oaid:x.pmid?"pmi
 /* something kept, found in the library */
 UI.keptCard=function(r,q){var x=r.item,words=LV.words(q),lib=r.lib;
   var open=function(){if(x.kind==="paper"||x.paper){var pp=x.paper||x;UI.papers.set(UI.paperId(pp),pp);LV.go("paper",{id:UI.paperId(pp)});return;}
-    if(lib&&(x.html||x.text||x.plain))LV.go("read",{id:x.id});else if(x.url)window.open(x.url,"_blank","noopener");};
+    if(lib&&(x.html||x.text||x.plain))LV.go("read",{id:x.id});else if(x.url)LV.openUrl(x.url);};
   var ico={page:"📖",paper:"📄",book:"📚",file:"🗂",image:"🖼",link:"🔗",web:"🌐",news:"📰",qa:"💬",code:"⌨",place:"📍"}[x.kind]||"🔗";
   return h("article.res"+(lib?".kept":""),null,[h("div.src",null,[h("span.fav",{"aria-hidden":"true",text:ico}),h("span.host",{text:lib?(x.shelf?T("Shelf: ","Étagère : ")+x.shelf:T("In your library","Dans votre bibliothèque")):T("Seen before · ","Déjà vu · ")+(LV.host(x.url||"")||LV.search.srcName(x.src))})]),
     h("h3",null,h("a",{href:x.url||"#",on:{click:function(e){e.preventDefault();open();}}},LV.hl(x.title,words))),

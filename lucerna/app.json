@@ -1,0 +1,15 @@
+{
+  "_about": "Who this app is. tools/make_apps.py reads it to write the Mac, Windows, Fire tablet and iPhone/iPad projects and their build workflows, as the family's builders read theirs. Change the name here and run the tool again: every app follows.",
+  "name": "Lucerna",
+  "file_name": "lucerna",
+  "app_id": "com.yannieforest.lucerna",
+  "android_id": "com.yannie.lucerna",
+  "data_folder": "Lucerna",
+  "port": 42071,
+  "accent": "#1f6b52",
+  "background": "#f3f5f1",
+  "seal_1024": "icons/seal-1024.png",
+  "pass": 100,
+  "seal": "icons/seal-512.png",
+  "seal_night": "icons/seal-night-192.png"
+}

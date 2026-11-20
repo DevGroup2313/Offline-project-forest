@@ -33,9 +33,11 @@ STATE (see lucerna/README.md and the stage list below)
 - Stage 2 shipped: six choices of name + seal + colours in lucerna/concepts/ (index.html, concepts.png), drawn by
   lucerna/tools/seal_engine.py (lit SVG: carved Cinzel Black letters, enamel rim, bevelled gold) with
   emblems.py/emblems2.py, from tools/make_concepts.py. WAITING FOR MY CHOICE (a number, or a mix).
-- Stage 2b (real apps, in progress): Mac (pywebview, universal2, port 42071), Windows (installer + uninstaller),
-  Fire tablet APK, iPhone/iPad unsigned IPA (The Forge's recipe from DevGroup2313/the-forge-ios, installed with
-  Sideloadly), each built by GitHub Actions onto the Releases page, as Carpe-Diem-Gift does.
+- Stage 2b shipped (first CI runs to check): lucerna/app.json (name, ids, data folder, port 42071, build) +
+  lucerna/platforms/ (templates from Carpe-Diem-Gift and the-forge-ios) -> python3 lucerna/tools/make_apps.py writes
+  "lucerna/Mac project", "lucerna/Windows project", "lucerna/Fire tablet project", "lucerna/iphone-ipad" and
+  .github/workflows/lucerna-{mac,windows,apk,ios}.yml. Each workflow builds, opens/tests and publishes to Releases
+  (tags lucerna-mac, lucerna-windows, lucerna-apk, lucerna-ios). Rename = edit app.json + icons/seal-1024.png, rerun.
 - Next: Stage 3 (French + Haitian Creole, Carpe Diem's way:
   English at the call site, dictionaries keyed by the English line, number/plural patterns, a translation layer for the
   shared English-only panels, a Playwright harvest that fails on any English left in FR/HT, a review sheet for native
@@ -44,6 +46,7 @@ STATE (see lucerna/README.md and the stage list below)
 HOW IT IS BUILT AND TESTED
 - Sources in lucerna/src (core, answers, web, scholar, offline, search, ui, ui2, support, app, lucerna.css, sw.js).
 - python3 -I lucerna/tools/build.py  -> lucerna/index.html (one file) and lucerna/sw.js
+- python3 lucerna/tools/make_apps.py -> the four app projects and their workflows (run after build.py)
 - python3 -m http.server 8150 (in the repo folder), then
   node lucerna/tests/t_smoke.js http://127.0.0.1:8150/lucerna/index.html OUT_DIR
 - Seal: lucerna/tools/make_seal.py; icons: node lucerna/tools/make_icons.js.
@@ -62,7 +65,7 @@ THE FAMILY'S CONVENTIONS (keep them)
 | --- | --- | --- |
 | 1 | The working app, smoke-tested, works by double-click | shipped |
 | 2 | New name, seal and colour choices | shipped, waiting for the owner's choice |
-| 2b | Real installable apps: Mac, Windows, Fire tablet, iPhone/iPad | in progress |
+| 2b | Real installable apps: Mac, Windows, Fire tablet, iPhone/iPad | shipped; first builds running on GitHub |
 | 3 | French and Haitian Creole, verified | to do |
 | 4 | Apply the chosen name, seal and colours | waits for the owner's choice |
 | 5 | Devices, polish, the website's hall | to do |
