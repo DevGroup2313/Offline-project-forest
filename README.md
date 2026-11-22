@@ -22,6 +22,13 @@ demonstration in the page. Every app runs on the visitor's own device, and nothi
   of its own to package.
 - **Inkwell 7.52.** Its word lists, citation styles and PDF reader are in `apps/vendor/`.
 
+## Clavis, on its own address (22 November 2026)
+
+`clavis/` is Clavis's web app: its page (build 111), its offline keeper (sw.js), its manifest and its icons (the astrolabe, by day and by
+night, on Ivory where a square is filled). It is written by Clavis's own `tools/make_apps.py` (DevGroup2313/Clavis-Mac), never by hand.
+Opened at the site's address followed by `clavis/`, it installs as its own app (Safari, Share, Add to Home Screen; Chrome or Edge, Install)
+and opens with no connection. The hall's front page does not lead to it yet: Clavis's place in the hall's crest is still to be chosen.
+
 ## To put it online with GitHub Pages
 
 Settings, Pages, Build and deployment: Source "Deploy from a branch"; Branch `claude/magical-darwin-ppq4pn`, folder
