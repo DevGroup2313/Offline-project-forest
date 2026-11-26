@@ -4,8 +4,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f5f2ea",
- "theme_color": "#f5f2ea",
+ "background_color": "#fbfaf5",
+ "theme_color": "#fbfaf5",
  "description": "The Offline Project's search engine: the open web and the scholarly record online, everything you keep offline. No AI.",
  "categories": ["productivity", "education", "reference"],
  "icons": [
