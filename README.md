@@ -37,11 +37,13 @@ night, on Ivory where a square is filled). It is written by Clavis's own `tools/
 Opened at the site's address followed by `clavis/`, it installs as its own app (Safari, Share, Add to Home Screen; Chrome or Edge, Install)
 and opens with no connection. The hall's front page does not lead to it yet: Clavis's place in the hall's crest is still to be chosen.
 
-## To put it online with GitHub Pages
+## To put it online with GitHub Pages (the owner's choice, 27 December 2026)
 
 Settings, Pages, Build and deployment: Source "Deploy from a branch"; Branch `claude/magical-darwin-ppq4pn`, folder
-`/ (root)`; Save. The address GitHub then shows serves the site of four apps, and the same address with
-`without-inkwell/` the site of three. The `.nojekyll` file makes GitHub serve the files exactly as they are.
+`/ (root)`; Save. The `CNAME` file beside this one names the site's own address, theofflineproject.ink, so GitHub Pages serves
+the site there once the domain's DNS points to GitHub (its A records for the bare domain, and a CNAME record for www pointing to
+devgroup2313.github.io); then tick "Enforce HTTPS". The same address with `without-inkwell/` serves the site without Inkwell,
+and with `clavis/` Clavis's own web app. The `.nojekyll` file makes GitHub serve the files exactly as they are.
 
 ## Its icon
 
