@@ -4,7 +4,8 @@ without the author's written permission. Every distributed copy carries a build 
 
 # The Offline Project: the master demonstration, as a website
 
-**Built on 27 December 2026** from Carpe Diem 1080, The Forge 656 (9s88), Ingenium 8.91, Inkwell 7.55 and Clavis 212.
+**Built again on 27 December 2026 with every app's newest demonstration:** Carpe Diem 1093 (its Public sample), The Forge 673
+(9t05, its demonstration), Ingenium 8.94 (its demo edition), Inkwell 7.56 and Clavis 214. The hall itself is as it was.
 
 **The new page (27 December 2026).** The hall now opens on the research question, for doctoral committees and every other
 reader: the argument, the study, the instruments (the apps), the principles behind them, their demonstrations and the sources.
@@ -20,22 +21,27 @@ demonstration in the page. Every app runs on the visitor's own device, and nothi
 
 ## What each room carries
 
-- **Carpe Diem 1080, the Public sample.**
-- **The Forge 656, its demonstration.** In the site of four apps it carries Carpe Diem's Public sample, its own page,
-  Inkwell and Ingenium's demo edition to work on; in the site of three, all but Inkwell; on its own
-  (`the-forge-demo/`), Carpe Diem's Public sample and its own page. It makes no app and no install package, keeps its
+- **Carpe Diem 1093, the Public sample**, its newest. Carpe Diem's own edition is at 1117; its passes since 1093 were made for
+  the owner's edition alone, so no Public sample of them exists yet.
+- **The Forge 673, its demonstration.** In the site of five apps it carries Carpe Diem's Public sample, its own page,
+  Inkwell and Ingenium's demo edition to work on; in the site without Inkwell, all but Inkwell; on its own
+  (`the-forge-demo/`), Carpe Diem's Public sample and its own page. Carrying Ingenium's demo edition, it is larger than
+  one file of the host allows (about 122 MB; GitHub takes no file over 100 MB), so it travels in parts
+  (`apps/the-forge.part1.js` to `part18.js`): `apps/the-forge.html` joins them as it opens, and the app runs as it is. It makes no app and no install package, keeps its
   storage under a name of its own, and carries no signature of the author's.
-- **Ingenium 8.91, its demo edition.** It has no Lector page, no app of the author's carried inside it, and no Ingenium
+- **Ingenium 8.94, its demo edition.** It has no Lector page, no app of the author's carried inside it, and no Ingenium
   of its own to package.
-- **Inkwell 7.55.** Its word lists, citation styles and PDF reader are in `apps/vendor/`.
-- **Clavis 212.** The private search engine and browser, as Clavis-Mac publishes it, in a room of its own.
+- **Inkwell 7.56.** Its word lists, citation styles and PDF reader are in `apps/vendor/`. It carries its own Author Studio,
+  as each app's demonstration here carries its own; the Offline Project's own studio stays out of this public site.
+- **Clavis 214.** The private search engine and browser, as Clavis-Mac publishes it, in a room of its own.
 
 ## Clavis, on its own address (22 November 2026)
 
-`clavis/` is Clavis's web app: its page (build 111), its offline keeper (sw.js), its manifest and its icons (the astrolabe, by day and by
-night, on Ivory where a square is filled). It is written by Clavis's own `tools/make_apps.py` (DevGroup2313/Clavis-Mac), never by hand.
+`clavis/` is Clavis's web app: its page (build 214 since 27 December 2026), its offline keeper (sw.js), its manifest and its icons (the
+astrolabe, by day and by night, on Ivory where a square is filled). The page and its keeper are Clavis's own, as Clavis-Mac's
+`tools/build.py` writes them (`clavis.html`, here `index.html`, and `sw.js`), copied and never edited by hand.
 Opened at the site's address followed by `clavis/`, it installs as its own app (Safari, Share, Add to Home Screen; Chrome or Edge, Install)
-and opens with no connection. The hall's front page does not lead to it yet: Clavis's place in the hall's crest is still to be chosen.
+and opens with no connection. The hall opens Clavis in a room of its own; this address is Clavis on its own, to install.
 
 ## To put it online with GitHub Pages (the owner's choice, 27 December 2026)
 
