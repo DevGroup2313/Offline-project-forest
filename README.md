@@ -4,10 +4,17 @@ without the author's written permission. Every distributed copy carries a build 
 
 # The Offline Project: the master demonstration, as a website
 
-**Built on 1 November 2026** from Carpe Diem 1080, The Forge 656 (9s88), Ingenium 6.9.3 and Inkwell 7.52.
+**Built on 27 December 2026** from Carpe Diem 1080, The Forge 656 (9s88), Ingenium 8.91, Inkwell 7.55 and Clavis 212.
 
-This repository is the website itself. Its top level is the site of four apps; `without-inkwell/` is the site of three
-(Carpe Diem, The Forge and Ingenium). Each opens with the master seal; each of its seals opens that app's live
+**The new page (27 December 2026).** The hall now opens on the research question, for doctoral committees and every other
+reader: the argument, the study, the instruments (the apps), the principles behind them, their demonstrations and the sources.
+Author, the language (with a list of its own) and the light share one slim bar at the top; nothing moves by itself and nothing
+makes a sound; cards lie flat and pop out under the pointer, and keys stand raised. Every part has its own Day look and Night
+look. Clavis has a room of its own beside the four, and Phaistos stands beside Ingenium. The Author Studio is not in this
+public site: only the owner's own copies carry it.
+
+This repository is the website itself. Its top level is the site of five apps (Carpe Diem, The Forge, Ingenium, Inkwell and
+Clavis); `without-inkwell/` is the same site without Inkwell (Carpe Diem, The Forge, Ingenium and Clavis). Each opens with the master seal; each of its seals opens that app's live
 demonstration in the page. Every app runs on the visitor's own device, and nothing a visitor makes leaves it.
 `the-forge-demo/` is the Forge's demonstration on its own, outside the master demonstration.
 
@@ -18,9 +25,10 @@ demonstration in the page. Every app runs on the visitor's own device, and nothi
   Inkwell and Ingenium's demo edition to work on; in the site of three, all but Inkwell; on its own
   (`the-forge-demo/`), Carpe Diem's Public sample and its own page. It makes no app and no install package, keeps its
   storage under a name of its own, and carries no signature of the author's.
-- **Ingenium 6.9.3, its demo edition.** It has no Lector page, no app of the author's carried inside it, and no Ingenium
+- **Ingenium 8.91, its demo edition.** It has no Lector page, no app of the author's carried inside it, and no Ingenium
   of its own to package.
-- **Inkwell 7.52.** Its word lists, citation styles and PDF reader are in `apps/vendor/`.
+- **Inkwell 7.55.** Its word lists, citation styles and PDF reader are in `apps/vendor/`.
+- **Clavis 212.** The private search engine and browser, as Clavis-Mac publishes it, in a room of its own.
 
 ## Clavis, on its own address (22 November 2026)
 
@@ -51,4 +59,5 @@ is kept the first time it is opened.
 ## How it is built
 
 `source/offline_project/master_demo/build_master_demo.py` in DevGroup2313/Ingenium-Mac-Mini, branch
-`claude/magical-darwin-ppq4pn`, with `--mode site`; its test is `t_site_656.js` beside it.
+`claude/tender-fermat-3f415n`, with `--mode site`. The page itself is made from `master_demo/site_src/` by
+`site_src/assemble.py`; the Author Studio stands between markers there and is left out of every public build.

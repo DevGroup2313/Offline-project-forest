@@ -4,9 +4,9 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f5f3f7",
- "theme_color": "#f5f3f7",
- "description": "Four apps that live on your own device.",
+ "background_color": "#f8f5ef",
+ "theme_color": "#f8f5ef",
+ "description": "A study of reading, attention and artificial intelligence, and the apps built as its instruments, each with its live demonstration.",
  "icons": [
   {
    "src": "assets/icons/shield-192.png",
