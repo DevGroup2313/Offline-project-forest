@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
+  NO LICENCE IS GRANTED. No copying, adaptation, redistribution, reverse
+  engineering or commercial use without the author's written permission.
+  See LICENCE.txt. Every distributed copy carries a build marker.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- the site opens with no connection; the network is used only by the parts of the carried apps that ask for it
+         (a link opened in the browser, an online source switched on) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- No adaptive icon, as Carpe Diem and Lucerna: the shield is drawn as it is, with nothing behind it. -->
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:theme="@style/Hall">
+        <activity android:name=".MainActivity" android:exported="true"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

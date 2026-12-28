@@ -1,0 +1,150 @@
+# THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
+# NO LICENCE IS GRANTED. See the-offline-project-app/LICENCE.txt.
+#
+# Builds "The Offline Project.app" on GitHub's own Mac, so nothing has to be built on your Mac. The app is UNIVERSAL: one
+# app for Intel Macs and Apple silicon Macs. It carries the site exactly as this repository publishes it (the hall and the
+# five apps), packed by the-offline-project-app/pack_site.py, and opens with no connection. It builds whenever the site or
+# the kit changes on the work branch, and by hand from the Actions tab ("Build The Offline Project for Mac", "Run workflow").
+# The result, The-Offline-Project-Mac.zip, is placed on the Releases page. Installing it is a copy: unzip, drag
+# The Offline Project to Applications. Uninstalling it is dragging it to the Bin.
+
+name: Build The Offline Project for Mac
+
+on:
+  push:
+    branches: ['claude/tender-fermat-3f415n']
+    paths:
+      - 'the-offline-project-app/**'
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'apps/**'
+      - 'assets/**'
+      - '.github/workflows/offline-project-mac.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: offline-project-mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      KIT: 'the-offline-project-app'
+    steps:
+      - name: Get the project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1, runs on Node.js 24
+
+      - name: Install Python 3.12 for Intel and Apple silicon
+        # python.org's own installer is "universal2": it carries both kinds of Mac code, which a universal app needs
+        run: |
+          curl -sSL --retry 4 -o "$RUNNER_TEMP/python.pkg" https://www.python.org/ftp/python/3.12.10/python-3.12.10-macos11.pkg
+          sudo installer -pkg "$RUNNER_TEMP/python.pkg" -target / > /dev/null
+          PY=/Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
+          "$PY" --version
+          "$PY" -m venv "$RUNNER_TEMP/venv"
+          echo "VPY=$RUNNER_TEMP/venv/bin/python" >> "$GITHUB_ENV"
+
+      - name: Install the build tools
+        run: |
+          "$VPY" -m pip install --quiet --upgrade pip
+          "$VPY" -m pip install --quiet pyinstaller pywebview
+          "$VPY" -m pip list | grep -i -E "pyinstaller|pywebview|pyobjc-core|bottle" || true
+
+      - name: Check every compiled part is universal
+        run: |
+          BAD=0
+          while IFS= read -r f; do
+            A=$(lipo -archs "$f" 2>/dev/null || echo "?")
+            case "$A" in *x86_64*arm64*|*arm64*x86_64*) ;; *) echo "NOT UNIVERSAL ($A): $f"; BAD=1 ;; esac
+          done < <(find "$RUNNER_TEMP/venv/lib" \( -name "*.so" -o -name "*.dylib" \))
+          if [ "$BAD" = 1 ]; then exit 1; fi
+          echo "Every compiled part carries Intel and Apple silicon code."
+
+      - name: Pack the site into the app
+        run: |
+          "$VPY" "$KIT/pack_site.py" . "$KIT/desktop/site"
+          echo "BUILD=$(grep -m1 '^Pass:' "$KIT/BUILD_INFO.txt" | tr -dc '0-9')" >> "$GITHUB_ENV"
+
+      - name: Build The Offline Project.app
+        env:
+          APP_TARGET_ARCH: universal2
+        run: |
+          cd "$KIT/desktop"
+          set -o pipefail
+          "$VPY" -m PyInstaller --noconfirm --clean mac.spec 2>&1 | tee "$RUNNER_TEMP/build-log.txt"
+          test -d "dist/The Offline Project.app"
+          echo "The app carries: $(lipo -archs "dist/The Offline Project.app/Contents/MacOS/TheOfflineProject")"
+          find "dist/The Offline Project.app" -path "*site/index.html" | head -n 2
+          du -sh "dist/The Offline Project.app"
+
+      - name: If the build failed, show why
+        if: failure()
+        run: tail -n 80 "$RUNNER_TEMP/build-log.txt" || echo "(no build log was written)"
+
+      - name: Open the app once, as Apple silicon and as Intel
+        # Starts the finished app for 40 seconds each way, checks its page server answers at the app's own address with
+        # the hall and with an app it carries, photographs the screen, and reads the app's own log. Intel runs on Rosetta.
+        run: |
+          cd "$KIT/desktop"
+          APP="dist/The Offline Project.app/Contents/MacOS/TheOfflineProject"
+          LOG="dist/The Offline Project.app/Contents/MacOS/offline_project_crash.log"
+          if ! arch -x86_64 /usr/bin/true 2>/dev/null; then softwareupdate --install-rosetta --agree-to-license > /dev/null 2>&1 || true; fi
+          mkdir -p "$RUNNER_TEMP/shots"
+          for MODE in arm64 x86_64; do
+            rm -f "$LOG" "$HOME/offline_project_crash.log"
+            arch -$MODE "$APP" > "$RUNNER_TEMP/run-$MODE.txt" 2>&1 &
+            PID=$!
+            CODE=000; T=0
+            while [ $T -lt 40 ]; do
+              sleep 2; T=$((T+2))
+              CODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 5 http://127.0.0.1:42093/index.html || true)
+              if [ "$CODE" = "200" ]; then break; fi
+            done
+            APPCODE=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 http://127.0.0.1:42093/apps/clavis.html || true)
+            echo "$MODE: the hall answered $CODE after $T seconds; Clavis answered $APPCODE"
+            if [ $T -lt 40 ]; then sleep $((40-T)); fi
+            screencapture -x "$RUNNER_TEMP/shots/mac-$MODE.png" 2>/dev/null || echo "no screenshot"
+            if kill -0 $PID 2>/dev/null; then echo "$MODE: still running after 40 seconds"; kill $PID; sleep 3; else echo "$MODE: EXITED EARLY"; cat "$RUNNER_TEMP/run-$MODE.txt"; exit 1; fi
+            if [ "$CODE" != "200" ] || [ "$APPCODE" != "200" ]; then echo "$MODE: the page server did not answer, so the window would be blank"; exit 1; fi
+            echo "--- what the app recorded ($MODE) ---"
+            cat "$LOG" 2>/dev/null || cat "$HOME/offline_project_crash.log" 2>/dev/null || echo "(nothing)"
+            if grep -q "Traceback" "$LOG" "$HOME/offline_project_crash.log" 2>/dev/null; then echo "$MODE: a fault was recorded"; exit 1; fi
+          done
+          rm -f "$LOG"
+
+      - name: Keep the screenshots with this run
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        with:
+          name: offline-project-mac-screenshots
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: warn
+
+      - name: Pack the app
+        run: |
+          cd "$KIT/desktop/dist"
+          ditto -c -k --sequesterRsrc --keepParent "The Offline Project.app" "$GITHUB_WORKSPACE/The-Offline-Project-Mac.zip"
+          ls -la "$GITHUB_WORKSPACE/The-Offline-Project-Mac.zip"
+
+      - name: Put the app on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG=the-offline-project-mac
+          DAY=$(date -u '+%-d %B %Y')
+          TITLE="The Offline Project ${BUILD} for Mac (${DAY})"
+          NOTES="The Offline Project for Mac, build ${BUILD}: the hall and the five apps it carries (Carpe Diem, The Forge, Ingenium, Inkwell and Clavis), opening with no connection. One app for Intel and Apple silicon Macs. Built $(date -u '+%d %B %Y, %H:%M UTC') from commit ${GITHUB_SHA:0:7}.
+          To install: download The-Offline-Project-Mac.zip below, open it, and drag The Offline Project to Applications. The first time only: right-click it, Open, Open (macOS asks because the app is not notarised by Apple). To uninstall, drag it to the Bin; what you made stays in ~/Library/Application Support/The Offline Project until you delete that folder too."
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "The-Offline-Project-Mac.zip" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+          else
+            gh release create "$TAG" "The-Offline-Project-Mac.zip" --target "$GITHUB_SHA" --title "$TITLE" --notes "$NOTES"
+          fi
+          echo "### Published The-Offline-Project-Mac.zip (build ${BUILD})" >> "$GITHUB_STEP_SUMMARY"

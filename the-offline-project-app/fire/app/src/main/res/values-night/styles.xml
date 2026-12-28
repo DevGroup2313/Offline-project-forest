@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED.
+     By Night the window behind the hall is the hall's own Night ground, and the page is told the tablet is dark, so the
+     hall's Auto look turns to Night with the tablet. -->
+<resources>
+    <style name="Hall" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">@color/hall_ground</item>
+        <item name="android:statusBarColor">@color/hall_ground</item>
+    </style>
+    <color name="hall_ground">#12101a</color>
+</resources>

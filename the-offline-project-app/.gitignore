@@ -1,0 +1,11 @@
+# made by each build, never kept: the site packed into each app, and the builds themselves
+desktop/site/
+desktop/build/
+desktop/dist/
+desktop/out/
+fire/app/src/main/assets/
+fire/app/build/
+fire/build/
+fire/.gradle/
+iphone-ipad/OfflineProject/www/
+__pycache__/

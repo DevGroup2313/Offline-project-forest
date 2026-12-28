@@ -1,0 +1,29 @@
+THE OFFLINE PROJECT
+Copyright (c) 2026 Yannie D. Forest. All rights reserved.
+
+===========================================================================
+NO LICENCE IS GRANTED
+===========================================================================
+
+This software and everything in it is the exclusive property of the author.
+Possession of a copy grants you no rights in it beyond reading it and running
+it yourself on your own device.
+
+You may NOT, without the author's prior express written permission:
+
+  - copy, reproduce or redistribute this file or any part of it
+  - publish or host it, in whole or in part, publicly or privately
+  - adapt, modify, translate or build upon it
+  - reverse engineer it, or extract any component of it for reuse
+  - incorporate any part of it into another work, product or service
+  - use it, or anything derived from it, for any commercial purpose
+  - train, fine tune or evaluate any machine learning system on it
+
+This applies equally to the source code and to the WRITTEN AND DESIGNED WORK
+it carries: the hall and its prose, the apps it carries and their prose, the
+visual design, and the seals, crests and their inscriptions. Each of these is
+an authored work in its own right and is protected independently of the code.
+
+The parts it carries under their own licences keep them: the fonts Cinzel,
+Cormorant and Gelasio (SIL Open Font Licence, fonts/OFL.txt), and the parts
+each carried app names in its own notices.

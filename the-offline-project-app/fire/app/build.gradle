@@ -1,0 +1,53 @@
+/*
+   THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
+   NO LICENCE IS GRANTED. See LICENCE.txt.
+*/
+apply plugin: 'com.android.application'
+
+// THE KEY. Android installs a new APK over the old one only when both are signed by the same key. No key is kept in this
+// public repository's files. The workflow gives the build a key through the environment: the owner's permanent key when
+// the repository's secrets OFFLINE_PROJECT_KEYSTORE_B64 and OFFLINE_PROJECT_KEYSTORE_PASSWORD are set, otherwise a test
+// key made for that one build (the APK's name then says TESTKEY, and a later build installs only after this one is removed).
+def ksPath = System.getenv('OP_KEYSTORE')
+def ksPass = System.getenv('OP_KEYSTORE_PASSWORD')
+def ksAlias = System.getenv('OP_KEY_ALIAS') ?: 'theofflineproject'
+def haveKey = ksPath != null && ksPass != null && new File(ksPath).exists()
+
+android {
+    namespace 'com.yannieforest.theofflineproject'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.yannieforest.theofflineproject'
+        minSdk 22
+        targetSdk 34
+        // a new build always installs over the one before (it counts minutes since 1 January 2025), keeping your work
+        versionCode ((int) ((System.currentTimeMillis() - 1735689600000L) / 60000L))
+        versionName (System.getenv('OP_BUILD') ?: '1')
+    }
+    if (haveKey) {
+        signingConfigs {
+            given {
+                storeFile file(ksPath)
+                storePassword ksPass
+                keyAlias ksAlias
+                keyPassword ksPass
+            }
+        }
+    }
+    buildTypes {
+        debug { if (haveKey) { signingConfig signingConfigs.given } }
+        release {
+            minifyEnabled false
+            signingConfig haveKey ? signingConfigs.given : signingConfigs.debug
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.8.0' }

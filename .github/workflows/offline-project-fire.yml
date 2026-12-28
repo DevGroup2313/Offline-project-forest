@@ -1,0 +1,132 @@
+# THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.
+# NO LICENCE IS GRANTED. See the-offline-project-app/LICENCE.txt.
+#
+# Builds The Offline Project for Fire tablet and Android on GitHub's machines and puts the-offline-project.apk on the
+# Releases page. It carries the site exactly as this repository publishes it (the hall and the five apps) and opens with no
+# connection. On the tablet: download it, open it from Downloads, Install (the first time the tablet asks to allow installs
+# from that app). Uninstall: hold the shield on the home screen, Uninstall (or Settings, Apps).
+#
+# THE KEY. A new APK installs over an old one only when both carry the same signing key, and no key is kept in this public
+# repository. With the secrets OFFLINE_PROJECT_KEYSTORE_B64 (the keystore, in base64) and OFFLINE_PROJECT_KEYSTORE_PASSWORD
+# set (Settings, Secrets and variables, Actions), every build is signed with that one key. Without them, each build is
+# signed with a test key made for it alone, and the release says so: a later build then installs once the earlier one has
+# been removed.
+
+name: Build The Offline Project for Fire tablet
+
+on:
+  push:
+    branches: ['claude/tender-fermat-3f415n']
+    paths:
+      - 'the-offline-project-app/**'
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'apps/**'
+      - 'assets/**'
+      - '.github/workflows/offline-project-fire.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: offline-project-fire-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      PROJ: 'the-offline-project-app/fire'
+    steps:
+      - name: Get the project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1, runs on Node.js 24
+
+      - name: Prepare Java and the Android tools
+        run: |
+          echo "JAVA_HOME=${JAVA_HOME_17_X64:-$JAVA_HOME}" >> "$GITHUB_ENV"
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          SDKM=$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -n 1)
+          if [ -n "$SDKM" ]; then
+            yes | "$SDKM" --licenses > /dev/null
+            "$SDKM" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+            echo "Android tools ready in $SDK"
+          else
+            echo "sdkmanager not found; the Android plugin will fetch what it needs."
+          fi
+
+      - name: Get Gradle 8.7
+        run: |
+          curl -sSL --retry 4 -o "$RUNNER_TEMP/gradle.zip" https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/gradle-8.7/bin" >> "$GITHUB_PATH"
+
+      - name: Pack the site into the app
+        run: |
+          python3 the-offline-project-app/pack_site.py . "$PROJ/app/src/main/assets/site"
+          BUILD=$(grep -m1 '^Pass:' the-offline-project-app/BUILD_INFO.txt | tr -dc '0-9')
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+          sed -i "s/static final String BUILD = \"[0-9]*\";/static final String BUILD = \"$BUILD\";/" "$PROJ/app/src/main/java/com/yannieforest/theofflineproject/BuildConfigInfo.java"
+          grep -n "BUILD =" "$PROJ/app/src/main/java/com/yannieforest/theofflineproject/BuildConfigInfo.java"
+
+      - name: Give the build its key
+        env:
+          KEY_B64: ${{ secrets.OFFLINE_PROJECT_KEYSTORE_B64 }}
+          KEY_PASS: ${{ secrets.OFFLINE_PROJECT_KEYSTORE_PASSWORD }}
+        run: |
+          KS="$RUNNER_TEMP/op.keystore"
+          if [ -n "$KEY_B64" ] && [ -n "$KEY_PASS" ]; then
+            echo "$KEY_B64" | base64 -d > "$KS"
+            echo "OP_KEYSTORE_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
+            echo "KEYKIND=permanent" >> "$GITHUB_ENV"
+            echo "Signing with the owner's permanent key."
+          else
+            PASS=$(openssl rand -hex 16)
+            echo "::add-mask::$PASS"
+            keytool -genkeypair -keystore "$KS" -storepass "$PASS" -keypass "$PASS" -alias theofflineproject -keyalg RSA -keysize 3072 \
+              -validity 10000 -dname "CN=The Offline Project test key" > /dev/null 2>&1
+            echo "OP_KEYSTORE_PASSWORD=$PASS" >> "$GITHUB_ENV"
+            echo "KEYKIND=test" >> "$GITHUB_ENV"
+            echo "No permanent key is set, so this build is signed with a test key made for it alone."
+          fi
+          echo "OP_KEYSTORE=$KS" >> "$GITHUB_ENV"
+
+      - name: Build the APK
+        run: |
+          cd "$PROJ"
+          set -o pipefail
+          OP_BUILD="$BUILD" gradle --no-daemon :app:assembleRelease 2>&1 | tee "$RUNNER_TEMP/build-log.txt"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/the-offline-project.apk"
+          ls -la "$GITHUB_WORKSPACE/the-offline-project.apk"
+          unzip -l "$GITHUB_WORKSPACE/the-offline-project.apk" | grep -q 'assets/site/index.html' || { echo "::error::the hall is missing from the APK"; exit 1; }
+          unzip -l "$GITHUB_WORKSPACE/the-offline-project.apk" | grep -q 'assets/site/apps/clavis.html' || { echo "::error::an app the hall carries is missing from the APK"; exit 1; }
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --print-certs "$GITHUB_WORKSPACE/the-offline-project.apk" | head -n 3
+
+      - name: If the build failed, show why
+        if: failure()
+        run: tail -n 60 "$RUNNER_TEMP/build-log.txt" || echo "(no build log was written)"
+
+      - name: Put the APK on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG=the-offline-project-fire
+          DAY=$(date -u '+%-d %B %Y')
+          TITLE="The Offline Project ${BUILD} for Fire tablet (${DAY})"
+          if [ "$KEYKIND" = "test" ]; then
+            KEYNOTE="This build is signed with a test key. If an earlier build of The Offline Project is on the tablet, remove it first (hold its shield, Uninstall), then install this one."
+          else
+            KEYNOTE="Each new build installs over the one before and keeps what you made."
+          fi
+          NOTES="The Offline Project for Fire tablet and Android, build ${BUILD}: the hall and the five apps it carries (Carpe Diem, The Forge, Ingenium, Inkwell and Clavis), opening with no connection. Built $(date -u '+%d %B %Y, %H:%M UTC') from commit ${GITHUB_SHA:0:7}.
+          On the tablet: tap the-offline-project.apk below, then open it from Downloads and Install (the first time, allow installs from Silk or Downloads when the tablet asks). ${KEYNOTE} To uninstall: hold the shield, Uninstall."
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "the-offline-project.apk" --clobber
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+          else
+            gh release create "$TAG" "the-offline-project.apk" --target "$GITHUB_SHA" --title "$TITLE" --notes "$NOTES"
+          fi
+          echo "### Published the-offline-project.apk (build ${BUILD}, ${KEYKIND} key)" >> "$GITHUB_STEP_SUMMARY"

@@ -4,6 +4,19 @@ without the author's written permission. Every distributed copy carries a build 
 
 # The Offline Project: the master demonstration, as a website
 
+## Download The Offline Project for your devices (28 December 2026)
+
+The ready-made apps are on this repository's Releases page, each with its own install steps. Each carries the whole site,
+the hall and its five apps, and opens with no connection:
+
+- **Mac** (Intel and Apple silicon): [The-Offline-Project-Mac.zip](https://github.com/DevGroup2313/offline-project-forest/releases/download/the-offline-project-mac/The-Offline-Project-Mac.zip)
+- **Windows**: [The-Offline-Project-Windows-Setup.exe](https://github.com/DevGroup2313/offline-project-forest/releases/download/the-offline-project-windows/The-Offline-Project-Windows-Setup.exe)
+- **iPhone and iPad** (installed with Sideloadly): [TheOfflineProject.ipa](https://github.com/DevGroup2313/offline-project-forest/releases/download/the-offline-project-ios/TheOfflineProject.ipa)
+- **Fire tablet and Android**: [the-offline-project.apk](https://github.com/DevGroup2313/offline-project-forest/releases/download/the-offline-project-fire/the-offline-project.apk)
+
+How they are made, and how each is installed: `the-offline-project-app/README.md`. The releases named Lucerna on the same
+page are an older app of November 2026, not The Offline Project.
+
 **Built again on 27 December 2026 with every app's newest demonstration:** Carpe Diem 1093 (its Public sample), The Forge 673
 (9t05, its demonstration), Ingenium 8.94 (its demo edition), Inkwell 7.56 and Clavis 214. The hall itself is as it was.
 
