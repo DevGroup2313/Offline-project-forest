@@ -123,10 +123,15 @@ jobs:
           fi
           NOTES="The Offline Project for Fire tablet and Android, build ${BUILD}: the hall and the five apps it carries (Carpe Diem, The Forge, Ingenium, Inkwell and Clavis), opening with no connection. Built $(date -u '+%d %B %Y, %H:%M UTC') from commit ${GITHUB_SHA:0:7}.
           On the tablet: tap the-offline-project.apk below, then open it from Downloads and Install (the first time, allow installs from Silk or Downloads when the tablet asks). ${KEYNOTE} To uninstall: hold the shield, Uninstall."
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" "the-offline-project.apk" --clobber
-            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
-          else
-            gh release create "$TAG" "the-offline-project.apk" --target "$GITHUB_SHA" --title "$TITLE" --notes "$NOTES"
-          fi
+          # GitHub sometimes refuses a first request to publish and takes the same request a little later: asked up to four times
+          publish() {
+            if gh release view "$TAG" > /dev/null 2>&1; then gh release upload "$TAG" "the-offline-project.apk" --clobber && gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+            else gh release create "$TAG" "the-offline-project.apk" --target "$GITHUB_SHA" --title "$TITLE" --notes "$NOTES"; fi
+          }
+          OK=0
+          for WAIT in 0 20 40 80; do
+            if [ "$WAIT" -gt 0 ]; then sleep "$WAIT"; fi
+            if publish; then OK=1; break; fi
+          done
+          if [ "$OK" != 1 ]; then echo "::error::GitHub refused to publish four times."; exit 1; fi
           echo "### Published the-offline-project.apk (build ${BUILD}, ${KEYKIND} key)" >> "$GITHUB_STEP_SUMMARY"

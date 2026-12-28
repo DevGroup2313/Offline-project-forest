@@ -144,10 +144,15 @@ jobs:
           TITLE="The Offline Project ${BUILD} for Mac (${DAY})"
           NOTES="The Offline Project for Mac, build ${BUILD}: the hall and the five apps it carries (Carpe Diem, The Forge, Ingenium, Inkwell and Clavis), opening with no connection. One app for Intel and Apple silicon Macs. Built $(date -u '+%d %B %Y, %H:%M UTC') from commit ${GITHUB_SHA:0:7}.
           To install: download The-Offline-Project-Mac.zip below, open it, and drag The Offline Project to Applications. The first time only: right-click it, Open, Open (macOS asks because the app is not notarised by Apple). To uninstall, drag it to the Bin; what you made stays in ~/Library/Application Support/The Offline Project until you delete that folder too."
-          if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" "The-Offline-Project-Mac.zip" --clobber
-            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
-          else
-            gh release create "$TAG" "The-Offline-Project-Mac.zip" --target "$GITHUB_SHA" --title "$TITLE" --notes "$NOTES"
-          fi
+          # GitHub sometimes refuses a first request to publish and takes the same request a little later: asked up to four times
+          publish() {
+            if gh release view "$TAG" > /dev/null 2>&1; then gh release upload "$TAG" "The-Offline-Project-Mac.zip" --clobber && gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+            else gh release create "$TAG" "The-Offline-Project-Mac.zip" --target "$GITHUB_SHA" --title "$TITLE" --notes "$NOTES"; fi
+          }
+          OK=0
+          for WAIT in 0 20 40 80; do
+            if [ "$WAIT" -gt 0 ]; then sleep "$WAIT"; fi
+            if publish; then OK=1; break; fi
+          done
+          if [ "$OK" != 1 ]; then echo "::error::GitHub refused to publish four times."; exit 1; fi
           echo "### Published The-Offline-Project-Mac.zip (build ${BUILD})" >> "$GITHUB_STEP_SUMMARY"
