@@ -32,7 +32,8 @@ concurrency:
 
 jobs:
   ipa:
-    runs-on: macos-latest
+    # GitHub's own Intel Mac (December 2026: its Apple silicon Macs were too few to take the job); the iPhone app is the same
+    runs-on: macos-15-intel
     timeout-minutes: 75
     defaults:
       run:

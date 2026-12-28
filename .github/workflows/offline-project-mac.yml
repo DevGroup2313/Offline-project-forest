@@ -31,7 +31,9 @@ concurrency:
 
 jobs:
   mac:
-    runs-on: macos-latest
+    # GitHub's own Intel Mac (December 2026: its Apple silicon Macs were too few to take the job); the app is still built
+    # for both kinds of Mac, and opened here as Intel
+    runs-on: macos-15-intel
     timeout-minutes: 60
     env:
       KIT: 'the-offline-project-app'
@@ -86,16 +88,17 @@ jobs:
         if: failure()
         run: tail -n 80 "$RUNNER_TEMP/build-log.txt" || echo "(no build log was written)"
 
-      - name: Open the app once, as Apple silicon and as Intel
-        # Starts the finished app for 40 seconds each way, checks its page server answers at the app's own address with
-        # the hall and with an app it carries, photographs the screen, and reads the app's own log. Intel runs on Rosetta.
+      - name: Open the app once, on this Mac's own kind (and as Apple silicon too when this Mac is one)
+        # Starts the finished app for 40 seconds, checks its page server answers at the app's own address with the hall and
+        # with an app it carries, photographs the screen, and reads the app's own log.
         run: |
           cd "$KIT/desktop"
           APP="dist/The Offline Project.app/Contents/MacOS/TheOfflineProject"
           LOG="dist/The Offline Project.app/Contents/MacOS/offline_project_crash.log"
-          if ! arch -x86_64 /usr/bin/true 2>/dev/null; then softwareupdate --install-rosetta --agree-to-license > /dev/null 2>&1 || true; fi
           mkdir -p "$RUNNER_TEMP/shots"
-          for MODE in arm64 x86_64; do
+          MODES=x86_64
+          if [ "$(uname -m)" = "arm64" ]; then MODES="arm64 x86_64"; if ! arch -x86_64 /usr/bin/true 2>/dev/null; then softwareupdate --install-rosetta --agree-to-license > /dev/null 2>&1 || true; fi; fi
+          for MODE in $MODES; do
             rm -f "$LOG" "$HOME/offline_project_crash.log"
             arch -$MODE "$APP" > "$RUNNER_TEMP/run-$MODE.txt" 2>&1 &
             PID=$!
