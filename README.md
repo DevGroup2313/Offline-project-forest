@@ -17,8 +17,9 @@ the hall and its five apps, and opens with no connection:
 How they are made, and how each is installed: `the-offline-project-app/README.md`. The releases named Lucerna on the same
 page are an older app of November 2026, not The Offline Project.
 
-**Built again on 27 December 2026 with every app's newest demonstration:** Carpe Diem 1093 (its Public sample), The Forge 673
-(9t05, its demonstration), Ingenium 8.94 (its demo edition), Inkwell 7.56 and Clavis 214. The hall itself is as it was.
+**Built again on 28 December 2026 with every app's newest demonstration:** Carpe Diem 1093 (its Public sample), The Forge 674
+(9t06, its demonstration), Ingenium 8.98 (its demo edition), Inkwell 7.56 and Clavis 215. The hall itself is as it was. The apps
+for your devices are build 2, carrying the same.
 
 **The new page (27 December 2026).** The hall now opens on the research question, for doctoral committees and every other
 reader: the argument, the study, the instruments (the apps), the principles behind them, their demonstrations and the sources.
@@ -36,21 +37,21 @@ demonstration in the page. Every app runs on the visitor's own device, and nothi
 
 - **Carpe Diem 1093, the Public sample**, its newest. Carpe Diem's own edition is at 1117; its passes since 1093 were made for
   the owner's edition alone, so no Public sample of them exists yet.
-- **The Forge 673, its demonstration.** In the site of five apps it carries Carpe Diem's Public sample, its own page,
+- **The Forge 674, its demonstration.** In the site of five apps it carries Carpe Diem's Public sample, its own page,
   Inkwell and Ingenium's demo edition to work on; in the site without Inkwell, all but Inkwell; on its own
   (`the-forge-demo/`), Carpe Diem's Public sample and its own page. Carrying Ingenium's demo edition, it is larger than
   one file of the host allows (about 122 MB; GitHub takes no file over 100 MB), so it travels in parts
   (`apps/the-forge.part1.js` to `part18.js`): `apps/the-forge.html` joins them as it opens, and the app runs as it is. It makes no app and no install package, keeps its
   storage under a name of its own, and carries no signature of the author's.
-- **Ingenium 8.94, its demo edition.** It has no Lector page, no app of the author's carried inside it, and no Ingenium
+- **Ingenium 8.98, its demo edition.** It has no Lector page, no app of the author's carried inside it, and no Ingenium
   of its own to package.
 - **Inkwell 7.56.** Its word lists, citation styles and PDF reader are in `apps/vendor/`. It carries its own Author Studio,
   as each app's demonstration here carries its own; the Offline Project's own studio stays out of this public site.
-- **Clavis 214.** The private search engine and browser, as Clavis-Mac publishes it, in a room of its own.
+- **Clavis 215.** The private search engine and browser, as Clavis-Mac publishes it, in a room of its own.
 
 ## Clavis, on its own address (22 November 2026)
 
-`clavis/` is Clavis's web app: its page (build 214 since 27 December 2026), its offline keeper (sw.js), its manifest and its icons (the
+`clavis/` is Clavis's web app: its page (build 215 since 28 December 2026), its offline keeper (sw.js), its manifest and its icons (the
 astrolabe, by day and by night, on Ivory where a square is filled). The page and its keeper are Clavis's own, as Clavis-Mac's
 `tools/build.py` writes them (`clavis.html`, here `index.html`, and `sw.js`), copied and never edited by hand.
 Opened at the site's address followed by `clavis/`, it installs as its own app (Safari, Share, Add to Home Screen; Chrome or Edge, Install)
