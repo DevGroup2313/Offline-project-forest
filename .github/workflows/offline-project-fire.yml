@@ -108,6 +108,14 @@ jobs:
         if: failure()
         run: tail -n 60 "$RUNNER_TEMP/build-log.txt" || echo "(no build log was written)"
 
+      - name: Keep the app with this build (under Artifacts on this page, as Clavis, The Forge and Carpe Diem keep theirs)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        with:
+          name: the-offline-project-fire-tablet
+          path: the-offline-project.apk
+          if-no-files-found: error
+          compression-level: 0
+
       - name: Put the APK on the Releases page
         env:
           GH_TOKEN: ${{ github.token }}
@@ -135,3 +143,5 @@ jobs:
           done
           if [ "$OK" != 1 ]; then echo "::error::GitHub refused to publish four times."; exit 1; fi
           echo "### Published the-offline-project.apk (build ${BUILD}, ${KEYKIND} key)" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Download:** [the-offline-project.apk](https://github.com/${GITHUB_REPOSITORY}/releases/download/the-offline-project-fire/the-offline-project.apk) · [every device on the Releases page](https://github.com/${GITHUB_REPOSITORY}/releases) · or **the-offline-project-fire-tablet** under Artifacts below" >> "$GITHUB_STEP_SUMMARY"

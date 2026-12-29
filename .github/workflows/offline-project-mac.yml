@@ -134,6 +134,14 @@ jobs:
           ditto -c -k --sequesterRsrc --keepParent "The Offline Project.app" "$GITHUB_WORKSPACE/The-Offline-Project-Mac.zip"
           ls -la "$GITHUB_WORKSPACE/The-Offline-Project-Mac.zip"
 
+      - name: Keep the app with this build (under Artifacts on this page, as Clavis, The Forge and Carpe Diem keep theirs)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        with:
+          name: the-offline-project-mac
+          path: The-Offline-Project-Mac.zip
+          if-no-files-found: error
+          compression-level: 0
+
       - name: Put the app on the Releases page
         env:
           GH_TOKEN: ${{ github.token }}
@@ -156,3 +164,5 @@ jobs:
           done
           if [ "$OK" != 1 ]; then echo "::error::GitHub refused to publish four times."; exit 1; fi
           echo "### Published The-Offline-Project-Mac.zip (build ${BUILD})" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Download:** [The-Offline-Project-Mac.zip](https://github.com/${GITHUB_REPOSITORY}/releases/download/the-offline-project-mac/The-Offline-Project-Mac.zip) · [every device on the Releases page](https://github.com/${GITHUB_REPOSITORY}/releases) · or **the-offline-project-mac** under Artifacts below" >> "$GITHUB_STEP_SUMMARY"

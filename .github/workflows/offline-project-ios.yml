@@ -85,6 +85,14 @@ jobs:
           (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/out/TheOfflineProject.ipa" Payload)
           echo "TheOfflineProject.ipa: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist"), version $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist"), $(stat -f %z "$RUNNER_TEMP/out/TheOfflineProject.ipa") bytes"
 
+      - name: Keep the app with this build (under Artifacts on this page, as Clavis, The Forge and Carpe Diem keep theirs)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        with:
+          name: the-offline-project-iphone-ipad
+          path: ${{ runner.temp }}/out/TheOfflineProject.ipa
+          if-no-files-found: error
+          compression-level: 0
+
       - name: Put the IPA on the Releases page
         env:
           GH_TOKEN: ${{ github.token }}
@@ -107,3 +115,5 @@ jobs:
           done
           if [ "$OK" != 1 ]; then echo "::error::GitHub refused to publish. Settings, Actions, General, Workflow permissions: Read and write, then re-run."; exit 1; fi
           echo "### Published TheOfflineProject.ipa (build ${BUILD})" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Download:** [TheOfflineProject.ipa](https://github.com/${GITHUB_REPOSITORY}/releases/download/the-offline-project-ios/TheOfflineProject.ipa) · [every device on the Releases page](https://github.com/${GITHUB_REPOSITORY}/releases) · or **the-offline-project-iphone-ipad** under Artifacts below" >> "$GITHUB_STEP_SUMMARY"

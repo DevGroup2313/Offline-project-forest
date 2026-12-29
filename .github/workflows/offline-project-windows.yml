@@ -145,6 +145,14 @@ jobs:
           if (-not (Test-Path (Join-Path $store "keep-me.txt"))) { Write-Error "Uninstalling touched the folder that holds your work."; exit 1 }
           "Uninstalled cleanly; the folder that holds your work is untouched."
 
+      - name: Keep the app with this build (under Artifacts on this page, as Clavis, The Forge and Carpe Diem keep theirs)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2, runs on Node.js 24
+        with:
+          name: the-offline-project-windows
+          path: The-Offline-Project-Windows-Setup.exe
+          if-no-files-found: error
+          compression-level: 0
+
       - name: Put the installer on the Releases page
         env:
           GH_TOKEN: ${{ github.token }}
@@ -170,3 +178,6 @@ jobs:
             if ($ok) { break }
           }
           if (-not $ok) { Write-Error "GitHub refused to publish four times."; exit 1 }
+          Add-Content $env:GITHUB_STEP_SUMMARY "### Published The-Offline-Project-Windows-Setup.exe (build $env:BUILD)"
+          Add-Content $env:GITHUB_STEP_SUMMARY ""
+          Add-Content $env:GITHUB_STEP_SUMMARY "**Download:** [The-Offline-Project-Windows-Setup.exe](https://github.com/$env:GITHUB_REPOSITORY/releases/download/$tag/The-Offline-Project-Windows-Setup.exe) · [every device on the Releases page](https://github.com/$env:GITHUB_REPOSITORY/releases) · or **the-offline-project-windows** under Artifacts below"
