@@ -22,20 +22,22 @@ const ok = (c, what, got) => { if (c) { pass++; console.log('PASS', what); } els
   await p.click('#authorKey'); await p.waitForTimeout(500);
   ok(await p.evaluate(() => !document.getElementById('opStudio').hidden && document.documentElement.classList.contains('op-authoring')), 'Author opens the studio');
   await p.screenshot({ path: out + '/studio_day.png' });
-  // a part chosen on the page, and rewritten on the page itself
-  await p.click('#opStudio .ops-body .key.pri'); await p.waitForTimeout(200);
-  const lede = await p.evaluate(() => { const e = document.querySelector('#question .lede'); const r = e.getBoundingClientRect(); return [r.x + 20, r.y + r.height / 2]; });
+  // words clicked on the page are written in where they are; the change is kept when the click goes elsewhere
+  const lede = await p.evaluate(() => { const e = document.querySelector('#question .lede'); const r = e.getBoundingClientRect(); return [r.x + 30, r.y + 10]; });
   await p.mouse.move(lede[0], lede[1]); await p.waitForTimeout(150); await p.mouse.click(lede[0], lede[1]); await p.waitForTimeout(300);
-  // (words inside the paragraph may be chosen first: the part around them is then chosen, as she would)
-  for (let i = 0; i < 3; i++) { const k = await p.evaluate(() => (document.querySelector('#opStudio .ops-kind') || {}).textContent); if (k !== 'Words') break;
-    await p.evaluate(() => { [...document.querySelectorAll('#opStudio .ops-body .key')].find(k => /Choose the part around it/.test(k.textContent)).click(); }); await p.waitForTimeout(200); }
-  const chosen = await p.evaluate(() => document.querySelector('#opStudio .ops-kind') && document.querySelector('#opStudio .ops-kind').textContent);
-  ok(/Paragraph/.test(chosen || ''), 'a paragraph chosen on the page', chosen);
-  await p.evaluate(() => { [...document.querySelectorAll('#opStudio .ops-body .key')].find(k => /Rewrite it on the page/.test(k.textContent)).click(); });
-  await p.waitForTimeout(200);
-  await p.keyboard.press('End'); await p.keyboard.type(' An invented sentence for the check.');
-  await p.evaluate(() => { [...document.querySelectorAll('#opsInline .key')].find(k => /Done/.test(k.textContent)).click(); }); await p.waitForTimeout(400);
-  ok(await p.evaluate(() => /An invented sentence for the check\./.test(document.querySelector('#question .lede').textContent) && window.__opLayer.local().length === 1), 'the words rewritten on the page, kept as one change');
+  const writing = await p.evaluate(() => { const e = document.querySelector('[contenteditable="true"]'); return e ? e.className + '|' + e.tagName : null; });
+  ok(/lede\|P/.test(writing || ''), 'a click on the words writes in them at once', writing);
+  await p.keyboard.type(' An invented sentence for the check.');
+  const title = await p.evaluate(() => { const e = document.querySelector('#question h1'); const r = e.getBoundingClientRect(); return [r.x + 40, r.y + 20]; });
+  await p.mouse.click(title[0], title[1]); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => /An invented sentence for the check\./.test(document.querySelector('#question .lede').textContent) && window.__opLayer.local().length === 1), 'kept as one change when the click goes elsewhere');
+  ok(await p.evaluate(() => { const e = document.querySelector('[contenteditable="true"]'); return !!e && e.tagName === 'H1'; }), 'the heading clicked is now being written in');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  ok(await p.evaluate(() => !document.querySelector('[contenteditable="true"]') && window.__opLayer.local().length === 1), 'Escape leaves it as it was');
+  // the paragraph chosen again, for what the panel does with it
+  await p.mouse.click(lede[0], lede[1]); await p.waitForTimeout(300);
+  const chosen = await p.evaluate(() => (document.querySelector('#opStudio .ops-kind') || {}).textContent);
+  ok(/Paragraph/.test(chosen || ''), 'the paragraph chosen in the panel', chosen);
   // hidden, then shown again
   await p.evaluate(() => { [...document.querySelectorAll('#opStudio .ops-body .key')].find(k => /Hide in this version/.test(k.textContent)).click(); }); await p.waitForTimeout(300);
   const hid = await p.evaluate(() => ({ d: getComputedStyle(document.querySelector('#question .lede')).display, steps: window.__opLayer.local().map(o => o.t + ':' + (o.el || '')), sel: document.querySelector('#question .lede').getAttribute('data-op'), cls: document.querySelector('#question .lede').className }));
@@ -75,6 +77,14 @@ const ok = (c, what, got) => { if (c) { pass++; console.log('PASS', what); } els
   await p.evaluate(() => { [...document.querySelectorAll('#opStudio .ops-body .key')].find(k => /Undo the last change/.test(k.textContent)).click(); }); await p.waitForTimeout(300);
   const n1 = await p.evaluate(() => document.querySelectorAll('#opStudio .ops-list li').length);
   ok(n0 >= 6 && n1 === n0 - 1, 'the change log lists each change; the last undone', [n0, n1]);
+  // in an app's room the studio opens on that room's fields, as the original did
+  await p.click('#authorKey'); await p.waitForTimeout(300);
+  await p.evaluate(() => { location.hash = '#carpe-diem'; }); await p.waitForTimeout(1500);
+  await p.click('#authorKey'); await p.waitForTimeout(500);
+  const room = await p.evaluate(() => { const tab = [...document.querySelectorAll('#opStudio .ops-tabs .key')].find(k => k.getAttribute('aria-selected') === 'true'); const d = document.querySelector('#opStudio details');
+    return { tab: tab && tab.textContent, first: d && d.querySelector('summary').textContent, open: d && d.open, words: [...document.querySelectorAll('#opStudio .ops-card h3')].map(h => h.textContent) }; });
+  ok(room.tab === 'Rooms' && /Carpe Diem/.test(room.first || '') && room.open && room.words.includes('The words of every room'), 'in a room, the studio opens on that room\'s fields and words', room);
+  await p.evaluate(() => { location.hash = '#question'; }); await p.waitForTimeout(800);
   // by Night
   await p.click('#themeKey'); await p.waitForTimeout(700);
   await p.screenshot({ path: out + '/studio_night.png' });

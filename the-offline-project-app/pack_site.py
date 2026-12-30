@@ -7,11 +7,14 @@ devices." Each app (Mac, Windows, iPhone and iPad, Fire tablet) carries the site
 the hall (index.html), its manifest, its pictures and icons (assets/) and the five apps it carries (apps/), so that it opens
 with no connection and nothing a visitor makes leaves the device.
 
-Three things differ from the website, and only these:
+Four things differ from the website, and only these:
   1. the hall's own type (Cinzel, Cormorant and Gelasio) travels with the app in fonts/ (each under the SIL Open Font
      Licence, fonts/OFL.txt), so the hall's three links to Google's fonts become one link to fonts/fonts.css;
   2. the website's offline keeper (sw.js) is left out: an app keeps its own files, and a keeper inside an app would only
      store a second copy of every app it opens;
+  4. (30 December 2026, build 4) the hall's parts as tabs in its own top bar (tabs/), one part at a time: her words, "I also don't
+     like how the Offline Project is just a long page that I have to tediously continously scroll through with no end", and of a
+     side bar tried first, "I want the previous design restored please but fix the long page scrolling and give them tabs";
   3. (30 December 2026) the apps are the owner's own copies, so they carry the Offline Project's own Author Studio (studio/):
      the author's switch on, the studio's look and its script laid in at the end of the hall. Her words: "It is supposed to be
      downloadable from GitHub with the ready-made apps and have the Author Studio fully built-in". The website stays as
@@ -62,6 +65,11 @@ if hall.count(HALL_END) != 1:
 hall = hall.replace(HALL_END, "build: BUILD, knock: knock, toast: null,\n  /* (the Author Studio, in the apps) what the hall holds of the apps, "
                     "their words and this version, read when it is wanted */\n  state: function () { return { apps: APPS, words: W, hidden: HIDDEN_APPS, "
                     "order: SEAL_ORDER, editionOf: EDITION_OF, editionOnly: EDITION_ONLY, meta: META }; } };", 1)
+tabs_css = open(os.path.join(HERE, "tabs", "op_tabs.css"), encoding="utf-8").read()
+tabs_js = open(os.path.join(HERE, "tabs", "op_tabs.js"), encoding="utf-8").read()
+if "</style" in tabs_css or "</script" in tabs_js:
+    sys.exit("pack_site: the tabs hold a closing tag")
+hall = hall.replace("</body>", '<style id="opt-css">\n' + tabs_css + '</style>\n<script id="opt-js">\n' + tabs_js + "</script>\n</body>", 1)
 hall = hall.replace("</body>", '<style id="ops-css">\n' + studio_css + '</style>\n<script id="ops-js">\n' + studio_js + "</script>\n</body>", 1)
 
 # the five apps the hall opens, and the parts The Forge's demonstration joins as it opens

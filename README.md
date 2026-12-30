@@ -21,6 +21,9 @@ page are an older app of November 2026, not The Offline Project.
 (9t06, its demonstration), Ingenium 8.98 (its demo edition), Inkwell 7.56 and Clavis 215. The hall itself is as it was. The apps
 for your devices are build 2, carrying the same.
 
+**Build 4 (30 December 2026): write on the page itself, and the parts as tabs.** With **Author** open, a click on any words writes in
+them where they are, kept when you click elsewhere. The hall keeps its design, and its parts are now tabs in the top bar, one at a time.
+
 **Build 3 (30 December 2026): the Author Studio in the apps.** The apps for Mac, Windows, iPhone and iPad, and Fire tablet now
 carry the Offline Project's own Author Studio: press **Author** in the top bar, beside the language and the light, to rewrite,
 hide, move and add parts of the page, set each app's room, the look by Day and by Night, and keep versions for different readers.

@@ -36,6 +36,9 @@
       main: "Main version", newV: "New version", rename: "Rename", del: "Delete", fromMain: "From the main version", fromBuilt: "From the page as built",
       vName: "Name of the new version", vMake: "Make it", cancel: "Cancel", vDel: "Delete the version “{v}” and its changes?", yesDel: "Delete",
       tPage: "The page", tRooms: "Rooms", tLook: "Look", tLog: "Change log", tPub: "Publish",
+      direct: "Click any words on the page to rewrite them right where they are. A change is kept when you click away. Click a card, a picture or a section to choose it, then hide, move, delete or add after it here.",
+      leave: "A change is kept when you leave its field.", roomOf: "{app}’s room", roomWords: "The words of every room", wTour: "The tour key", wAlone: "The key that opens it alone",
+      wTry: "The heading of the list", wRuns: "The words before where it runs", wShown: "The words before the build", allWords: "Every other word of the rooms and the bar",
       pick: "Choose a part on the page", picking: "Point at a part of the page and press it. Escape stops.", stopPick: "Stop choosing",
       none: "No part chosen yet. Press Choose a part on the page, then press any words, card, picture or heading.",
       chosen: "The part chosen", around: "Choose the part around it", rewrite: "Rewrite it on the page", rewriteHint: "Type on the page itself. Done keeps it; Escape leaves it as it was.",
@@ -75,6 +78,9 @@
       main: "Version principale", newV: "Nouvelle version", rename: "Renommer", del: "Supprimer", fromMain: "À partir de la version principale", fromBuilt: "À partir de la page telle que construite",
       vName: "Nom de la nouvelle version", vMake: "La créer", cancel: "Annuler", vDel: "Supprimer la version « {v} » et ses modifications ?", yesDel: "Supprimer",
       tPage: "La page", tRooms: "Salles", tLook: "Apparence", tLog: "Journal", tPub: "Publier",
+      direct: "Cliquez sur n’importe quels mots de la page pour les réécrire là où ils sont. Une modification est gardée quand vous cliquez ailleurs. Cliquez sur une carte, une image ou une section pour la choisir, puis masquez-la, déplacez-la, supprimez-la ou ajoutez après elle ici.",
+      leave: "Une modification est gardée quand vous quittez son champ.", roomOf: "La salle de {app}", roomWords: "Les mots de chaque salle", wTour: "La touche de la visite", wAlone: "La touche qui l’ouvre seule",
+      wTry: "Le titre de la liste", wRuns: "Les mots avant où elle fonctionne", wShown: "Les mots avant la version", allWords: "Tous les autres mots des salles et de la barre",
       pick: "Choisir une partie de la page", picking: "Pointez une partie de la page et appuyez dessus. Échap arrête.", stopPick: "Arrêter de choisir",
       none: "Aucune partie choisie. Appuyez sur Choisir une partie de la page, puis sur des mots, une carte, une image ou un titre.",
       chosen: "La partie choisie", around: "Choisir la partie qui l’entoure", rewrite: "La réécrire sur la page", rewriteHint: "Écrivez sur la page même. Terminé la garde ; Échap la laisse telle quelle.",
@@ -166,7 +172,7 @@
   function barEdge() { var b = D.querySelector(".bar"); if (b) D.documentElement.style.setProperty("--ops-top", Math.max(0, Math.round(b.getBoundingClientRect().bottom)) + "px"); }
   WIN.addEventListener("resize", function () { if (S.open) barEdge(); });
   function setOpen(v) {
-    S.open = !!v; if (S.open) barEdge(); box.hidden = !S.open; D.documentElement.classList.toggle("op-authoring", S.open);
+    S.open = !!v; if (S.open) { barEdge(); if (D.documentElement.classList.contains("in-room")) S.tab = "rooms"; } box.hidden = !S.open; D.documentElement.classList.toggle("op-authoring", S.open);
     if (akey) akey.setAttribute("aria-pressed", S.open ? "true" : "false");
     if (!S.open) { stopPick(); endInline(false); selBox.style.display = "none"; } else paint();
   }
@@ -216,18 +222,32 @@
   /* ---------------------------------------------------------------- the page: choosing a part */
   function surfaces() { var s = H.surfaces || {}; return Object.keys(s).map(function (k) { return s[k]; }).filter(Boolean); }
   function onSurface(el) { return surfaces().some(function (s) { return s === el || s.contains(el); }); }
-  function partOf(el) { var p = el && el.closest ? el.closest("[data-op]") : null; return p && onSurface(p) && !box.contains(p) ? p : null; }
+  /* (the tabs in the top bar stay tabs while the studio is open; their names are words of the bar, rewritten in Rooms) */
+  function partOf(el) { if (el && el.closest && el.closest("#nav")) return null; var p = el && el.closest ? el.closest("[data-op]") : null; return p && onSurface(p) && !box.contains(p) ? p : null; }
   function frame(boxEl, el) { if (!el || !el.isConnected) { boxEl.style.display = "none"; return; } var r = el.getBoundingClientRect(); if (!r.width && !r.height) { boxEl.style.display = "none"; return; }
     boxEl.style.display = "block"; boxEl.style.left = r.left + "px"; boxEl.style.top = r.top + "px"; boxEl.style.width = r.width + "px"; boxEl.style.height = r.height + "px"; }
   function placeSel() { frame(selBox, S.open && S.sel ? L.find(S.sel) : null); if (S.edit) placeInline(); }
-  function startPick() { S.picking = true; D.documentElement.classList.add("ops-picking"); paintBody(); }
-  function stopPick() { if (!S.picking) return; S.picking = false; D.documentElement.classList.remove("ops-picking"); hov.style.display = "none"; if (S.open && S.tab === "page") paintBody(); }
-  D.addEventListener("pointermove", function (e) { if (!S.picking) return; frame(hov, partOf(e.target)); }, true);
+  function startPick() {}
+  function stopPick() {}
+  /* (30 December 2026, her words: "I can't just directly click on a surface and make edits like the original preview did") while the
+     studio is open the page itself is the editor: the part under the pointer has a fine frame; a click on words writes in them where
+     they are, the caret where the click fell; a click on a card, a picture or a section chooses it; links and keys do not lead away */
+  function inStudio(t) { return box.contains(t) || inl.contains(t); }
+  D.addEventListener("pointermove", function (e) { if (!S.open || S.edit || inStudio(e.target)) { if (!S.edit) hov.style.display = "none"; return; } frame(hov, partOf(e.target)); }, true);
+  D.addEventListener("pointerleave", function () { hov.style.display = "none"; }, true);
   D.addEventListener("click", function (e) {
-    if (!S.picking || box.contains(e.target)) return; var p = partOf(e.target); if (!p) return;
-    e.preventDefault(); e.stopPropagation(); S.sel = p.getAttribute("data-op"); stopPick(); placeSel(); paintBody();
+    if (!S.open || inStudio(e.target)) return;
+    var ed = S.edit && L.find(S.edit.id);
+    if (ed && ed.contains(e.target)) return;                       /* (writing: the caret moves as it would) */
+    var p = partOf(e.target); if (!p) return;
+    e.preventDefault(); e.stopPropagation();
+    if (S.edit) endInline(true);
+    var id = p.getAttribute("data-op"); S.sel = id; S.ask = null; hov.style.display = "none";
+    if (S.tab !== "page") { S.tab = "page"; paintTabs(); }
+    p = L.find(id); placeSel(); paintBody();
+    if (p && wordsOnly(p)) startInline(p, e.clientX, e.clientY);
   }, true);
-  D.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; if (S.edit) { endInline(false); e.preventDefault(); return; } if (S.picking) { stopPick(); e.preventDefault(); } }, true);
+  D.addEventListener("keydown", function (e) { if (e.key === "Escape" && S.edit) { endInline(false); e.preventDefault(); } }, true);
   WIN.addEventListener("scroll", function () { if (S.open) placeSel(); }, true);
   WIN.addEventListener("resize", function () { if (S.open) placeSel(); });
 
@@ -241,13 +261,10 @@
   function hiddenNow() { var on = {}; L.steps().forEach(function (op) { if (op.t === "hide") { if (op.on === false) delete on[op.el]; else on[op.el] = 1; } if (op.t === "reset") on = {}; }); return Object.keys(on); }
 
   function tabPage() {
-    var c = mk("div", "ops-card"); c.appendChild(mk("h3", null, t("tPage")));
-    if (S.picking) { c.appendChild(mk("p", "hint", t("picking"))); c.appendChild(key(t("stopPick"), stopPick)); }
-    else c.appendChild(key(t("pick"), startPick, "pri"));
-    body.appendChild(c);
+    var c = mk("div", "ops-card"); c.appendChild(mk("h3", null, t("tPage"))); c.appendChild(mk("p", null, t("direct"))); body.appendChild(c);
     var el = S.sel ? L.find(S.sel) : null;
     var s = mk("div", "ops-card"); s.appendChild(mk("h3", null, t("chosen")));
-    if (!el) { s.appendChild(mk("p", "hint", t("none"))); body.appendChild(s); paintHidden(); return; }
+    if (!el) { body.appendChild(s); s.remove(); paintHidden(); return; }
     s.appendChild(mk("div", "ops-kind", kindOf(el)));
     var q = mk("div", "ops-quote", snip(el.textContent || el.getAttribute("alt") || "", 420)); s.appendChild(q);
     var up = el.parentElement ? el.parentElement.closest("[data-op]") : null;
@@ -298,23 +315,38 @@
     body.appendChild(c); }
 
   /* ---------------------------------------------------------------- rewriting on the page itself */
-  function startInline(el) {
+  function caretAt(el, x, y) {
+    var r = null; try { if (D.caretRangeFromPoint) r = D.caretRangeFromPoint(x, y); else if (D.caretPositionFromPoint) { var cp = D.caretPositionFromPoint(x, y); if (cp) { r = D.createRange(); r.setStart(cp.offsetNode, cp.offset); } } } catch (e) {}
+    if (!r || !el.contains(r.startContainer)) { r = D.createRange(); r.selectNodeContents(el); r.collapse(false); }
+    try { var sl = WIN.getSelection(); sl.removeAllRanges(); sl.addRange(r); } catch (e) {}
+  }
+  function startInline(el, x, y) {
     endInline(true); if (!el) return; var id = el.getAttribute("data-op");
     S.edit = { id: id, before: el.innerHTML }; el.setAttribute("contenteditable", "true"); el.setAttribute("spellcheck", "true");
-    try { el.focus({ preventScroll: true }); var r = D.createRange(); r.selectNodeContents(el); r.collapse(false); var sl = WIN.getSelection(); sl.removeAllRanges(); sl.addRange(r); } catch (e) {}
+    try { el.focus({ preventScroll: true }); } catch (e) {}
+    if (x != null) caretAt(el, x, y); else caretAt(el, -1, -1);
     inl.innerHTML = "";
     var bB = key("", function () { D.execCommand("bold"); }); bB.innerHTML = "<b>B</b>"; bB.title = "Bold";
     var bI = key("", function () { D.execCommand("italic"); }); bI.innerHTML = "<i>I</i>"; bI.title = "Italic";
     [bB, bI].forEach(function (b) { b.addEventListener("mousedown", function (e) { e.preventDefault(); }); inl.appendChild(b); });
-    inl.appendChild(key(t("done"), function () { endInline(true); }, "pri")); inl.appendChild(key(t("cancel"), function () { endInline(false); }));
+    var dn = key(t("done"), function () { endInline(true); }, "pri"), cn = key(t("cancel"), function () { endInline(false); });
+    [dn, cn].forEach(function (b) { b.addEventListener("mousedown", function (e) { e.preventDefault(); }); inl.appendChild(b); });
     inl.style.display = "flex"; placeInline();
-    el.addEventListener("keydown", S.edit.kd = function (e) { if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); endInline(true); } });
+    var single = /^(H1|H2|H3|H4|H5|H6|A|BUTTON|SPAN|B|STRONG|EM|I|LABEL|SMALL)$/.test(el.tagName);
+    S.edit.kd = function (e) {
+      if (e.key === "Enter" && (e.metaKey || e.ctrlKey || single)) { e.preventDefault(); endInline(true); return; }
+      if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); D.execCommand("insertLineBreak"); }
+    };
+    S.edit.ps = function (e) { try { var tx = (e.clipboardData || WIN.clipboardData).getData("text/plain"); e.preventDefault(); D.execCommand("insertText", false, tx); } catch (x) {} };
+    S.edit.bl = function () { setTimeout(function () { if (!S.edit || S.edit.id !== id) return; var a = D.activeElement; if (a && (inl.contains(a) || a === L.find(id))) return; endInline(true); }, 0); };
+    el.addEventListener("keydown", S.edit.kd); el.addEventListener("paste", S.edit.ps); el.addEventListener("blur", S.edit.bl);
   }
   function placeInline() { var el = S.edit && L.find(S.edit.id); if (!el) { inl.style.display = "none"; return; } var r = el.getBoundingClientRect();
     inl.style.left = Math.max(8, Math.min(r.left, WIN.innerWidth - inl.offsetWidth - 8)) + "px"; inl.style.top = Math.max(70, r.top - inl.offsetHeight - 12) + "px"; }
   function endInline(keep) {
     if (!S.edit) return; var ed = S.edit, el = L.find(ed.id); S.edit = null; inl.style.display = "none";
-    if (!el) return; el.removeAttribute("contenteditable"); el.removeAttribute("spellcheck"); if (ed.kd) el.removeEventListener("keydown", ed.kd);
+    if (!el) return; el.removeAttribute("contenteditable"); el.removeAttribute("spellcheck");
+    if (ed.kd) el.removeEventListener("keydown", ed.kd); if (ed.ps) el.removeEventListener("paste", ed.ps); if (ed.bl) el.removeEventListener("blur", ed.bl);
     var html = el.innerHTML;
     if (keep && html !== ed.before) push({ t: "html", el: ed.id, html: html }); else if (!keep) { el.innerHTML = ed.before; }
   }
@@ -337,8 +369,11 @@
       if (i < order.length - 1) row.appendChild(key(t("down"), function () { var o = order.slice(); o.splice(i, 1); o.splice(i + 1, 0, k); setSeals(o, HID); }));
       c.appendChild(row); });
     body.appendChild(c);
-    APPS.forEach(function (a) {
-      var d = mk("details"); d.appendChild(mk("summary", null, (a.name && (a.name[S.wlang] || a.name.en)) || a.k)); var inn = mk("div", "in"); d.appendChild(inn);
+    var inRoom = D.documentElement.classList.contains("in-room") ? (location.hash || "").replace(/^#/, "") : "";
+    APPS.slice().sort(function (x, y) { return (y.slug === inRoom) - (x.slug === inRoom); }).forEach(function (a) {
+      var nm = (a.name && (a.name[S.wlang] || a.name.en)) || a.k;
+      var d = mk("details"); d.appendChild(mk("summary", null, t("roomOf", { app: nm }))); var inn = mk("div", "in"); d.appendChild(inn);
+      if (a.slug === inRoom) d.open = true; inn.appendChild(mk("p", "hint", t("leave")));
       FIELDS.forEach(function (f) { var v = a[f[0]]; if (!v) return; var cur = v[S.wlang] != null ? v[S.wlang] : v.en; if (Array.isArray(cur)) cur = cur.join("\n");
         inn.appendChild(field(t(f[1]), text(cur, function (val) { push({ t: "app", k: a.k, field: f[0], lang: S.wlang, value: f[0] === "tries" ? val.split(/\n+/).filter(Boolean) : val }); }, !!f[2]))); });
       if (a.date != null) inn.appendChild(field(t("fDate"), text(a.date, function (val) { push({ t: "app", k: a.k, field: "date", value: val }); })));
@@ -355,7 +390,12 @@
     });
     /* every word the rooms and the bar say, searched */
     var Wd = g("W"); if (!Wd || !Wd.en) return;
-    var wc = mk("div", "ops-card"); wc.appendChild(mk("h3", null, t("words"))); wc.appendChild(mk("p", "hint", t("wordsHint")));
+    var rw = mk("div", "ops-card"); rw.appendChild(mk("h3", null, t("roomWords"))); rw.appendChild(mk("p", "hint", t("leave")));
+    [["tour", "wTour"], ["alone", "wAlone"], ["tryH", "wTry"], ["runs", "wRuns"], ["thisDemo", "wShown"]].forEach(function (x) { if (typeof Wd.en[x[0]] !== "string") return;
+      var cur = (Wd[S.wlang] && typeof Wd[S.wlang][x[0]] === "string") ? Wd[S.wlang][x[0]] : Wd.en[x[0]];
+      rw.appendChild(field(t(x[1]), text(cur, function (val) { push({ t: "word", key: x[0], lang: S.wlang, value: val }); }))); });
+    body.appendChild(rw);
+    var wc = mk("div", "ops-card"); wc.appendChild(mk("h3", null, t("allWords"))); wc.appendChild(mk("p", "hint", t("wordsHint")));
     var sq = mk("input", "ops-search"); sq.type = "text"; sq.placeholder = t("search"); sq.value = S.wq; wc.appendChild(sq); var list = mk("div"); wc.appendChild(list);
     function paintWords() { list.innerHTML = ""; var q = S.wq.toLowerCase(), keys = Object.keys(Wd.en).filter(function (k) { var e = Wd.en[k], f = Wd.fr && Wd.fr[k];
         if (typeof e !== "string") return false; return !q || k.toLowerCase().indexOf(q) >= 0 || e.toLowerCase().indexOf(q) >= 0 || (typeof f === "string" && f.toLowerCase().indexOf(q) >= 0); });
