@@ -2,11 +2,12 @@ THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved
 NO LICENCE IS GRANTED. See LICENCE.txt.
 
 The Offline Project, its apps for every device
-Pass: 6
-Stamp: op6
+Pass: 7
+Stamp: op7
 Build: 2026-12-30
-Carries: the hall of the site, with Carpe Diem 1122 (its committee demo, open without an access code), The Forge 674
-(its demonstration), Ingenium 9.11 (its demo edition), Inkwell 7.56 and Clavis 221.
+Carries: the hall of the site, with Carpe Diem 1122 (its committee demo, open without an access code), The Forge 676
+(its demonstration), Ingenium 9.11 (its demo edition), Inkwell 7.56 and Clavis 221; the hall without Inkwell carries the same.
 Since build 3 (30 December 2026): the Offline Project's own Author Studio, opened from Author in the top bar (studio/).
 Since build 4 (30 December 2026): with Author open, a click on any words writes in them where they are; the hall's parts are tabs in its top bar.
 Since build 6 (30 December 2026): each app's committee demo is the one carried where it has one (Carpe Diem's, from 1122).
+Since build 7 (30 December 2026): each app's page keeps its storage in a corner of its own again (op:<app>:), as the hall's builder writes it.

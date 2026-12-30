@@ -21,6 +21,13 @@ page are an older app of November 2026, not The Offline Project.
 (9t06, its demonstration), Ingenium 8.98 (its demo edition), Inkwell 7.56 and Clavis 215. The hall itself is as it was. The apps
 for your devices are build 2, carrying the same.
 
+**Build 7 (30 December 2026): The Forge's demonstration at 676, and every app in its own corner again.** The Forge's
+demonstration is made from The Forge 676 (Tabula's pale band fixed; the five rooms read clearly by Day and by Night) and carries
+Carpe Diem 1122, Ingenium 9.11 and, in the hall of four, Inkwell 7.56. The hall without Inkwell now carries Ingenium 9.11 and Clavis
+221 (it carried 8.98 and 215). Builds 5 and 6 had copied three pages in without the shim that keeps each app's storage in a corner
+of its own; it is back on every page. The hall names the builds it carries truly again, and its offline keeper takes a new name,
+so an installed site lets the old copies go.
+
 **Build 6 (30 December 2026): Carpe Diem's committee demo, open without an access code.** The owner's words: "that is the demo
 that is supposed to be featured on the Offline Project app and website, that goes for all of the other apps, their committee demos
 should be featured". Carpe Diem's card opens its committee demo at build 1122 (it carried the public sample, 1121): Tabula no

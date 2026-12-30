@@ -1,4 +1,62 @@
 <!doctype html>
+<meta charset="utf-8"><script id="op-shim">/* THE OFFLINE PROJECT'S MASTER DEMONSTRATION: the apps share one web address here, so each keeps its storage and its
+   signals between windows in a corner of its own (keys, databases and channels named op:<app>:), and none installs a service worker that would
+   answer for the others.
+   The frames an app makes inside itself (from text, or blank and filled from outside) are given the same corner, as they share
+   the app's own storage at home. */
+(function S(P){var H=Object.prototype.hasOwnProperty;
+function wrap(real){if(!real)return real;function own(){var o=[];for(var j=0;j<real.length;j++){var k=real.key(j);if(k&&k.indexOf(P)===0)o.push(k.slice(P.length));}return o;}
+var api={getItem:function(k){return real.getItem(P+k);},setItem:function(k,v){real.setItem(P+k,String(v));},removeItem:function(k){real.removeItem(P+k);},clear:function(){own().forEach(function(k){real.removeItem(P+k);});},key:function(i){var o=own();return i>=0&&i<o.length?o[i]:null;}};
+return new Proxy(api,{get:function(t,p){if(p==="length")return own().length;if(typeof p!=="string")return undefined;if(H.call(api,p))return api[p];var v=real.getItem(P+p);return v===null?undefined:v;},
+set:function(t,p,v){if(typeof p==="string"&&!H.call(api,p))real.setItem(P+p,String(v));return true;},deleteProperty:function(t,p){if(typeof p==="string")real.removeItem(P+p);return true;},
+has:function(t,p){return typeof p==="string"&&(H.call(api,p)||p==="length"||real.getItem(P+p)!==null);},ownKeys:function(){return own();},
+getOwnPropertyDescriptor:function(t,p){if(typeof p==="string"&&!H.call(api,p)){var v=real.getItem(P+p);if(v!==null)return{value:v,writable:true,enumerable:true,configurable:true};}return undefined;}});}
+function install(W){
+try{if(!W||W.__opShimP===P)return;Object.defineProperty(W,"__opShimP",{value:P,configurable:true});}catch(e){return;}
+try{var L=wrap(W.localStorage);Object.defineProperty(W,"localStorage",{get:function(){return L;},configurable:true});}catch(e){}
+try{var SS=wrap(W.sessionStorage);Object.defineProperty(W,"sessionStorage",{get:function(){return SS;},configurable:true});}catch(e){}
+try{var I=W.indexedDB;if(I){var o=I.open.bind(I),d=I.deleteDatabase.bind(I);I.open=function(n,v){return v===undefined?o(P+n):o(P+n,v);};I.deleteDatabase=function(n){return d(P+n);};
+if(I.databases){var ds=I.databases.bind(I);I.databases=function(){return ds().then(function(a){return a.filter(function(x){return x&&x.name&&x.name.indexOf(P)===0;}).map(function(x){return{name:x.name.slice(P.length),version:x.version};});});};}}}catch(e){}
+try{var C=W.caches;if(C){var co=C.open.bind(C),cx=C["delete"].bind(C),ch=C.has.bind(C),ck=C.keys.bind(C);C.open=function(n){return co(P+n);};C["delete"]=function(n){return cx(P+n);};C.has=function(n){return ch(P+n);};
+C.keys=function(){return ck().then(function(a){return a.filter(function(x){return x.indexOf(P)===0;}).map(function(x){return x.slice(P.length);});});};}}catch(e){}
+try{if(W.navigator.serviceWorker)W.navigator.serviceWorker.register=function(){return new Promise(function(){});};}catch(e){}
+/* 27 December 2026: each app's signals between its own windows (BroadcastChannel) in its own corner too, as its storage is: on this one
+   address The Forge (and the Carpe Diem it carries) and Carpe Diem's own room spoke on the same channel names, so Night could cross from one
+   room to another (her rule of 27 December 2026: each app stands on its own). Within one app, its windows still hear each other. */
+try{var BC=W.BroadcastChannel;if(BC&&!BC.__opP){var NB=function(n){return new BC(P+String(n));};NB.prototype=BC.prototype;NB.__opP=P;W.BroadcastChannel=NB;}}catch(e){}
+try{var IP=W.HTMLIFrameElement&&W.HTMLIFrameElement.prototype;if(IP&&!H.call(IP,"__opP")){Object.defineProperty(IP,"__opP",{value:P});
+var F=Object.getOwnPropertyDescriptor(IP,"srcdoc"),CW=Object.getOwnPropertyDescriptor(IP,"contentWindow"),CD=Object.getOwnPropertyDescriptor(IP,"contentDocument");
+if(F&&F.set){var TAG="<scr"+"ipt>("+S.toString()+")("+JSON.stringify(P)+");</scr"+"ipt>";Object.defineProperty(IP,"srcdoc",{configurable:true,enumerable:F.enumerable,get:F.get,set:function(v){v=String(v);if(v.indexOf("function S(P)")<0){var m=/^\s*<!doctype[^>]*>/i.exec(v);v=m?v.slice(0,m[0].length)+TAG+v.slice(m[0].length):TAG+v;}F.set.call(this,v);}});}
+if(CW&&CW.get)Object.defineProperty(IP,"contentWindow",{configurable:true,enumerable:CW.enumerable,get:function(){var w=CW.get.call(this);if(w)install(w);return w;}});
+if(CD&&CD.get)Object.defineProperty(IP,"contentDocument",{configurable:true,enumerable:CD.enumerable,get:function(){var d=CD.get.call(this);try{if(d&&d.defaultView)install(d.defaultView);}catch(e){}return d;}});}}catch(e){}}
+install(window);
+})("op:clavis:");</script><script id="op-home">/* THE OFFLINE PROJECT: opened on its own, outside the hall's frame, this app carries a key back to the hall */
+(function(){try{if(window.top!==window)return;}catch(e){return;}var HOME="../index.html";
+function fr(){try{var d=document.documentElement,b=document.body;return /^fr/.test(d.lang||"")&&!(b&&b.getAttribute("data-lang")==="en")||!!(b&&(b.getAttribute("data-lang")==="fr"||b.classList.contains("lang-fr")));}catch(e){return false;}}
+/* the window that opened this one (the one-file app opens each app in a window of its own, at an address of its own) is
+   asked to show the hall, by a message where it cannot be called, and this window closes; else the hall's page opens here */
+function back(){var o=null;try{o=window.opener;}catch(e){}
+if(o&&!o.closed){try{o.__opGo("");}catch(e){try{o.postMessage({opHome:1},"*");}catch(x){}}try{o.focus();}catch(e){}try{window.close();}catch(e){}
+setTimeout(function(){if(!window.closed){if(HOME)location.href=HOME;else try{history.back();}catch(e){}}},400);return;}
+if(HOME){location.href=HOME;return;}try{history.back();}catch(e){}}
+var CSS="#op-home-key{position:fixed;z-index:2147483647;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);margin:0;"+
+"font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;letter-spacing:.02em;white-space:nowrap;padding:7px 13px;border-radius:999px;cursor:pointer;"+
+"color:#3b2f17;background:rgba(251,245,230,.94);border:1px solid rgba(143,107,43,.55);box-shadow:0 2px 0 rgba(40,22,68,.18),0 4px 10px rgba(40,22,68,.14);"+
+"-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .1s cubic-bezier(.34,1.35,.64,1),box-shadow .12s;-webkit-tap-highlight-color:transparent}"+
+"#op-home-key:hover{transform:translateX(-50%) translateY(-1px);box-shadow:0 3px 0 rgba(40,22,68,.18),0 6px 14px rgba(40,22,68,.16)}"+
+"#op-home-key:active{transform:translateX(-50%) translateY(1px);box-shadow:inset 0 2px 4px rgba(40,22,68,.22)}"+
+"#op-home-key:focus-visible{outline:2px solid #8f6b2b;outline-offset:3px}"+
+"@media (prefers-color-scheme:dark){#op-home-key{color:#f3e9cf;background:rgba(31,25,41,.94);border-color:rgba(217,184,102,.5);box-shadow:0 2px 0 rgba(0,0,0,.6),0 4px 10px rgba(0,0,0,.4)}}"+
+"@media print{#op-home-key{display:none}}";
+/* the key sits outside the app's body, after it: an app's door or dialog marks the body's other parts inert and covers them,
+   and the key must stay pressable over any of them */
+function put(){try{var b=document.documentElement;if(!b||!document.body)return;var k=document.getElementById("op-home-key"),f=fr(),w="\u2190 The Offline Project",a=f?"Revenir \u00e0 The Offline Project":"Back to The Offline Project";
+if(!document.getElementById("op-home-style")){var st=document.createElement("style");st.id="op-home-style";st.textContent=CSS;(document.head||b).appendChild(st);}
+if(!k){k=document.createElement("button");k.type="button";k.id="op-home-key";k.addEventListener("click",back);}
+if(k.parentNode!==b||b.lastElementChild!==k)b.appendChild(k);if(k.hasAttribute("inert"))k.removeAttribute("inert");
+if(k.textContent!==w){k.textContent=w;k.title=a;k.setAttribute("aria-label",a);}}catch(e){}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",put);else put();
+window.addEventListener("load",put);setInterval(put,1500);})();</script><style id="op-no-bars">*{scrollbar-width:none!important;-ms-overflow-style:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}</style><script id="op-no-bars-frames">(function(){var CSS="*{scrollbar-width:none!important;-ms-overflow-style:none!important}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}";function dress(d){try{if(!d||!d.documentElement||d.getElementById("op-no-bars"))return;var s=d.createElement("style");s.id="op-no-bars";s.textContent=CSS;(d.head||d.documentElement).appendChild(s);}catch(e){}}function hook(f){if(f.__opNb)return;f.__opNb=1;var go=function(){try{if(f.contentWindow)watch(f.contentWindow);}catch(e){}};f.addEventListener("load",go);go();}function watch(w){try{var d=w.document;if(!d||!d.documentElement)return;dress(d);if(d.__opNbW)return;d.__opNbW=1;var all=d.getElementsByTagName("iframe"),each=function(){for(var i=0;i<all.length;i++)hook(all[i]);};each();new w.MutationObserver(each).observe(d.documentElement,{childList:true,subtree:true});}catch(e){}}if(document.documentElement)watch(window);else document.addEventListener("DOMContentLoaded",function(){watch(window);});})();</script>
 <!-- CLAVIS | Copyright (c) 2026 Yannie D. Forest. All rights reserved. NO LICENCE IS GRANTED beyond Clavis's own licence
      (LICENCE.txt, also in About Clavis). No copying, adaptation, redistribution, reverse engineering or commercial use without
      the owner's written permission. The parts carried inside under their own licences (WordNet, SCOWL, citeproc-js, the CSL
