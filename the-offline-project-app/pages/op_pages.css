@@ -1,0 +1,52 @@
+/* THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved.  NO LICENCE IS GRANTED. See LICENCE.txt.
+   ============ THE OFFLINE PROJECT IN PAGES, AS HER OTHER APPS ARE (30 December 2026; a preview for her approval) ============
+   Her words (30 December 2026): "I also don't like how the Offline Project is just a long page that I have to tediously continously
+   scroll through with no end. The Offline Project app violates my rules and ways of working, please fix it and redesign it so that it
+   matches my other apps and how I like for them to be displayed."
+   So, as in Ingenium, Phaistos and Carpe Diem: a side bar at the left with the project's seven parts and its five apps, and one page
+   at a time beside it, each ending with the way to the page before and the page after. Nothing scrolls without end. In the hall's own
+   colours, so it has the hall's Day look and its Night look and follows the light at once; the page chosen stands raised with a fine
+   gold edge, never shaded purple; nothing moves by itself. On a phone the side bar folds away behind a Pages key. */
+html.op-pages .bar .nav{display:none !important}
+/* the top bar runs the whole width, its brand above the side bar and its keys (Author, the language and the light) at the right end */
+html.op-pages .bar-in{max-width:none;padding-left:18px;padding-right:22px}
+html.op-pages .bar .minikeys{margin-left:auto !important}
+html.op-pages #main{display:grid;grid-template-columns:268px minmax(0,1fr);align-items:start}
+html.op-pages #main > :not(.opp-side){grid-column:2;min-width:0}
+html.op-pages #foot{margin-left:268px}
+.opp-side{grid-column:1;grid-row:1 / span 6;position:-webkit-sticky;position:sticky;top:var(--opp-top,63px);height:calc(100vh - var(--opp-top,63px));
+  overflow:auto;box-sizing:border-box;padding:20px 14px 28px 16px;border-right:1px solid var(--hair);background:var(--paper-2,var(--paper));
+  transition:background-color .35s ease}
+.opp-group{margin:0 0 20px}
+.opp-group h4{margin:0 0 10px 12px;font:600 11px/1.4 var(--fc),Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.opp-link{display:flex;align-items:center;gap:11px;box-sizing:border-box;width:100%;margin:0 0 5px;padding:8px 12px;border-radius:13px;border:1px solid transparent;
+  background:none;color:var(--ink-2);font:500 15.5px/1.3 var(--ft),Georgia,serif;text-align:left;text-decoration:none;cursor:pointer;
+  transition:transform .16s cubic-bezier(.34,1.35,.64,1),box-shadow .16s ease,background-color .2s ease,color .2s ease}
+.opp-link:hover{color:var(--ink-1);background:var(--card);border-color:var(--hair);transform:translateY(-2px);box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop)}
+.opp-link:active{transform:translateY(1px);box-shadow:var(--hi),0 1px 0 var(--edge-card)}
+.opp-link[aria-current="page"]{color:var(--ink-1);background:var(--card);border-color:var(--gilt);transform:translateY(-2px);box-shadow:var(--hi),0 2px 0 var(--edge-card),var(--drop)}
+.opp-link .n{flex:0 0 26px;font:600 12.5px/1 var(--fc),Georgia,serif;letter-spacing:.06em;color:var(--gold);text-align:center}
+.opp-link .sl{flex:0 0 30px;width:30px;height:30px;border-radius:50%;object-fit:contain}
+.opp-link .t{flex:1 1 auto;min-width:0}
+.opp-link .t small{display:block;margin-top:2px;font:400 12px/1.3 var(--sans);color:var(--ink-3)}
+html.op-pages #hall > section{display:none}
+html.op-pages #hall > section.opp-on{display:block}
+html.op-pages #hall > section.opp-on.band{padding-top:48px}
+html.op-pages #hall > section.opp-on.hero{padding-top:40px}
+.opp-turn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;max-width:1160px;margin:0 auto;padding:0 32px 44px;box-sizing:border-box}
+.opp-turn .key{max-width:48%}
+.opp-turn .key .k{font:600 11px/1 var(--fc),Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-right:8px}
+.opp-turn .nx{margin-left:auto}
+#oppKey{display:none}
+@media (max-width:860px){
+  html.op-pages #main{display:block}
+  html.op-pages #foot{margin-left:0}
+  #oppKey{display:inline-flex;margin-right:10px}
+  .opp-side{position:fixed;z-index:45;left:0;top:var(--opp-top,63px);bottom:0;height:auto;width:min(300px,86vw);transform:translateX(-104%);
+    box-shadow:12px 0 28px -18px rgba(40,22,68,.35);transition:transform .25s ease,background-color .35s ease}
+  html.opp-drawer .opp-side{transform:none}
+  .opp-turn{padding:0 18px 36px}
+  .opp-turn .key{max-width:100%}
+}
+@media (max-width:640px){html.op-pages .bar .brand b{display:none}html.op-pages .bar-in{padding-left:10px;padding-right:10px}#oppKey{margin-right:6px}}
+@media (prefers-reduced-motion:reduce){.opp-link,.opp-side{transition:none}}
