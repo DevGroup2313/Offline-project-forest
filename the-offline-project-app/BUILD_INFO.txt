@@ -2,8 +2,8 @@ THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved
 NO LICENCE IS GRANTED. See LICENCE.txt.
 
 The Offline Project, its apps for every device
-Pass: 4
-Stamp: op4
+Pass: 5
+Stamp: op5
 Build: 2026-12-30
 Carries: the hall of the site, with Carpe Diem 1093 (its Public sample), The Forge 674 (its demonstration),
 Ingenium 8.98 (its demo edition), Inkwell 7.56 and Clavis 215.

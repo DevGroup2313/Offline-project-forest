@@ -21,6 +21,8 @@ page are an older app of November 2026, not The Offline Project.
 (9t06, its demonstration), Ingenium 8.98 (its demo edition), Inkwell 7.56 and Clavis 215. The hall itself is as it was. The apps
 for your devices are build 2, carrying the same.
 
+**Build 5 (30 December 2026): the demonstrations it carries, brought up to date.** Carpe Diem's public sample is build 1121 (it carried 1093), Ingenium's demo edition is 9.11 (it carried 8.67), and Clavis, its search engine, is 221 (it carried 179). The Forge's demonstration (674) and Inkwell are as they were. The owner's rule of the same day: every edition follows every build (CLAUDE.md, EDITIONS.md).
+
 **Build 4 (30 December 2026): write on the page itself, and the parts as tabs.** With **Author** open, a click on any words writes in
 them where they are, kept when you click elsewhere. The hall keeps its design, and its parts are now tabs in the top bar, one at a time.
 
