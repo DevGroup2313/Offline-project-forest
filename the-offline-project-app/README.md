@@ -15,6 +15,33 @@ edition; Inkwell 7.56; Clavis 214), and opens with no connection. What you make 
 | iPhone and iPad | TheOfflineProject.ipa | with Sideloadly and your Apple ID, over the cable |
 | Fire tablet and Android | the-offline-project.apk | open it from Downloads, Install |
 
+## The Author Studio (build 3, 30 December 2026)
+
+Her words: "It is supposed to be downloadable from GitHub with the ready-made apps and have the Author Studio fully built-in ...
+I am supposed to be able to freely edit and make changes inside of the app and have full authorship and control of the entire app
+and the edit and create different versions and editions of the app for different audiences and so forth."
+
+The apps are the owner's own copies, so each carries the Offline Project's own Author Studio (`studio/op_studio.js` and
+`studio/op_studio.css`, laid into the hall by `pack_site.py` with the author's switch on); the website stays as readers see it.
+Author, in the top bar beside the language and the light, opens it at the right with the page live beside it (on a phone, below):
+
+- **The page**: choose any part of the page and rewrite its words on the page itself (bold, italic), change where a link leads or a
+  picture, hide a part in this version (gone for readers, faded while editing), move it, delete it, or add a paragraph, a heading, a
+  quotation, a picture with its Night picture, a divider or a footnote after it;
+- **Rooms**: which apps a version shows and in what order; each app's name, line, about, Try this, where it runs and date, in
+  English and French; the screen and the edition it opens on, and whether only that edition shows; the editions' names; every
+  word of the rooms and the bar;
+- **Look**: the colours by Day and by Night, the type, the depth, the size, the space and the corners; the page's title,
+  description and loading line;
+- **Versions**: the main version and any number of others (for a committee, for the public), each with its own changes;
+- **Change log**: every change, newest first, each undone on its own;
+- **Publish**: a version's changes saved as a file (by the Mac and Windows apps' Save dialog, the iPhone's and Fire tablet's save
+  sheet) and brought back in; a copy of the page as readers will see it. `studio/bake_steps.py CHANGES.json .` lays a saved
+  version into the website's hall, so that every reader sees it.
+
+Every change is kept on the device as it is made, as a step laid over the page as built (the hall's own layer), so a later build
+keeps it. `studio/t_studio.js` checks it (17 checks).
+
 ## How each is made
 
 GitHub builds every app from this repository alone (`.github/workflows/offline-project-*.yml`), whenever the site or this

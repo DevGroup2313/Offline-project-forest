@@ -7,11 +7,15 @@ devices." Each app (Mac, Windows, iPhone and iPad, Fire tablet) carries the site
 the hall (index.html), its manifest, its pictures and icons (assets/) and the five apps it carries (apps/), so that it opens
 with no connection and nothing a visitor makes leaves the device.
 
-Two things differ from the website, and only these:
+Three things differ from the website, and only these:
   1. the hall's own type (Cinzel, Cormorant and Gelasio) travels with the app in fonts/ (each under the SIL Open Font
      Licence, fonts/OFL.txt), so the hall's three links to Google's fonts become one link to fonts/fonts.css;
   2. the website's offline keeper (sw.js) is left out: an app keeps its own files, and a keeper inside an app would only
-     store a second copy of every app it opens.
+     store a second copy of every app it opens;
+  3. (30 December 2026) the apps are the owner's own copies, so they carry the Offline Project's own Author Studio (studio/):
+     the author's switch on, the studio's look and its script laid in at the end of the hall. Her words: "It is supposed to be
+     downloadable from GitHub with the ready-made apps and have the Author Studio fully built-in". The website stays as
+     readers see it.
 Every other file is copied byte for byte; each change is found exactly once, or the pass stops.
 
 usage: pack_site.py REPO_ROOT OUT_DIR
@@ -39,6 +43,26 @@ for g in GOOGLE:
 hall = hall.replace(GOOGLE[0], "", 1).replace(GOOGLE[1], "", 1).replace(GOOGLE[2], LOCAL, 1)
 if "fonts.googleapis.com" in hall or "fonts.gstatic.com" in hall:
     sys.exit("pack_site: the hall still names Google's fonts")
+
+# the Author Studio, the Offline Project's own: the author's switch on, its look and its script at the end of the hall
+AUTHOR_OFF = '"author": false'
+if hall.count(AUTHOR_OFF) != 1:
+    sys.exit("pack_site: the hall's author switch was not found once")
+hall = hall.replace(AUTHOR_OFF, '"author": true', 1)
+studio_css = open(os.path.join(HERE, "studio", "op_studio.css"), encoding="utf-8").read()
+studio_js = open(os.path.join(HERE, "studio", "op_studio.js"), encoding="utf-8").read()
+if "</style" in studio_css or "</script" in studio_js:
+    sys.exit("pack_site: the studio holds a closing tag")
+if hall.count("</body>") != 1:
+    sys.exit("pack_site: the hall's end was not found once")
+# the studio reads what the hall holds of the apps, their words and this version through one window the hall's own script opens
+HALL_END = "build: BUILD, knock: knock, toast: null\n};"
+if hall.count(HALL_END) != 1:
+    sys.exit("pack_site: the hall's window for the studio was not found once")
+hall = hall.replace(HALL_END, "build: BUILD, knock: knock, toast: null,\n  /* (the Author Studio, in the apps) what the hall holds of the apps, "
+                    "their words and this version, read when it is wanted */\n  state: function () { return { apps: APPS, words: W, hidden: HIDDEN_APPS, "
+                    "order: SEAL_ORDER, editionOf: EDITION_OF, editionOnly: EDITION_ONLY, meta: META }; } };", 1)
+hall = hall.replace("</body>", '<style id="ops-css">\n' + studio_css + '</style>\n<script id="ops-js">\n' + studio_js + "</script>\n</body>", 1)
 
 # the five apps the hall opens, and the parts The Forge's demonstration joins as it opens
 forge = open(os.path.join(ROOT, "apps", "the-forge.html"), encoding="utf-8").read()

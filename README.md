@@ -21,6 +21,11 @@ page are an older app of November 2026, not The Offline Project.
 (9t06, its demonstration), Ingenium 8.98 (its demo edition), Inkwell 7.56 and Clavis 215. The hall itself is as it was. The apps
 for your devices are build 2, carrying the same.
 
+**Build 3 (30 December 2026): the Author Studio in the apps.** The apps for Mac, Windows, iPhone and iPad, and Fire tablet now
+carry the Offline Project's own Author Studio: press **Author** in the top bar, beside the language and the light, to rewrite,
+hide, move and add parts of the page, set each app's room, the look by Day and by Night, and keep versions for different readers.
+What it holds and how a version is published: `the-offline-project-app/README.md`. The website stays as readers see it.
+
 **The new page (27 December 2026).** The hall now opens on the research question, for doctoral committees and every other
 reader: the argument, the study, the instruments (the apps), the principles behind them, their demonstrations and the sources.
 Author, the language (with a list of its own) and the light share one slim bar at the top; nothing moves by itself and nothing
