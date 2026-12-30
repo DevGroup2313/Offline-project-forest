@@ -42,7 +42,7 @@
       pick: "Choose a part on the page", picking: "Point at a part of the page and press it. Escape stops.", stopPick: "Stop choosing",
       none: "No part chosen yet. Press Choose a part on the page, then press any words, card, picture or heading.",
       chosen: "The part chosen", around: "Choose the part around it", rewrite: "Rewrite it on the page", rewriteHint: "Type on the page itself. Done keeps it; Escape leaves it as it was.",
-      container: "This part holds other parts. To rewrite words, choose a heading or a paragraph inside it.",
+      container: "This part holds other parts. To rewrite words, click a heading or a paragraph inside it.",
       done: "Done", link: "Where it leads", linkSet: "Keep the address", pic: "Change the picture", alt: "What the picture shows (read aloud to those who cannot see it)", altSet: "Keep it",
       hide: "Hide in this version", show: "Show again", up: "Move up", down: "Move down", delPart: "Delete it", delAsk: "Delete this part from this version? Undo is in the Change log.",
       add: "Add after it", aPara: "A paragraph", aHead: "A heading", aQuote: "A quotation", aPic: "A picture", aRule: "A divider", aNote: "A footnote at its end",
@@ -84,7 +84,7 @@
       pick: "Choisir une partie de la page", picking: "Pointez une partie de la page et appuyez dessus. Échap arrête.", stopPick: "Arrêter de choisir",
       none: "Aucune partie choisie. Appuyez sur Choisir une partie de la page, puis sur des mots, une carte, une image ou un titre.",
       chosen: "La partie choisie", around: "Choisir la partie qui l’entoure", rewrite: "La réécrire sur la page", rewriteHint: "Écrivez sur la page même. Terminé la garde ; Échap la laisse telle quelle.",
-      container: "Cette partie en contient d’autres. Pour réécrire des mots, choisissez un titre ou un paragraphe à l’intérieur.",
+      container: "Cette partie en contient d’autres. Pour réécrire des mots, cliquez sur un titre ou un paragraphe à l’intérieur.",
       done: "Terminé", link: "Où mène le lien", linkSet: "Garder l’adresse", pic: "Changer l’image", alt: "Ce que montre l’image (lu à voix haute à qui ne la voit pas)", altSet: "Le garder",
       hide: "Masquer dans cette version", show: "Montrer de nouveau", up: "Monter", down: "Descendre", delPart: "La supprimer", delAsk: "Supprimer cette partie de cette version ? L’annulation est dans le Journal.",
       add: "Ajouter après", aPara: "Un paragraphe", aHead: "Un titre", aQuote: "Une citation", aPic: "Une image", aRule: "Un séparateur", aNote: "Une note à la fin",
@@ -269,8 +269,7 @@
     var q = mk("div", "ops-quote", snip(el.textContent || el.getAttribute("alt") || "", 420)); s.appendChild(q);
     var up = el.parentElement ? el.parentElement.closest("[data-op]") : null;
     var r0 = mk("div", "ops-row"); if (up && onSurface(up)) r0.appendChild(key(t("around"), function () { S.sel = up.getAttribute("data-op"); placeSel(); paintBody(); })); s.appendChild(r0);
-    if (wordsOnly(el)) { s.appendChild(mk("h4", null, t("rewrite"))); s.appendChild(mk("p", "hint", t("rewriteHint"))); s.appendChild(key(t("rewrite"), function () { startInline(el); }, "pri")); }
-    else if (!/^(img)$/i.test(el.tagName)) s.appendChild(mk("p", "hint", t("container")));
+    if (!wordsOnly(el) && !/^(img)$/i.test(el.tagName)) s.appendChild(mk("p", "hint", t("container")));
     if (el.tagName === "A") { var lk = text(el.getAttribute("href") || "", function () {}, false, "url"); s.appendChild(field(t("link"), lk));
       s.appendChild(key(t("linkSet"), function () { var v = lk.value.trim(); if (!/^\s*(javascript|vbscript|data):/i.test(v)) push({ t: "attr", el: S.sel, name: "href", value: v }); })); }
     if (el.tagName === "IMG") { var fi = mk("input"); fi.type = "file"; fi.accept = "image/*"; s.appendChild(field(t("pic"), fi));
