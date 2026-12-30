@@ -4,7 +4,7 @@ Every build of The Offline Project is made into every edition below, in the same
 
 | Edition | Where it lives | Devices | Build | Made by | Checked by |
 | --- | --- | --- | --- | --- | --- |
-| The apps | Releases `the-offline-project-mac`, `-windows`, `-ios`, `-fire` | Mac, Windows, iPhone and iPad, Fire | build 5 (30 December 2026) | `the-offline-project-app/pack_site.py`, then the four builds | `tabs/t_tabs.js`, `studio/t_studio.js` |
-| The website | branch `claude/magical-darwin-ppq4pn` (theofflineproject.ink) | web | build 5 (30 December 2026) | the same `index.html` | `tabs/t_tabs.js` |
-| The demonstrations it carries | `apps/`: Carpe Diem's public sample, Ingenium's demo, Clavis, The Forge's demonstration, Inkwell | (inside) | Carpe Diem 1121, Ingenium 9.11, Clavis 221 (build 5, 30 December 2026); The Forge 674 and Inkwell behind | each app's own edition, copied in as its own step | the build's tests |
+| The apps | Releases `the-offline-project-mac`, `-windows`, `-ios`, `-fire` | Mac, Windows, iPhone and iPad, Fire | build 6 (30 December 2026) | `the-offline-project-app/pack_site.py`, then the four builds | `tabs/t_tabs.js`, `studio/t_studio.js` |
+| The website | branch `claude/magical-darwin-ppq4pn` (theofflineproject.ink) | web | build 6 (30 December 2026) | the same `index.html` | `tabs/t_tabs.js` |
+| The demonstrations it carries | `apps/`: each app's committee demo where it has one (Carpe Diem's), else its own demo: Ingenium's demo edition, Clavis (its full edition until its committee demo is published), The Forge's demonstration, Inkwell | (inside) | Carpe Diem 1122 (committee demo), Ingenium 9.11, Clavis 221 (build 6, 30 December 2026); The Forge 674 and Inkwell behind | copied in as their own step | `tabs/t_tabs.js` |
 | Offline-pro | an older iPhone shell, not built | — | — | — | — |
