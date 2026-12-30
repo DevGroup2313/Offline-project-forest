@@ -28,10 +28,12 @@ const ok = (c, what, got) => { if (c) { pass++; console.log('PASS', what); } els
   ok(await p.evaluate(() => document.documentElement.classList.contains('in-room') && !document.getElementById('room').hidden), 'an app\'s room still opens');
   await p.evaluate(() => { location.hash = '#argument'; }); await p.waitForTimeout(700);
   ok(JSON.stringify(await on()) === '["argument"]' && await p.evaluate(() => !document.documentElement.classList.contains('in-room')), 'and the hall comes back at the part asked for');
-  await p.click('#authorKey'); await p.waitForTimeout(400);
-  await p.click('#nav a[href="#principles"]'); await p.waitForTimeout(500);
-  ok(JSON.stringify(await on()) === '["principles"]' && !(await p.evaluate(() => !!document.querySelector('[contenteditable="true"]'))), 'with the studio open, the tabs still lead');
-  await p.click('#themeKey'); await p.waitForTimeout(600); await p.click('#authorKey'); await p.waitForTimeout(300);
+  if (await p.$('#authorKey')) {   /* (the apps carry the Author Studio; the website does not) */
+    await p.click('#authorKey'); await p.waitForTimeout(400);
+    await p.click('#nav a[href="#principles"]'); await p.waitForTimeout(500);
+    ok(JSON.stringify(await on()) === '["principles"]' && !(await p.evaluate(() => !!document.querySelector('[contenteditable="true"]'))), 'with the studio open, the tabs still lead');
+    await p.click('#themeKey'); await p.waitForTimeout(600); await p.click('#authorKey'); await p.waitForTimeout(300);
+  } else { await p.click('#nav a[href="#principles"]'); await p.waitForTimeout(500); ok(JSON.stringify(await on()) === '["principles"]', 'the website: the principles tab'); await p.click('#themeKey'); await p.waitForTimeout(600); }
   await p.screenshot({ path: out + '/tabs_principles_night.png' });
   await p.context().close();
   p = await open(900, 900);

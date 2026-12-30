@@ -65,11 +65,14 @@ if hall.count(HALL_END) != 1:
 hall = hall.replace(HALL_END, "build: BUILD, knock: knock, toast: null,\n  /* (the Author Studio, in the apps) what the hall holds of the apps, "
                     "their words and this version, read when it is wanted */\n  state: function () { return { apps: APPS, words: W, hidden: HIDDEN_APPS, "
                     "order: SEAL_ORDER, editionOf: EDITION_OF, editionOnly: EDITION_ONLY, meta: META }; } };", 1)
-tabs_css = open(os.path.join(HERE, "tabs", "op_tabs.css"), encoding="utf-8").read()
-tabs_js = open(os.path.join(HERE, "tabs", "op_tabs.js"), encoding="utf-8").read()
-if "</style" in tabs_css or "</script" in tabs_js:
-    sys.exit("pack_site: the tabs hold a closing tag")
-hall = hall.replace("</body>", '<style id="opt-css">\n' + tabs_css + '</style>\n<script id="opt-js">\n' + tabs_js + "</script>\n</body>", 1)
+# (the tabs are the hall's own since her approval of 30 December 2026: the website carries them, and so every app; laid in here
+# only for a hall from before them)
+if 'id="opt-js"' not in hall:
+    tabs_css = open(os.path.join(HERE, "tabs", "op_tabs.css"), encoding="utf-8").read()
+    tabs_js = open(os.path.join(HERE, "tabs", "op_tabs.js"), encoding="utf-8").read()
+    if "</style" in tabs_css or "</script" in tabs_js:
+        sys.exit("pack_site: the tabs hold a closing tag")
+    hall = hall.replace("</body>", '<style id="opt-css">\n' + tabs_css + '</style>\n<script id="opt-js">\n' + tabs_js + "</script>\n</body>", 1)
 hall = hall.replace("</body>", '<style id="ops-css">\n' + studio_css + '</style>\n<script id="ops-js">\n' + studio_js + "</script>\n</body>", 1)
 
 # the five apps the hall opens, and the parts The Forge's demonstration joins as it opens
