@@ -21,6 +21,10 @@ page are an older app of November 2026, not The Offline Project.
 (9t06, its demonstration), Ingenium 8.98 (its demo edition), Inkwell 7.56 and Clavis 215. The hall itself is as it was. The apps
 for your devices are build 2, carrying the same.
 
+**Build 10 (31 December 2026): Ingenium 9.13 and Inkwell 7.57.** Ingenium's card opens its committee demo made from
+Ingenium 9.13's demo edition (copy IN-YMBQY5); Inkwell's card opens
+Inkwell 7.57, whose Tabula no longer flashes a pale band at the foot of the page while you type. No access code.
+
 **Build 9 (31 December 2026): Clavis's committee demo.** Clavis's card opens its committee demo (copy CV-JSZVXD, build 222), made
 by Clavis's own tools/editions.py: its terms once, at the first opening, and a mark that names the copy. Every app the hall features
 now opens its committee demo, as the owner asked (30 December 2026): "their committee demos should be featured on the Offline
@@ -79,7 +83,7 @@ demonstration in the page. Every app runs on the visitor's own device, and nothi
   storage under a name of its own, and carries no signature of the author's.
 - **Ingenium 8.98, its demo edition.** It has no Lector page, no app of the author's carried inside it, and no Ingenium
   of its own to package.
-- **Inkwell 7.56.** Its word lists, citation styles and PDF reader are in `apps/vendor/`. It carries its own Author Studio,
+- **Inkwell 7.57.** Its word lists, citation styles and PDF reader are in `apps/vendor/`. It carries its own Author Studio,
   as each app's demonstration here carries its own; the Offline Project's own studio stays out of this public site.
 - **Clavis 215.** The private search engine and browser, as Clavis-Mac publishes it, in a room of its own.
 

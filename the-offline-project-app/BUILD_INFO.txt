@@ -2,14 +2,16 @@ THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved
 NO LICENCE IS GRANTED. See LICENCE.txt.
 
 The Offline Project, its apps for every device
-Pass: 9
-Stamp: op9
-Build: 2026-12-30
+Pass: 10
+Stamp: op10
+Build: 2026-12-31
 Carries: the hall of the site, with each app's committee demo where it has one: Carpe Diem 1122 (no access code), The Forge 676 (FG-4DU782)
-and Ingenium 9.11 (IN-YMBQY5); Inkwell 7.56, and Clavis 222 (its committee demo, CV-JSZVXD); the hall without Inkwell carries the same.
+and Ingenium 9.13 (IN-YMBQY5); Inkwell 7.57, and Clavis 222 (its committee demo, CV-JSZVXD); the hall without Inkwell carries the same.
 Since build 3 (30 December 2026): the Offline Project's own Author Studio, opened from Author in the top bar (studio/).
 Since build 4 (30 December 2026): with Author open, a click on any words writes in them where they are; the hall's parts are tabs in its top bar.
 Since build 6 (30 December 2026): each app's committee demo is the one carried where it has one (Carpe Diem's, from 1122).
 Since build 7 (30 December 2026): each app's page keeps its storage in a corner of its own again (op:<app>:), as the hall's builder writes it.
 Since build 8 (31 December 2026): Ingenium's and The Forge's committee demos (her answer of 31 December, "Make committee demos").
 Since build 9 (31 December 2026): Clavis's committee demo too, so every app the hall features opens its committee demo.
+Since build 10 (31 December 2026): Ingenium 9.13's committee demo, made from its demo edition, and Inkwell 7.57, whose Tabula no
+longer flashes a pale band at the foot of the page while typing.
