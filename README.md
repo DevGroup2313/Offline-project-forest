@@ -21,6 +21,11 @@ page are an older app of November 2026, not The Offline Project.
 (9t06, its demonstration), Ingenium 8.98 (its demo edition), Inkwell 7.56 and Clavis 215. The hall itself is as it was. The apps
 for your devices are build 2, carrying the same.
 
+**Build 9 (31 December 2026): Clavis's committee demo.** Clavis's card opens its committee demo (copy CV-JSZVXD, build 222), made
+by Clavis's own tools/editions.py: its terms once, at the first opening, and a mark that names the copy. Every app the hall features
+now opens its committee demo, as the owner asked (30 December 2026): "their committee demos should be featured on the Offline
+Project app and website". No access code.
+
 **Build 8 (31 December 2026): the committee demos of Ingenium and The Forge.** The owner's words (31 December 2026), to "Should
 Ingenium and The Forge each get a committee demo of their own?": "Make committee demos"; and of the previews: "Approve both
 previews". Ingenium's card opens its committee demo (copy IN-YMBQY5): after Ingenium's own terms, the committee's terms once, and
