@@ -22,7 +22,8 @@ NEED = [
     ('id="ops-js"', "the studio's script"),
     ('akey.id = "authorKey"', "the Author key in the top bar"),
     ("state: function () { return { apps: APPS", "the hall's window the studio reads through"),
-    ("function toCopy()", "every edit kept off the main version, in a copy"),
+    ("function fixedMode()", "the editing rules, strict and flexible"),
+    ("function toCopy()", "every edit kept off the main version, in a copy"),  # (flexible editing)
     ("function undo()", "Undo"),
     ("function redo()", "Redo"),
     ("function restorePoint(", "the history, every point restorable"),

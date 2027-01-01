@@ -17,7 +17,13 @@ the hall and its five apps, and opens with no connection:
 How they are made, and how each is installed: `the-offline-project-app/README.md`. The releases named Lucerna on the same
 page are an older app of November 2026, not The Offline Project.
 
-**Build 16 (1 January 2027): nothing you make in the Author Studio is ever lost.** An edit never changes the main version:
+**Build 17 (1 January 2027): two ways of editing, your choice.** At the top of the Author Studio, Editing rules offers
+**Strict**, as the studio always was: every change goes straight into the version that is open, the main one too, and a
+deletion is final; the studio opens in Strict. And **Flexible**: every change goes into a copy, with Undo, Redo, History,
+restore, deleted versions kept and Compare (build 16), and in Publish any version is saved on its own, as a page readers can
+open or as its changes, without opening it. Switching keeps everything you have made.
+
+**Build 16 (1 January 2027): nothing you make in the Author Studio is ever lost** (now the studio's Flexible editing). An edit never changes the main version:
 the first change goes into a new working copy, and the main version stays as it was until you choose Make this the main
 version (the main version as it was is then kept as a version of its own). Undo and Redo stand at the top of the studio, and
 answer ⌘Z and ⇧⌘Z (Ctrl on Windows). History lists every point each version has reached, undone ones too; any point can be

@@ -85,7 +85,12 @@
       versAll: "Every version", open: "Open", cmpWith: "Compare", cmpTitle: "Comparing {a} and {b}", cmpShow: "Show {v}", cmpStop: "Stop comparing",
       cmpOnly: "Only in {v}", cmpSame: "The two versions hold the same changes.", trash: "Deleted versions", trashNone: "No version has been deleted.",
       bringBack: "Bring back", forGood: "Delete for good", forGoodAsk: "Delete {v} for good? It cannot be brought back after this.", gone: "deleted {d}",
-      vDelKept: "Delete {v}? It goes to Deleted versions in History, and can be brought back from there.", steps: "{n} changes", step1: "1 change", fromThis: "From this version, {v}" },
+      vDelKept: "Delete {v}? It goes to Deleted versions in History, and can be brought back from there.", steps: "{n} changes", step1: "1 change", fromThis: "From this version, {v}",
+      modeHead: "Editing rules", strictK: "Strict", flexK: "Flexible", strictHint: "Strict: every change goes straight into the version that is open, the main one too, and a deletion is final.",
+      flexHint: "Flexible: every change goes into a copy, and Undo, Redo, History and restore keep everything you have made.",
+      delAskStrict: "Delete this part from this version? Undo is in the Change log.", vDelStrict: "Delete the version “{v}” and its changes?",
+      pubVers: "Publish any version", pubVersHint: "Each version on its own: save it as a page readers can open, or save its changes as a file, without opening it.",
+      asPage: "Save as a page", itsChanges: "Save its changes" },
     fr: { author: "Auteur", studio: "Atelier de l’auteur", close: "Fermer", kept: "Toutes les modifications gardées", count1: "1 modification dans cette version", countN: "{n} modifications dans cette version",
       full: "La mémoire de cet appareil est pleine : enregistrez les modifications de cette version dans un fichier (Publier), puis annulez-en quelques-unes", editing: "Version",
       main: "Version principale", newV: "Nouvelle version", rename: "Renommer", del: "Supprimer", fromMain: "À partir de la version principale", fromBuilt: "À partir de la page telle que construite",
@@ -140,7 +145,12 @@
       versAll: "Toutes les versions", open: "Ouvrir", cmpWith: "Comparer", cmpTitle: "Comparaison de {a} et {b}", cmpShow: "Montrer {v}", cmpStop: "Arrêter la comparaison",
       cmpOnly: "Seulement dans {v}", cmpSame: "Les deux versions contiennent les mêmes modifications.", trash: "Versions supprimées", trashNone: "Aucune version n’a été supprimée.",
       bringBack: "Reprendre", forGood: "Supprimer définitivement", forGoodAsk: "Supprimer {v} définitivement ? Elle ne pourra plus être reprise.", gone: "supprimée le {d}",
-      vDelKept: "Supprimer {v} ? Elle va dans les versions supprimées de l’Historique, d’où elle peut être reprise.", steps: "{n} modifications", step1: "1 modification", fromThis: "À partir de cette version, {v}" }
+      vDelKept: "Supprimer {v} ? Elle va dans les versions supprimées de l’Historique, d’où elle peut être reprise.", steps: "{n} modifications", step1: "1 modification", fromThis: "À partir de cette version, {v}",
+      modeHead: "Règles de modification", strictK: "Strictes", flexK: "Souples", strictHint: "Strictes : chaque modification va directement dans la version ouverte, la principale comprise, et une suppression est définitive.",
+      flexHint: "Souples : chaque modification va dans une copie, et Annuler, Rétablir, l’Historique et la restauration gardent tout ce que vous avez fait.",
+      delAskStrict: "Supprimer cette partie de cette version ? L’annulation est dans le journal des modifications.", vDelStrict: "Supprimer la version « {v} » et ses modifications ?",
+      pubVers: "Publier n’importe quelle version", pubVersHint: "Chaque version à part : l’enregistrer comme une page que les lecteurs peuvent ouvrir, ou enregistrer ses modifications dans un fichier, sans l’ouvrir.",
+      asPage: "Enregistrer comme page", itsChanges: "Enregistrer ses modifications" }
   };
   function lang() { try { return H.lang() === "fr" ? "fr" : "en"; } catch (e) { return "en"; } }
   /* 1 January 2027: the studio speaks English or French; it writes in every language of the hall (her words, 29 December 2026: "translate
@@ -188,6 +198,17 @@
   function vName(id) { if (!id) return t("main"); var v = versions().filter(function (x) { return x.id === id; })[0]; return v ? v.name : t("main"); }
   function makeVersion(name, from) { var id = "v" + Date.now().toString(36), vs = versions(); vs.push({ id: id, name: name || t("newV"), made: new Date().toISOString() }); setVersions(vs);
     L.setList(id, from === "main" ? L.stepsOf("") : from === "this" ? L.stepsOf(L.version()) : []); L.use(id); return id; }
+
+  /* ---------------------------------------------------------------- the editing rules (1 January 2027)
+     Her words (1 January 2027): "I actually want a version of the Offline Project that keeps the strict editing rules of the main version
+     being edited directly and deletions being permanent but I also want the separate vesion that gives me more flexibility and more control
+     over the editing and publishing of the different versions of the Offline Project." So the studio has two ways: strict, as it always was
+     (every change straight into the version open, the main one too; a deletion final), and flexible (the safekeeping below, and every
+     version published on its own). An edition fixes its way (BUILD.studioMode, written by pack_site.py); a copy with none fixed lets her
+     choose at the top of the studio, and opens strict. */
+  function fixedMode() { try { var m = H.build && H.build.studioMode; return m === "strict" || m === "flexible" ? m : ""; } catch (e) { return ""; } }
+  function mode() { var f = fixedMode(); if (f) return f; try { return localStorage.getItem("op:author:mode") === "flexible" ? "flexible" : "strict"; } catch (e) { return "strict"; } }
+  function flex() { return mode() === "flexible"; }
 
   /* ---------------------------------------------------------------- safekeeping (1 January 2027)
      Her words (1 January 2027): "I want a way built-in to restore and undo any edits, on many occasions I deleted a section or changed a text
@@ -255,7 +276,7 @@
     b.appendChild(mk("b", null, t("cmpTitle", { a: vName(S.cmp.a), b: vName(S.cmp.b) })));
     [S.cmp.a, S.cmp.b].forEach(function (v) { var k = key(t("cmpShow", { v: vName(v) }), function () { endInline(false); L.use(v); paint(); }); k.setAttribute("aria-pressed", L.version() === v ? "true" : "false"); b.appendChild(k); });
     b.appendChild(key(t("cmpStop"), function () { S.cmp = null; cmpBar(); paintBody(); })); }
-  D.addEventListener("keydown", function (e) { if (!S.open || !(e.metaKey || e.ctrlKey) || String(e.key).toLowerCase() !== "z") return;
+  D.addEventListener("keydown", function (e) { if (!S.open || !flex() || !(e.metaKey || e.ctrlKey) || String(e.key).toLowerCase() !== "z") return;
     var a = D.activeElement; if (S.edit || (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))) return;
     e.preventDefault(); if (e.shiftKey) redo(); else undo(); }, true);
 
@@ -276,7 +297,7 @@
   function setOpen(v) {
     S.open = !!v; if (S.open) { barEdge(); if (D.documentElement.classList.contains("in-room")) S.tab = "rooms"; } box.hidden = !S.open; D.documentElement.classList.toggle("op-authoring", S.open);
     if (akey) akey.setAttribute("aria-pressed", S.open ? "true" : "false");
-    if (!S.open) { stopPick(); endInline(false); selBox.style.display = "none"; S.cmp = null; cmpBar(); } else { firstPoint(L.version()); paint(); }
+    if (!S.open) { stopPick(); endInline(false); selBox.style.display = "none"; S.cmp = null; cmpBar(); } else { if (flex()) firstPoint(L.version()); paint(); }
   }
   WIN.__opAuthorOpen = function () { setOpen(true); };
   WIN.__opStudio = { open: function () { setOpen(true); }, close: function () { setOpen(false); }, isOpen: function () { return S.open; } };
@@ -296,35 +317,39 @@
     row.appendChild(key(t("newV"), function () { S.ask = { kind: "newV" }; paintHead(); }));
     if (cur) { row.appendChild(key(t("rename"), function () { S.ask = { kind: "rename" }; paintHead(); })); row.appendChild(key(t("del"), function () { S.ask = { kind: "delV" }; paintHead(); })); }
     head.appendChild(row);
-    var ur = mk("div", "ops-row ops-undo"); ur.appendChild(key("\u21b6 " + t("undoK"), undo)); ur.appendChild(key(t("redoK") + " \u21b7", redo));
-    if (cur) ur.appendChild(key(t("makeMain"), function () { S.ask = { kind: "main" }; paintHead(); }, "pri")); head.appendChild(ur);
-    var nt = mk("p", "ops-note"); nt.setAttribute("aria-live", "polite"); nt.textContent = S.note || (cur ? t("onCopy", { v: vName(cur) }) : t("onMain")); head.appendChild(nt); S.note = "";
+    if (!fixedMode()) { var mr = mk("div", "ops-mode"); mr.appendChild(mk("span", "hint", t("modeHead") + ":"));
+      [["strict", t("strictK")], ["flexible", t("flexK")]].forEach(function (x) { var k = key(x[1], function () { try { localStorage.setItem("op:author:mode", x[0]); } catch (e) {} S.redo = []; S.cmp = null; cmpBar(); if (x[0] === "flexible") firstPoint(L.version()); if (S.tab === "hist" && x[0] === "strict") S.tab = "page"; paint(); });
+        k.setAttribute("aria-pressed", mode() === x[0] ? "true" : "false"); mr.appendChild(k); }); head.appendChild(mr); head.appendChild(mk("p", "ops-note ops-rule", t(flex() ? "flexHint" : "strictHint"))); }
+    if (flex()) { var ur = mk("div", "ops-row ops-undo"); ur.appendChild(key("\u21b6 " + t("undoK"), undo)); ur.appendChild(key(t("redoK") + " \u21b7", redo));
+      if (cur) ur.appendChild(key(t("makeMain"), function () { S.ask = { kind: "main" }; paintHead(); }, "pri")); head.appendChild(ur);
+      var nt = mk("p", "ops-note ops-safe"); nt.setAttribute("aria-live", "polite"); nt.textContent = S.note || (cur ? t("onCopy", { v: vName(cur) }) : t("onMain")); head.appendChild(nt); }
+    S.note = "";
     if (S.ask && S.ask.kind === "main" && cur) { var qm = mk("div", "ops-ask"); qm.appendChild(mk("p", null, t("makeMainAsk", { v: vName(cur), w: t("mainWas", { d: stamp() }) }))); var rm = mk("div", "ops-row");
       rm.appendChild(key(t("yesMain"), function () { S.ask = null; promote(); }, "pri")); rm.appendChild(key(t("cancel"), function () { S.ask = null; paintHead(); })); qm.appendChild(rm); head.appendChild(qm); }
     if (S.ask && (S.ask.kind === "newV" || S.ask.kind === "rename")) {
       var a = mk("div", "ops-ask"), nm = text(S.ask.kind === "rename" ? vName(cur) : "", function () {}); nm.placeholder = t("vName"); a.appendChild(field(t("vName"), nm));
-      var r2 = mk("div", "ops-row"), from = cur ? "this" : "main";  /* (a copy open: a new version is made from it, unless she chooses otherwise) */
-      if (S.ask.kind === "newV") { var fs = select((cur ? [["this", t("fromThis", { v: vName(cur) })]] : []).concat([["main", t("fromMain")], ["built", t("fromBuilt")]]), from, function (v) { from = v; }); r2.appendChild(fs); }
+      var r2 = mk("div", "ops-row"), from = cur && flex() ? "this" : "main";  /* (flexible, a copy open: a new version is made from it, unless she chooses otherwise) */
+      if (S.ask.kind === "newV") { var fs = select((cur && flex() ? [["this", t("fromThis", { v: vName(cur) })]] : []).concat([["main", t("fromMain")], ["built", t("fromBuilt")]]), from, function (v) { from = v; }); r2.appendChild(fs); }
       r2.appendChild(key(S.ask.kind === "newV" ? t("vMake") : t("rename"), function () { var n = nm.value.trim() || t("newV");
         if (S.ask.kind === "newV") makeVersion(n, from); else { var vs = versions(); vs.forEach(function (x) { if (x.id === cur) x.name = n; }); setVersions(vs); }
         S.ask = null; paint(); }, "pri"));
       r2.appendChild(key(t("cancel"), function () { S.ask = null; paintHead(); })); a.appendChild(r2); head.appendChild(a); setTimeout(function () { try { nm.focus(); } catch (e) {} }, 30);
     }
     if (S.ask && S.ask.kind === "delV" && cur) {
-      var q = mk("div", "ops-ask"); q.appendChild(mk("p", null, t("vDelKept", { v: vName(cur) }))); var r3 = mk("div", "ops-row");
-      r3.appendChild(key(t("yesDel"), function () { delVersion(L.version()); S.ask = null; paint(); }, "pri"));
+      var q = mk("div", "ops-ask"); q.appendChild(mk("p", null, t(flex() ? "vDelKept" : "vDelStrict", { v: vName(cur) }))); var r3 = mk("div", "ops-row");
+      r3.appendChild(key(t("yesDel"), function () { var id = L.version(); if (flex()) delVersion(id); else { L.use(""); L.dropList(id); setVersions(versions().filter(function (x) { return x.id !== id; })); } S.ask = null; paint(); }, "pri"));
       r3.appendChild(key(t("cancel"), function () { S.ask = null; paintHead(); })); q.appendChild(r3); head.appendChild(q);
     }
   }
   function paintState() { var st = $("opsState"); if (!st) return; var n = L.local().length; st.className = "ops-state" + (L.full() ? " warn" : "");
     st.innerHTML = ""; if (L.full()) { st.textContent = t("full"); return; } st.appendChild(mk("b", null, t("kept"))); st.appendChild(D.createTextNode(" \u00b7 " + (n === 1 ? t("count1") : t("countN", { n: n })))); }
   var TABS = [["page", "tPage"], ["rooms", "tRooms"], ["look", "tLook"], ["log", "tLog"], ["hist", "tHist"], ["pub", "tPub"]];
-  function paintTabs() { tabs.innerHTML = ""; TABS.forEach(function (x) { var b = key(t(x[1]), function () { S.tab = x[0]; endInline(true); stopPick(); paintTabs(); paintBody(); });
+  function paintTabs() { tabs.innerHTML = ""; if (S.tab === "hist" && !flex()) S.tab = "page"; TABS.filter(function (x) { return x[0] !== "hist" || flex(); }).forEach(function (x) { var b = key(t(x[1]), function () { S.tab = x[0]; endInline(true); stopPick(); paintTabs(); paintBody(); });
     b.setAttribute("role", "tab"); b.setAttribute("aria-selected", S.tab === x[0] ? "true" : "false"); tabs.appendChild(b); }); }
   function paintBody() { var y = body.scrollTop; body.innerHTML = ""; ({ page: tabPage, rooms: tabRooms, look: tabLook, log: tabLog, hist: tabHist, pub: tabPub })[S.tab](); body.scrollTop = y; }
   function after() { paintState(); placeSel(); if (S.cmp) cmpBar(); }
   WIN.__opAfterRender = (function (prev) { return function () { try { if (prev) prev(); } catch (e) {} if (!S.open) return; after(); }; })(WIN.__opAfterRender);
-  function push(op) { var r; change(function () { r = L.push(op); }, sayOp(op)); return r; }
+  function push(op) { var r; if (!flex()) { r = L.push(op); after(); return r; } change(function () { r = L.push(op); }, sayOp(op)); return r; }
 
   /* ---------------------------------------------------------------- the page: choosing a part */
   function surfaces() { var s = H.surfaces || {}; return Object.keys(s).map(function (k) { return s[k]; }).filter(Boolean); }
@@ -388,7 +413,7 @@
     if (pv) r1.appendChild(key(t("up"), function () { push({ t: "move", el: S.sel, ref: pv.getAttribute("data-op"), pos: "before" }); paintBody(); }));
     if (nx) r1.appendChild(key(t("down"), function () { push({ t: "move", el: S.sel, ref: nx.getAttribute("data-op"), pos: "after" }); paintBody(); }));
     r1.appendChild(key(t("delPart"), function () { S.ask = { kind: "delP" }; paintBody(); })); s.appendChild(r1);
-    if (S.ask && S.ask.kind === "delP") { var a = mk("div", "ops-ask"); a.appendChild(mk("p", null, t("delAsk"))); var r2 = mk("div", "ops-row");
+    if (S.ask && S.ask.kind === "delP") { var a = mk("div", "ops-ask"); a.appendChild(mk("p", null, t(flex() ? "delAsk" : "delAskStrict"))); var r2 = mk("div", "ops-row");
       r2.appendChild(key(t("yesDel"), function () { var id = S.sel; S.ask = null; S.sel = ""; push({ t: "del", el: id }); paintBody(); }, "pri")); r2.appendChild(key(t("cancel"), function () { S.ask = null; paintBody(); }));
       a.appendChild(r2); s.appendChild(a); }
     /* adding after it */
@@ -561,7 +586,7 @@
   function tabLog() {
     var all = L.version() ? L.local() : L.baked().concat(L.local()), mine = {}; L.local().forEach(function (o) { mine[o.id] = 1; });
     var c = mk("div", "ops-card"); c.appendChild(mk("h3", null, t("tLog")));
-    var r = mk("div", "ops-row"); if (L.local().length) r.appendChild(key(t("undoLast"), function () { change(function () { L.pop(); }, t("hUndoLast")); paintBody(); }));
+    var r = mk("div", "ops-row"); if (L.local().length) r.appendChild(key(t("undoLast"), function () { if (flex()) change(function () { L.pop(); }, t("hUndoLast")); else { L.pop(); after(); } paintBody(); }));
     r.appendChild(key(t("again"), function () { S.ask = { kind: "again" }; paintBody(); })); c.appendChild(r);
     if (S.ask && S.ask.kind === "again") { var a = mk("div", "ops-ask"); a.appendChild(mk("p", null, t("againAsk"))); var r2 = mk("div", "ops-row");
       r2.appendChild(key(t("yesAgain"), function () { S.ask = null; push({ t: "reset" }); paintBody(); }, "pri")); r2.appendChild(key(t("cancel"), function () { S.ask = null; paintBody(); })); a.appendChild(r2); c.appendChild(a); }
@@ -570,7 +595,7 @@
     all.slice().reverse().forEach(function (op) { var li = mk("li"), w = mk("div", "what"), s = said(op); w.appendChild(mk("b", null, s[0])); if (s[1]) w.appendChild(D.createTextNode(" \u00b7 " + s[1]));
       var when = op.when ? new Date(op.when) : null, sm = mk("small", null, (when && !isNaN(when) ? when.toLocaleString(lang() === "fr" ? "fr-FR" : "en-GB", { dateStyle: "medium", timeStyle: "short" }) : "") + (mine[op.id] ? "" : " \u00b7 " + t("published")));
       if (L.found(op.id) === false && op.t !== "reset") { var g2 = mk("span", "gone", " \u00b7 " + t("notFound")); sm.appendChild(g2); } w.appendChild(sm); li.appendChild(w);
-      if (mine[op.id]) li.appendChild(key(t("undo"), function () { change(function () { L.remove(op.id); }, t("hRemove") + " \u00b7 " + sayOp(op)); paintBody(); })); ul.appendChild(li); });
+      if (mine[op.id]) li.appendChild(key(t("undo"), function () { if (flex()) change(function () { L.remove(op.id); }, t("hRemove") + " \u00b7 " + sayOp(op)); else { L.remove(op.id); after(); } paintBody(); })); ul.appendChild(li); });
     c.appendChild(ul); body.appendChild(c);
   }
 
@@ -616,10 +641,10 @@
     var ok = o && o.kind === "the-offline-project-author" && (Array.isArray(o.steps) || Array.isArray(o.versions));
     if (!ok) { tell(msg, t("impBad")); return; }
     function clean(l) { return (l || []).filter(function (s) { return s && typeof s.t === "string"; }); }
-    if (o.versions && here) { var cur = L.version(), mine = o.versions.filter(function (v) { return v && (v.id || "") === cur; })[0] || o.versions[0]; change(function () { L.replaceLocal(clean(mine && mine.steps)); }, t("hImport")); }
+    if (o.versions && here) { var cur = L.version(), mine = o.versions.filter(function (v) { return v && (v.id || "") === cur; })[0] || o.versions[0]; if (flex()) change(function () { L.replaceLocal(clean(mine && mine.steps)); }, t("hImport")); else L.replaceLocal(clean(mine && mine.steps)); }
     else if (o.versions) { o.versions.forEach(function (v) { if (!v) return;
         var id = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 4), vs = versions(); vs.push({ id: id, name: (v.name || t("newV")), made: new Date().toISOString() }); setVersions(vs); L.setList(id, clean(v.steps)); }); }
-    else if (here) change(function () { L.replaceLocal(clean(o.steps)); }, t("hImport"));
+    else if (here) { if (flex()) change(function () { L.replaceLocal(clean(o.steps)); }, t("hImport")); else L.replaceLocal(clean(o.steps)); }
     else { makeVersion((o.version && o.version.name) || t("newV"), "built"); L.replaceLocal(clean(o.steps)); }
     tell(msg, t("impDone")); paint();
   }
@@ -639,14 +664,22 @@
     var p = mk("div", "ops-card"); p.appendChild(mk("h3", null, t("pageCopy"))); p.appendChild(mk("p", "hint", t("pageCopyHint"))); var pmsg = mk("p", "hint");
     p.appendChild(key(t("pageCopy"), function () { readerCopy().then(function (html) { if (!html) { tell(pmsg, t("notSaved")); return; }
       saveFile("index.html", "text/html", html).then(function (ok) { tell(pmsg, ok ? t("saved") : t("notSaved")); }); }); })); p.appendChild(pmsg); body.appendChild(p);
+    if (flex()) { var pv = mk("div", "ops-card"); pv.appendChild(mk("h3", null, t("pubVers"))); pv.appendChild(mk("p", "hint", t("pubVersHint"))); var vmsg = mk("p", "hint"); vmsg.setAttribute("aria-live", "polite");
+      var ulv = mk("ul", "ops-list"); [{ id: "", name: t("main") }].concat(versions()).forEach(function (x) { var li = mk("li"), w = mk("div", "what"); w.appendChild(mk("b", null, x.name));
+        var nn = listNow(x.id).length; w.appendChild(mk("small", null, nn === 1 ? t("step1") : t("steps", { n: nn }))); li.appendChild(w);
+        li.appendChild(key(t("asPage"), function () { readerCopy(x.id).then(function (html) { if (!html) { tell(vmsg, t("notSaved")); return; } saveFile(fileName(x.name).replace(/\.json$/, ".html"), "text/html", html).then(function (ok) { tell(vmsg, ok ? t("saved") : t("notSaved")); }); }); }));
+        li.appendChild(key(t("itsChanges"), function () { var o = { kind: "the-offline-project-author", made: new Date().toISOString(), version: { id: x.id, name: x.name }, steps: listNow(x.id) };
+          saveFile(fileName(x.name), "application/json", JSON.stringify(o, null, 1)).then(function (ok) { tell(vmsg, ok ? t("saved") : t("notSaved")); }); }));
+        ulv.appendChild(li); }); pv.appendChild(ulv); pv.appendChild(vmsg); body.appendChild(pv); }
   }
   /* the page as readers will see it: this version's steps laid into it (the block op-layer the hall reads as it starts), the
      author's switch off and no studio */
-  function readerCopy() {
+  function readerCopy(v) {
+    if (v == null) v = L.version();
     var url = location.href.split("#")[0];
     return fetch(url, { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (html) {
       if (!html) return "";
-      var steps = L.stepsOf(L.version()), json = JSON.stringify(steps).replace(/</g, "\\u003c");
+      var steps = L.stepsOf(v), json = JSON.stringify(steps).replace(/</g, "\\u003c");
       html = html.replace(/<style id="ops-css">[\s\S]*?<\/style>\s*/, "").replace(/<script id="ops-js">[\s\S]*?<\/script>\s*/, "");
       html = html.replace('"author": true', '"author": false');
       var blk = '<script type="application/json" id="op-layer">' + json + "<\/script>";

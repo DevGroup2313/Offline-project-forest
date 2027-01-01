@@ -113,3 +113,10 @@ html.ops-picking #main *,html.ops-picking #foot *{cursor:crosshair !important}
 #opsCmp .key[aria-pressed="true"]{background:linear-gradient(180deg,rgba(176,134,52,.16),rgba(176,134,52,.30));border-color:rgba(156,116,41,.7);font-weight:700}
 :root[data-theme="night"] #opsCmp,:root[data-theme="dark"] #opsCmp{background:#1f1b29;color:#f3eefb;border-color:rgba(220,187,112,.55);box-shadow:0 12px 30px -12px rgba(0,0,0,.7)}
 :root[data-theme="night"] #opsCmp .key[aria-pressed="true"],:root[data-theme="dark"] #opsCmp .key[aria-pressed="true"]{background:linear-gradient(180deg,rgba(220,187,112,.30),rgba(220,187,112,.16));border-color:rgba(220,187,112,.75);color:#f7efdc}
+
+/* 1 January 2027: the editing rules, Strict or Flexible, where an edition leaves the choice open: as the language keys are, the chosen one on
+   a wash of gold, by Day and by Night */
+.ops-mode{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 4px}
+.ops-mode .hint{margin-right:2px}
+.ops-mode .key[aria-pressed="true"]{transform:translateY(-2px);background:linear-gradient(180deg,rgba(176,134,52,.16),rgba(176,134,52,.30));border-color:rgba(156,116,41,.7);color:var(--ink-1);font-weight:700}
+:root[data-theme="night"] .ops-mode .key[aria-pressed="true"],:root[data-theme="dark"] .ops-mode .key[aria-pressed="true"]{background:linear-gradient(180deg,rgba(220,187,112,.30),rgba(220,187,112,.16));border-color:rgba(220,187,112,.75);color:#f7efdc}

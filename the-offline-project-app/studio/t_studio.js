@@ -1,5 +1,4 @@
-// The Offline Project's Author Studio (30 December 2026; 1 January 2027: every edit goes into a copy, the main version kept as it was):
-// opened from the Author key in the top bar, by Day and by Night; a part
+// The Offline Project's Author Studio (30 December 2026): opened from the Author key in the top bar, by Day and by Night; a part
 // chosen on the page and rewritten on the page; hidden and shown again; a paragraph added; an app left out of a version and brought
 // back; the accent changed; a version made and the main one taken up again; the change log and an undo; the changes kept after the
 // page opens again; no page error. Invented words only; pictures for checks only.
@@ -69,10 +68,9 @@ const ok = (c, what, got) => { if (c) { pass++; console.log('PASS', what); } els
   await p.fill('#opStudio .ops-ask input[type=text]', 'An invented committee');
   await p.evaluate(() => { [...document.querySelectorAll('#opStudio .ops-ask .key')].find(k => /Make it/.test(k.textContent)).click(); }); await p.waitForTimeout(400);
   const v = await p.evaluate(() => ({ cur: window.__opLayer.version(), list: JSON.parse(localStorage.getItem('op:author:versions') || '[]').map(x => x.name), kept: /An invented sentence/.test(document.querySelector('#question .lede').textContent) }));
-  ok(v.cur && v.list.includes('An invented committee') && v.kept, 'a new version made from the copy being edited, with its changes', v);
+  ok(v.cur && v.list.includes('An invented committee') && v.kept, 'a new version made from the main one, with its changes', v);
   await p.selectOption('#opStudio .ops-ver select', ''); await p.waitForTimeout(400);
-  ok(await p.evaluate(() => window.__opLayer.version() === '' && !/An invented sentence/.test(document.querySelector('#question .lede').textContent)), 'the main version taken up again, unchanged by every edit (1 January 2027: edits go into a copy)');
-  await p.evaluate(() => { const s = document.querySelector('#opStudio .ops-ver select'); const o = [...s.options].find(x => /^Working copy/.test(x.textContent)); s.value = o.value; s.dispatchEvent(new Event('change', { bubbles: true })); }); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => window.__opLayer.version() === ''), 'the main version taken up again');
   // the change log, and one change undone
   await p.evaluate(() => { [...document.querySelectorAll('#opStudio .ops-tabs .key')].find(k => /Change log/.test(k.textContent)).click(); }); await p.waitForTimeout(300);
   const n0 = await p.evaluate(() => document.querySelectorAll('#opStudio .ops-list li').length);

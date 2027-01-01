@@ -1,4 +1,4 @@
-// The Offline Project's Author Studio keeps every version and every change (1 January 2027). Her words: "I want a way built-in to restore
+// The Offline Project's Author Studio keeps every version and every change (1 January 2027), in its Flexible editing; Strict stays as it was. Her words: "I want a way built-in to restore
 // and undo any edits ... I want the app to actually save the current version and have the edits apply to another copy that isn't the main
 // version so that I could potentially have a way to get back to my old work and versions of the app in case I want to compare them or
 // accidently deleted an important section". Checked as she would do it: an edit made on the main version goes into a new copy and the
@@ -22,10 +22,20 @@ const ok = (c, what, got) => { if (c) { pass++; console.log('PASS', what); } els
   const lede = () => p.evaluate(() => (document.querySelector('#question .lede') || {}).textContent || '');
   const ledeShown = () => p.evaluate(() => { const e = document.querySelector('#question .lede'); return !!e && getComputedStyle(e).display !== 'none'; });
   const ver = () => p.evaluate(() => window.__opLayer.version());
-  const note = () => p.evaluate(() => (document.querySelector('#opStudio .ops-note') || {}).textContent || '');
+  const note = () => p.evaluate(() => (document.querySelector('#opStudio .ops-safe') || {}).textContent || '');
   await open();
   ok(await p.evaluate(() => { const k = document.getElementById('authorKey'); const r = k.getBoundingClientRect(); return getComputedStyle(k).display !== 'none' && r.width > 20 && r.top < 80; }), 'the Author key stands in the top bar, in plain view');
   await p.click('#authorKey'); await p.waitForTimeout(500);
+  // the editing rules: Strict first, as the studio always was; Flexible at a press (her words, 1 January 2027)
+  const rules = await p.evaluate(() => [...document.querySelectorAll('#opStudio .ops-mode .key')].map(k => k.textContent.trim() + '=' + k.getAttribute('aria-pressed')));
+  ok(rules.join(',') === 'Strict=true,Flexible=false', 'the studio offers Strict and Flexible editing, Strict first', rules);
+  ok(await p.evaluate(() => !document.querySelector('#opStudio .ops-undo') && ![...document.querySelectorAll('#opStudio .ops-tabs .key')].some(k => k.textContent.trim() === 'History')), 'Strict: no copies, no History, as the studio always was');
+  const at0 = await p.evaluate(() => { const e = document.querySelector('#question h1'); const r = e.getBoundingClientRect(); return [r.x + 60, r.y + 20]; });
+  await p.mouse.click(at0[0], at0[1]); await p.waitForTimeout(300); await p.keyboard.press('End'); await p.keyboard.type(' (strict)');
+  await p.mouse.click(720, 880); await p.waitForTimeout(400); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  ok((await ver()) === '' && /\(strict\)/.test(await p.evaluate(() => document.querySelector('#question h1').textContent)), 'Strict: an edit goes straight into the main version');
+  await p.evaluate(() => { const k = [...document.querySelectorAll('#opStudio .ops-mode .key')].find(x => x.textContent.trim() === 'Flexible'); k.click(); }); await p.waitForTimeout(400);
+  ok(await p.evaluate(() => !!document.querySelector('#opStudio .ops-undo') && [...document.querySelectorAll('#opStudio .ops-tabs .key')].some(k => k.textContent.trim() === 'History')), 'Flexible chosen: Undo, Redo and History appear');
   ok(/main version stays as it is/.test(await note()), 'the studio says the main version stays as it is', await note());
   const orig = await lede();
   // 1. an edit on the main version goes into a new copy
