@@ -2,11 +2,11 @@ THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved
 NO LICENCE IS GRANTED. See LICENCE.txt.
 
 The Offline Project, its apps for every device
-Pass: 11
-Stamp: op11
-Build: 2026-12-31
+Pass: 12
+Stamp: op12
+Build: 2027-01-01
 Carries: the hall of the site, with each app's committee demo where it has one: Carpe Diem 1122 (no access code), The Forge 676 (FG-4DU782)
-and Ingenium 9.14 (IN-YMBQY5); Inkwell 7.57, and Clavis 222 (its committee demo, CV-JSZVXD); the hall without Inkwell carries the same.
+and Ingenium 9.15 (IN-YMBQY5); Inkwell 7.57, and Clavis 222 (its committee demo, CV-JSZVXD); the hall without Inkwell carries the same.
 Since build 3 (30 December 2026): the Offline Project's own Author Studio, opened from Author in the top bar (studio/).
 Since build 4 (30 December 2026): with Author open, a click on any words writes in them where they are; the hall's parts are tabs in its top bar.
 Since build 6 (30 December 2026): each app's committee demo is the one carried where it has one (Carpe Diem's, from 1122).
@@ -16,3 +16,4 @@ Since build 9 (31 December 2026): Clavis's committee demo too, so every app the 
 Since build 10 (31 December 2026): Ingenium 9.13's committee demo, made from its demo edition, and Inkwell 7.57, whose Tabula no
 longer flashes a pale band at the foot of the page while typing.
 Since build 11 (31 December 2026): Ingenium 9.14's committee demo: Vesta's head one whole scene, a round temple across its still lake; the elven valley's middle waterfall falls straight down its cliff.
+Since build 12 (1 January 2027): Ingenium 9.15's committee demo: Vesta's lake real water with its stones sitting in it, its words clear by Day.

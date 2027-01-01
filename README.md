@@ -21,6 +21,10 @@ page are an older app of November 2026, not The Offline Project.
 (9t06, its demonstration), Ingenium 8.98 (its demo edition), Inkwell 7.56 and Clavis 215. The hall itself is as it was. The apps
 for your devices are build 2, carrying the same.
 
+**Build 12 (1 January 2027): Ingenium 9.15.** Ingenium's card opens its committee demo made from Ingenium 9.15's demo edition
+(copy IN-YMBQY5): Vesta's lake looks like real water with its stones sitting in it, and its words read clearly by Day. No access
+code.
+
 **Build 11 (31 December 2026): Ingenium 9.14.** Ingenium's card opens its committee demo made from Ingenium 9.14's demo edition
 (copy IN-YMBQY5): Vesta's head is one whole scene, a round temple across its still lake, and in its Quiet Screen the elven valley's
 middle waterfall now falls straight down its cliff. No access code.
