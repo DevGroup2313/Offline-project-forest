@@ -109,7 +109,7 @@ demonstration in the page. Every app runs on the visitor's own device, and nothi
 
 ## Clavis, on its own address (22 November 2026)
 
-`clavis/` is Clavis's web app: its page (build 215 since 28 December 2026), its offline keeper (sw.js), its manifest and its icons (the
+`clavis/` is Clavis's web app: its page (Clavis 224 since 1 January 2027), its offline keeper (sw.js), its manifest and its icons (the
 astrolabe, by day and by night, on Ivory where a square is filled). The page and its keeper are Clavis's own, as Clavis-Mac's
 `tools/build.py` writes them (`clavis.html`, here `index.html`, and `sw.js`), copied and never edited by hand.
 Opened at the site's address followed by `clavis/`, it installs as its own app (Safari, Share, Add to Home Screen; Chrome or Edge, Install)
