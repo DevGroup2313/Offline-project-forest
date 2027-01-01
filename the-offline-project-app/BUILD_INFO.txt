@@ -2,11 +2,11 @@ THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved
 NO LICENCE IS GRANTED. See LICENCE.txt.
 
 The Offline Project, its apps for every device
-Pass: 12
-Stamp: op12
+Pass: 13
+Stamp: op13
 Build: 2027-01-01
-Carries: the hall of the site, with each app's committee demo where it has one: Carpe Diem 1122 (no access code), The Forge 676 (FG-4DU782)
-and Ingenium 9.15 (IN-YMBQY5); Inkwell 7.57, and Clavis 222 (its committee demo, CV-JSZVXD); the hall without Inkwell carries the same.
+Carries: the hall of the site, with each app's committee demo where it has one: Carpe Diem 1123 (no access code), The Forge 677 (FG-4DU782)
+and Ingenium 9.16 (IN-YMBQY5); Inkwell 7.57, and Clavis 223 (its committee demo, CV-JSZVXD); the hall without Inkwell carries the same.
 Since build 3 (30 December 2026): the Offline Project's own Author Studio, opened from Author in the top bar (studio/).
 Since build 4 (30 December 2026): with Author open, a click on any words writes in them where they are; the hall's parts are tabs in its top bar.
 Since build 6 (30 December 2026): each app's committee demo is the one carried where it has one (Carpe Diem's, from 1122).
@@ -17,3 +17,7 @@ Since build 10 (31 December 2026): Ingenium 9.13's committee demo, made from its
 longer flashes a pale band at the foot of the page while typing.
 Since build 11 (31 December 2026): Ingenium 9.14's committee demo: Vesta's head one whole scene, a round temple across its still lake; the elven valley's middle waterfall falls straight down its cliff.
 Since build 12 (1 January 2027): Ingenium 9.15's committee demo: Vesta's lake real water with its stones sitting in it, its words clear by Day.
+Since build 13 (1 January 2027): the committee demos of Ingenium 9.16, Carpe Diem 1123, The Forge 677 and Clavis 223: in each
+Quiet Screen, the elven valley's slanted fall as first made, with its pair beside it, and its houses old and quiet (Vocatio,
+also new in Ingenium 9.16, is not in its demo edition). The Forge's carries Carpe Diem 1123, Ingenium 9.16 and, in the hall of
+five, Inkwell 7.57.

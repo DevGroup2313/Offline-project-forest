@@ -21,6 +21,12 @@ page are an older app of November 2026, not The Offline Project.
 (9t06, its demonstration), Ingenium 8.98 (its demo edition), Inkwell 7.56 and Clavis 215. The hall itself is as it was. The apps
 for your devices are build 2, carrying the same.
 
+**Build 13 (1 January 2027): the elven valley's falls as she approved them, in every app the hall carries.** Each card
+opens its committee demo at its newest build: Ingenium 9.16 (IN-YMBQY5), Carpe Diem 1123, The Forge 677 (FG-4DU782) and Clavis
+223 (CV-JSZVXD); in each Quiet Screen the elven valley's slanted fall as first made, with its pair beside it, each pouring from
+the cliff's own edge, and its houses old and quiet by Night. The Forge's committee demo carries Carpe Diem 1123, Ingenium 9.16
+and, in the hall of five, Inkwell 7.57. Clavis's own website in `clavis/` is the full Clavis 223. No access codes.
+
 **Build 12 (1 January 2027): Ingenium 9.15.** Ingenium's card opens its committee demo made from Ingenium 9.15's demo edition
 (copy IN-YMBQY5): Vesta's lake looks like real water with its stones sitting in it, and its words read clearly by Day. No access
 code.
