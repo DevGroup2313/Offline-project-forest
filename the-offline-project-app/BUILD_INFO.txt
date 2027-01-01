@@ -2,8 +2,8 @@ THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved
 NO LICENCE IS GRANTED. See LICENCE.txt.
 
 The Offline Project, its apps for every device
-Pass: 14
-Stamp: op14
+Pass: 15
+Stamp: op15
 Build: 2027-01-01
 Carries: the hall of the site, with each app's committee demo where it has one: Carpe Diem 1123 (no access code), The Forge 677 (FG-4DU782)
 and Ingenium 9.16 (IN-YMBQY5); Inkwell 7.57, and Clavis 224 (its committee demo, CV-JSZVXD); the hall without Inkwell carries the same.
@@ -24,3 +24,4 @@ five, Inkwell 7.57.
 Since build 14 (1 January 2027): Clavis 224's committee demo: Clavis in the eight languages of the family (English, French,
 Haitian Creole, Spanish, Portuguese, Italian, Dutch and German), its language list the family's drop-down list, and a key in
 Travel that opens Iter.
+Since build 15 (1 January 2027): the hall in English (UK), English (US), French, Haitian Creole, Spanish, Portuguese, Italian, Dutch and German, chosen from its language list; the Author Studio writes in each of them.

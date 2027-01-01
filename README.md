@@ -17,6 +17,14 @@ the hall and its five apps, and opens with no connection:
 How they are made, and how each is installed: `the-offline-project-app/README.md`. The releases named Lucerna on the same
 page are an older app of November 2026, not The Offline Project.
 
+**Build 15 (1 January 2027): the hall in every language of the family.** The language list in the top bar offers English (UK),
+English (US), Français, Kreyòl, Español, Português, Italiano, Nederlands and Deutsch, each in its own words. The whole hall
+follows the choice: the research question, the argument, the study, the instruments, the principles, the demonstrations, the
+tabs and each app's room. English (US) spells as Americans do; the references keep the titles they were published under. In
+the apps, the Author Studio writes in whichever language the hall is in, and an edit stays with its own language. The apps the
+hall carries are as in build 14. The translations were made by Claude, not by native speakers, and are best read by one
+before they go to a committee.
+
 **Built again on 28 December 2026 with every app's newest demonstration:** Carpe Diem 1093 (its Public sample), The Forge 674
 (9t06, its demonstration), Ingenium 8.98 (its demo edition), Inkwell 7.56 and Clavis 215. The hall itself is as it was. The apps
 for your devices are build 2, carrying the same.

@@ -117,6 +117,12 @@
       paste: "Ou collez des modifications ici", pasteKeep: "Les apporter" }
   };
   function lang() { try { return H.lang() === "fr" ? "fr" : "en"; } catch (e) { return "en"; } }
+  /* 1 January 2027: the studio speaks English or French; it writes in every language of the hall (her words, 29 December 2026: "translate
+     the Offline Project apps into all 8 languages ... as well as both American English and British English"), and an edit of the page's
+     words belongs to the language it was made in (the hall lays each language's words under the author's changes) */
+  function hallLang() { try { return H.lang() || "en"; } catch (e) { return "en"; } }
+  function hallLangs() { try { return (H.langs && H.langs()) || ["en", "fr"]; } catch (e) { return ["en", "fr"]; } }
+  function langName(l) { try { return (H.native && H.native(l)) || l; } catch (e) { return l; } }
   function t(k, o) { var v = T[lang()][k]; if (v == null) v = T.en[k]; return o ? String(v).replace(/\{(\w+)\}/g, function (m, n) { return o[n] != null ? o[n] : m; }) : v; }
 
   /* ---------------------------------------------------------------- small helpers */
@@ -158,7 +164,7 @@
     L.setList(id, from === "main" ? L.stepsOf("") : []); L.use(id); return id; }
 
   /* ---------------------------------------------------------------- the studio itself */
-  var S = { open: false, tab: "page", sel: "", picking: false, edit: null, wlang: lang(), wq: "", ask: null };
+  var S = { open: false, tab: "page", sel: "", picking: false, edit: null, wlang: hallLang(), wq: "", ask: null };
   var bar = D.querySelector(".bar .minikeys"), akey;
   if (bar) { akey = mk("button", "key sm"); akey.type = "button"; akey.id = "authorKey"; akey.setAttribute("aria-pressed", "false");
     akey.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.2-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20z"/><path d="M13.5 6.5l3 3"/></svg><span class="word"></span>';
@@ -347,13 +353,13 @@
     if (!el) return; el.removeAttribute("contenteditable"); el.removeAttribute("spellcheck");
     if (ed.kd) el.removeEventListener("keydown", ed.kd); if (ed.ps) el.removeEventListener("paste", ed.ps); if (ed.bl) el.removeEventListener("blur", ed.bl);
     var html = el.innerHTML;
-    if (keep && html !== ed.before) push({ t: "html", el: ed.id, html: html }); else if (!keep) { el.innerHTML = ed.before; }
+    if (keep && html !== ed.before) push({ t: "html", el: ed.id, html: html, lang: hallLang() }); else if (!keep) { el.innerHTML = ed.before; }
   }
 
   /* ---------------------------------------------------------------- rooms: the apps, their editions, and every word */
   var FIELDS = [["name", "fName"], ["line", "fLine"], ["about", "fAbout", true], ["tries", "fTries", true], ["runs", "fRuns"]];
   function langSwitch(onPick) { var w = mk("div", "ops-lang"); w.appendChild(mk("span", "hint", t("writing") + ":"));
-    [["en", t("english")], ["fr", t("french")]].forEach(function (x) { var b = key(x[1], function () { S.wlang = x[0]; onPick(); }); b.setAttribute("aria-pressed", S.wlang === x[0] ? "true" : "false"); b.setAttribute("lang", x[0]); w.appendChild(b); }); return w; }
+    hallLangs().map(function (l) { return [l, langName(l)]; }).forEach(function (x) { var b = key(x[1], function () { S.wlang = x[0]; onPick(); }); b.setAttribute("aria-pressed", S.wlang === x[0] ? "true" : "false"); b.setAttribute("lang", x[0]); w.appendChild(b); }); return w; }
   function tabRooms() {
     var APPS = g("APPS") || [], HID = g("HIDDEN_APPS") || {}, ORD = g("SEAL_ORDER"), EOF = g("EDITION_OF") || {}, EOO = g("EDITION_ONLY") || {};
     body.appendChild(langSwitch(paintBody));
@@ -518,7 +524,7 @@
   }
 
   /* ---------------------------------------------------------------- the language follows the hall's */
-  var lastLang = lang();
-  setInterval(function () { if (lang() !== lastLang) { lastLang = lang(); S.wlang = lastLang; if (akey) akey.querySelector(".word").textContent = t("author"); if (S.open && !S.edit) paint(); } }, 700);
+  var lastLang = hallLang();  /* (any language of the hall: the studio then writes in it, and speaks English or French) */
+  setInterval(function () { if (hallLang() !== lastLang) { lastLang = hallLang(); S.wlang = lastLang; if (akey) akey.querySelector(".word").textContent = t("author"); if (S.open && !S.edit) paint(); } }, 700);
   if (akey) { akey.querySelector(".word").textContent = t("author"); akey.title = t("studio"); }
 })();
