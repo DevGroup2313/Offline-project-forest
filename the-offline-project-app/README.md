@@ -6,7 +6,7 @@ NO LICENCE IS GRANTED. See LICENCE.txt.
 **Made on 28 December 2026.** The owner's words: "The whole point of this was to also download its ready-made apps directly
 from GitHub onto all of my devices." Each app below carries the site exactly as this repository publishes it, the hall and
 the five apps it carries (Carpe Diem 1123, its committee demo; The Forge 677, its committee demo; Ingenium 9.16, its committee
-demo; Inkwell 7.57; Clavis 223, its committee demo), and opens with no connection. What you make in them stays on your device.
+demo; Inkwell 7.57; Clavis 224, its committee demo), and opens with no connection. What you make in them stays on your device.
 
 | Device | File on the Releases page | How it is installed |
 |---|---|---|

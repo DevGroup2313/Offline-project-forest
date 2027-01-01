@@ -27,6 +27,12 @@ opens its committee demo at its newest build: Ingenium 9.16 (IN-YMBQY5), Carpe D
 the cliff's own edge, and its houses old and quiet by Night. The Forge's committee demo carries Carpe Diem 1123, Ingenium 9.16
 and, in the hall of five, Inkwell 7.57. Clavis's own website in `clavis/` is the full Clavis 223. No access codes.
 
+**Build 14 (1 January 2027): Clavis 224 in eight languages.** Clavis's card opens its committee demo at Clavis 224
+(CV-JSZVXD): Clavis in the eight languages of the family (English, French, Haitian Creole, Spanish, Portuguese, Italian, Dutch
+and German), its language list the family's drop-down list, and a key in Travel that opens Iter. Clavis's own website in
+`clavis/` is the full Clavis 224. The other apps are as in build 13: Ingenium 9.16 (IN-YMBQY5), Carpe Diem 1123, The Forge 677
+(FG-4DU782) and Inkwell 7.57. No access codes.
+
 **Build 12 (1 January 2027): Ingenium 9.15.** Ingenium's card opens its committee demo made from Ingenium 9.15's demo edition
 (copy IN-YMBQY5): Vesta's lake looks like real water with its stones sitting in it, and its words read clearly by Day. No access
 code.
