@@ -17,6 +17,14 @@ the hall and its five apps, and opens with no connection:
 How they are made, and how each is installed: `the-offline-project-app/README.md`. The releases named Lucerna on the same
 page are an older app of November 2026, not The Offline Project.
 
+**Build 16 (1 January 2027): nothing you make in the Author Studio is ever lost.** An edit never changes the main version:
+the first change goes into a new working copy, and the main version stays as it was until you choose Make this the main
+version (the main version as it was is then kept as a version of its own). Undo and Redo stand at the top of the studio, and
+answer ⌘Z and ⇧⌘Z (Ctrl on Windows). History lists every point each version has reached, undone ones too; any point can be
+restored in place or as a new copy, and a restore can itself be undone. A deleted version goes to Deleted versions and can be
+brought back. Compare turns the page from one version to the other and lists the changes found in only one. Every build now
+checks that the studio is in the app before it is published.
+
 **Build 15 (1 January 2027): the hall in every language of the family.** The language list in the top bar offers English (UK),
 English (US), Français, Kreyòl, Español, Português, Italiano, Nederlands and Deutsch, each in its own words. The whole hall
 follows the choice: the research question, the argument, the study, the instruments, the principles, the demonstrations, the

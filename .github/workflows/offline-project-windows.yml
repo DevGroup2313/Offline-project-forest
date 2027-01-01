@@ -55,6 +55,8 @@ jobs:
       - name: Pack the site into the app
         run: |
           python the-offline-project-app\pack_site.py . "$env:DESK\site"
+          python the-offline-project-app\studio\check_studio.py "$env:DESK\site\index.html"  # (1 January 2027: a hall without the Author Studio stops the build; her words: "please make sure that this does not happen again")
+          if ($LASTEXITCODE -ne 0) { exit 1 }
           $build = ((Select-String -Path "the-offline-project-app\BUILD_INFO.txt" -Pattern '^Pass:').Line -replace '[^0-9]', '')
           "BUILD=$build" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 

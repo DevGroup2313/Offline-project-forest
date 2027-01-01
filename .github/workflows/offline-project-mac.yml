@@ -70,6 +70,7 @@ jobs:
       - name: Pack the site into the app
         run: |
           "$VPY" "$KIT/pack_site.py" . "$KIT/desktop/site"
+          "$VPY" "$KIT/studio/check_studio.py" "$KIT/desktop/site/index.html"  # (1 January 2027: a hall without the Author Studio stops the build; her words: "please make sure that this does not happen again")
           echo "BUILD=$(grep -m1 '^Pass:' "$KIT/BUILD_INFO.txt" | tr -dc '0-9')" >> "$GITHUB_ENV"
 
       - name: Build The Offline Project.app

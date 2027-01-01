@@ -46,6 +46,7 @@ jobs:
         run: |
           xcodebuild -version
           python3 ../pack_site.py ../.. OfflineProject/www
+          python3 ../studio/check_studio.py OfflineProject/www/index.html  # (1 January 2027: a hall without the Author Studio stops the build; her words: "please make sure that this does not happen again")
           BUILD=$(sed -n 's/^Pass:[[:space:]]*\([0-9][0-9]*\).*/\1/p' ../BUILD_INFO.txt | head -n 1)
           if [ -z "$BUILD" ]; then echo "::error::BUILD_INFO.txt names no Pass."; exit 1; fi
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $BUILD" -c "Set :CFBundleVersion $BUILD" OfflineProject/Info.plist

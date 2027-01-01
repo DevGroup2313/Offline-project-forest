@@ -44,7 +44,7 @@
       chosen: "The part chosen", around: "Choose the part around it", rewrite: "Rewrite it on the page", rewriteHint: "Type on the page itself. Done keeps it; Escape leaves it as it was.",
       container: "This part holds other parts. To rewrite words, click a heading or a paragraph inside it.",
       done: "Done", link: "Where it leads", linkSet: "Keep the address", pic: "Change the picture", alt: "What the picture shows (read aloud to those who cannot see it)", altSet: "Keep it",
-      hide: "Hide in this version", show: "Show again", up: "Move up", down: "Move down", delPart: "Delete it", delAsk: "Delete this part from this version? Undo is in the Change log.",
+      hide: "Hide in this version", show: "Show again", up: "Move up", down: "Move down", delPart: "Delete it", delAsk: "Delete this part from this version? Undo, at the top of the studio, brings it back, and so does History.",
       add: "Add after it", aPara: "A paragraph", aHead: "A heading", aQuote: "A quotation", aPic: "A picture", aRule: "A divider", aNote: "A footnote at its end",
       newPara: "New words. Choose them on the page to rewrite them.", newHead: "A new heading", newQuote: "A new quotation.",
       noteText: "The footnote's words", noteAdd: "Add the footnote", picDay: "The picture by Day", picNight: "Its Night picture (optional)", picCap: "Its caption (optional)", picAdd: "Add the picture",
@@ -72,7 +72,20 @@
       copied: "Copied.", saved: "Saved.", notSaved: "This device did not save the file. Copy the changes instead.",
       imp: "Bring in a file of changes", impNew: "As a new version", impHere: "In place of this version's changes", impBad: "This file holds no changes of the Offline Project.",
       impDone: "Brought in.", pageCopy: "Save a copy of the page as readers will see it", pageCopyHint: "The page with this version's changes laid into it and no studio, to keep or to share. To publish them on the website, save this version's changes as a file: once baked into the site (studio/bake_steps.py), every reader sees them.",
-      paste: "Or paste changes here", pasteKeep: "Bring them in" },
+      paste: "Or paste changes here", pasteKeep: "Bring them in",
+      tHist: "History", undoK: "Undo", redoK: "Redo", nothingUndo: "Nothing to undo in this version.", nothingRedo: "Nothing to redo.",
+      undone: "Undone: {w}", redone: "Done again: {w}", onMain: "The main version stays as it is: your first change goes into a new copy of it.",
+      onCopy: "You are editing a copy, {v}. The main version is unchanged.", toCopy: "Your change went into a new copy, {v}. The main version is kept as it was.",
+      workName: "Working copy, {d}", makeMain: "Make this the main version", makeMainAsk: "Make {v} the main version? The main version as it is now is kept as a version of its own, {w}, and can be taken up again at any time.",
+      yesMain: "Make it the main version", mainWas: "The main version as it was, {d}", madeMain: "{v} is the main version now. The one before it is kept as {w}.",
+      histOf: "The history of {v}", histHint: "Every change leaves a point here, and every change ever made is kept on this device. Restore any point: the state before it is kept as a point too, so a restore can be undone.",
+      histNone: "No change in this version yet.", restore: "Restore", restoreCopy: "As a new copy", restored: "Restored to {d}.", restoredCopy: "Made a new copy from {d}: {v}.",
+      hOpened: "As it was when the studio opened", hBefore: "Before restoring", hFrom: "Made from {v}", hRestore: "Restored a point of {d}", hMain: "Became the main version", hKept: "Kept from the main version",
+      hUndoLast: "Undid the last change", hRemove: "Undid a change", hImport: "Brought in changes", hBack: "Brought back from Deleted versions",
+      versAll: "Every version", open: "Open", cmpWith: "Compare", cmpTitle: "Comparing {a} and {b}", cmpShow: "Show {v}", cmpStop: "Stop comparing",
+      cmpOnly: "Only in {v}", cmpSame: "The two versions hold the same changes.", trash: "Deleted versions", trashNone: "No version has been deleted.",
+      bringBack: "Bring back", forGood: "Delete for good", forGoodAsk: "Delete {v} for good? It cannot be brought back after this.", gone: "deleted {d}",
+      vDelKept: "Delete {v}? It goes to Deleted versions in History, and can be brought back from there.", steps: "{n} changes", step1: "1 change", fromThis: "From this version, {v}" },
     fr: { author: "Auteur", studio: "Atelier de l’auteur", close: "Fermer", kept: "Toutes les modifications gardées", count1: "1 modification dans cette version", countN: "{n} modifications dans cette version",
       full: "La mémoire de cet appareil est pleine : enregistrez les modifications de cette version dans un fichier (Publier), puis annulez-en quelques-unes", editing: "Version",
       main: "Version principale", newV: "Nouvelle version", rename: "Renommer", del: "Supprimer", fromMain: "À partir de la version principale", fromBuilt: "À partir de la page telle que construite",
@@ -86,7 +99,7 @@
       chosen: "La partie choisie", around: "Choisir la partie qui l’entoure", rewrite: "La réécrire sur la page", rewriteHint: "Écrivez sur la page même. Terminé la garde ; Échap la laisse telle quelle.",
       container: "Cette partie en contient d’autres. Pour réécrire des mots, cliquez sur un titre ou un paragraphe à l’intérieur.",
       done: "Terminé", link: "Où mène le lien", linkSet: "Garder l’adresse", pic: "Changer l’image", alt: "Ce que montre l’image (lu à voix haute à qui ne la voit pas)", altSet: "Le garder",
-      hide: "Masquer dans cette version", show: "Montrer de nouveau", up: "Monter", down: "Descendre", delPart: "La supprimer", delAsk: "Supprimer cette partie de cette version ? L’annulation est dans le Journal.",
+      hide: "Masquer dans cette version", show: "Montrer de nouveau", up: "Monter", down: "Descendre", delPart: "La supprimer", delAsk: "Supprimer cette partie de cette version ? Annuler, en haut de l’atelier, la fait revenir, tout comme l’Historique.",
       add: "Ajouter après", aPara: "Un paragraphe", aHead: "Un titre", aQuote: "Une citation", aPic: "Une image", aRule: "Un séparateur", aNote: "Une note à la fin",
       newPara: "Nouveaux mots. Choisissez-les sur la page pour les réécrire.", newHead: "Un nouveau titre", newQuote: "Une nouvelle citation.",
       noteText: "Les mots de la note", noteAdd: "Ajouter la note", picDay: "L’image de jour", picNight: "Son image de nuit (facultative)", picCap: "Sa légende (facultative)", picAdd: "Ajouter l’image",
@@ -114,7 +127,20 @@
       copied: "Copié.", saved: "Enregistré.", notSaved: "Cet appareil n’a pas enregistré le fichier. Copiez plutôt les modifications.",
       imp: "Apporter un fichier de modifications", impNew: "Comme nouvelle version", impHere: "À la place des modifications de cette version", impBad: "Ce fichier ne contient aucune modification de l’Offline Project.",
       impDone: "Apporté.", pageCopy: "Enregistrer une copie de la page telle que la verront les lecteurs", pageCopyHint: "La page avec les modifications de cette version, sans atelier, à garder ou à partager. Pour les publier sur le site, enregistrez les modifications de cette version dans un fichier : une fois intégrées au site (studio/bake_steps.py), chaque lecteur les voit.",
-      paste: "Ou collez des modifications ici", pasteKeep: "Les apporter" }
+      paste: "Ou collez des modifications ici", pasteKeep: "Les apporter",
+      tHist: "Historique", undoK: "Annuler", redoK: "Rétablir", nothingUndo: "Rien à annuler dans cette version.", nothingRedo: "Rien à rétablir.",
+      undone: "Annulé : {w}", redone: "Rétabli : {w}", onMain: "La version principale reste telle quelle : votre première modification va dans une nouvelle copie.",
+      onCopy: "Vous modifiez une copie, {v}. La version principale reste inchangée.", toCopy: "Votre modification est allée dans une nouvelle copie, {v}. La version principale est gardée telle qu’elle était.",
+      workName: "Copie de travail, {d}", makeMain: "En faire la version principale", makeMainAsk: "Faire de {v} la version principale ? La version principale actuelle est gardée comme une version à part, {w}, et peut être reprise à tout moment.",
+      yesMain: "En faire la version principale", mainWas: "La version principale telle qu’elle était, {d}", madeMain: "{v} est maintenant la version principale. La précédente est gardée sous le nom {w}.",
+      histOf: "L’historique de {v}", histHint: "Chaque modification laisse ici un point, et chaque modification faite est gardée sur cet appareil. Restaurez n’importe quel point : l’état d’avant est gardé lui aussi, si bien qu’une restauration peut être annulée.",
+      histNone: "Aucune modification dans cette version pour l’instant.", restore: "Restaurer", restoreCopy: "En nouvelle copie", restored: "Restauré au {d}.", restoredCopy: "Nouvelle copie faite à partir du {d} : {v}.",
+      hOpened: "Tel qu’il était à l’ouverture de l’atelier", hBefore: "Avant la restauration", hFrom: "Faite à partir de {v}", hRestore: "Restauré un point du {d}", hMain: "Devenue la version principale", hKept: "Gardée de la version principale",
+      hUndoLast: "Annulé la dernière modification", hRemove: "Annulé une modification", hImport: "Apporté des modifications", hBack: "Reprise des versions supprimées",
+      versAll: "Toutes les versions", open: "Ouvrir", cmpWith: "Comparer", cmpTitle: "Comparaison de {a} et {b}", cmpShow: "Montrer {v}", cmpStop: "Arrêter la comparaison",
+      cmpOnly: "Seulement dans {v}", cmpSame: "Les deux versions contiennent les mêmes modifications.", trash: "Versions supprimées", trashNone: "Aucune version n’a été supprimée.",
+      bringBack: "Reprendre", forGood: "Supprimer définitivement", forGoodAsk: "Supprimer {v} définitivement ? Elle ne pourra plus être reprise.", gone: "supprimée le {d}",
+      vDelKept: "Supprimer {v} ? Elle va dans les versions supprimées de l’Historique, d’où elle peut être reprise.", steps: "{n} modifications", step1: "1 modification", fromThis: "À partir de cette version, {v}" }
   };
   function lang() { try { return H.lang() === "fr" ? "fr" : "en"; } catch (e) { return "en"; } }
   /* 1 January 2027: the studio speaks English or French; it writes in every language of the hall (her words, 29 December 2026: "translate
@@ -161,7 +187,77 @@
   function setVersions(v) { try { localStorage.setItem("op:author:versions", JSON.stringify(v)); } catch (e) {} }
   function vName(id) { if (!id) return t("main"); var v = versions().filter(function (x) { return x.id === id; })[0]; return v ? v.name : t("main"); }
   function makeVersion(name, from) { var id = "v" + Date.now().toString(36), vs = versions(); vs.push({ id: id, name: name || t("newV"), made: new Date().toISOString() }); setVersions(vs);
-    L.setList(id, from === "main" ? L.stepsOf("") : []); L.use(id); return id; }
+    L.setList(id, from === "main" ? L.stepsOf("") : from === "this" ? L.stepsOf(L.version()) : []); L.use(id); return id; }
+
+  /* ---------------------------------------------------------------- safekeeping (1 January 2027)
+     Her words (1 January 2027): "I want a way built-in to restore and undo any edits, on many occasions I deleted a section or changed a text
+     and clicked on "Done" but I changed my mind and tried to recover the old work/version and it was fully gone and I could not bring it
+     back ... I want the app to actually save the current version and have the edits apply to another copy that isn't the main version so that
+     I could potentially have a way to get back to my old work and versions of the app in case I want to compare them or accidently deleted an
+     important section or any number of reasons."
+     So the main version is never changed by an edit: the first change made while it is open goes into a new working copy made from it, and it
+     becomes the main version only when she says so (the main version as it was is then kept as a version of its own). Every change of every
+     version leaves a point in that version's history, and every change ever made is kept (op:author:archive), so any point can be restored,
+     in place (the state before is kept as a point first) or as a new copy. Undo and Redo stand in the studio's head and answer Cmd or Ctrl Z
+     and Shift Cmd or Ctrl Z. A deleted version goes to Deleted versions, with every change it held, and can be brought back. Two versions can
+     be compared: the page turns from one to the other at a press, and the changes found in only one of them are listed. */
+  var SK = "op:author:";
+  function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(SK + k)); return v == null ? d : v; } catch (e) { return d; } }
+  function lsSet(k, v) { try { localStorage.setItem(SK + k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function stamp(iso) { var d = iso ? new Date(iso) : new Date(); try { return d.toLocaleString(lang() === "fr" ? "fr-FR" : "en-GB", { dateStyle: "medium", timeStyle: "short" }); } catch (e) { return d.toISOString().slice(0, 16).replace("T", " "); } }
+  function keepOps(list) { var a = lsGet("archive", {}), n = 0; (list || []).forEach(function (op) { if (op && op.id && !a[op.id]) { a[op.id] = op; n++; } }); if (n) lsSet("archive", a); }
+  function opsOf(ids) { var a = lsGet("archive", {}), b = {}; L.baked().forEach(function (o) { if (o && o.id) b[o.id] = o; });
+    return (ids || []).map(function (id) { return a[id] || b[id]; }).filter(Boolean); }
+  function hk(v) { return "hist:" + (v || "main"); }
+  function hist(v) { var h = lsGet(hk(v), []); return Array.isArray(h) ? h : []; }
+  function listNow(v) { return v ? L.stepsOf(v) : L.stepsOf("").filter(function (o) { return L.baked().indexOf(o) < 0; }); }
+  /* the journal (hist:) keeps every state a version has ever reached, undone ones too, and only grows; the stack (stack:) is the way Undo
+     walks back and Redo forward again */
+  function sk(v) { return "stack:" + (v || "main"); }
+  function stack(v) { var x = lsGet(sk(v), []); return Array.isArray(x) ? x : []; }
+  function record(v, what, ids, toStack) { var now = new Date().toISOString(), h = hist(v), last = h[h.length - 1];
+    if (!(last && last.what === what && last.ids.join(",") === ids.join(","))) { h.push({ at: now, what: what || "", ids: ids }); if (h.length > 400) h.splice(1, h.length - 400);
+      if (!lsSet(hk(v), h)) { h.splice(1, Math.min(120, h.length - 2)); lsSet(hk(v), h); } }
+    if (toStack) { var st = stack(v), top = st[st.length - 1]; if (!(top && top.ids.join(",") === ids.join(","))) { st.push({ at: now, what: what || "", ids: ids }); if (st.length > 240) st.splice(1, st.length - 240); lsSet(sk(v), st); } } }
+  function point(what, v) { v = v == null ? L.version() : v; var list = listNow(v); keepOps(list); var ids = list.map(function (o) { return o.id; }), st = stack(v), top = st[st.length - 1];
+    if (top && top.ids.join(",") === ids.join(",")) return false; record(v, what, ids, true); return true; }
+  function firstPoint(v) { if (!stack(v).length) { var list = listNow(v); keepOps(list); record(v, t("hOpened"), list.map(function (o) { return o.id; }), true); } }
+  function sayOp(op) { var s = said(op); return s[0] + (s[1] ? " \u00b7 " + s[1] : ""); }
+  /* the main version kept: an edit made while it is open goes into a new copy of it */
+  function toCopy() { firstPoint(""); var id = makeVersion(t("workName", { d: stamp() }), "main"); point(t("hFrom", { v: t("main") }), id); S.note = t("toCopy", { v: vName(id) }); return id; }
+  function change(fn, what) { if (!L.version()) toCopy(); else firstPoint(L.version()); fn(); S.redo = []; point(what); after(); if (S.note) paintHead(); }
+  function setTo(v, ids) { L.setList(v, opsOf(ids)); }
+  function undo() { var v = L.version(), st = stack(v); if (st.length < 2) { S.note = t("nothingUndo"); paintHead(); return; }
+    var cur = st.pop(); lsSet(sk(v), st); (S.redo = S.redo || []).push({ v: v, what: cur.what, ids: cur.ids }); var prev = st[st.length - 1]; setTo(v, prev.ids);
+    record(v, t("undone", { w: cur.what || "" }), prev.ids, false); S.note = t("undone", { w: cur.what || "" }); paint(); }
+  function redo() { var r = (S.redo || []).pop(); if (!r || r.v !== L.version()) { S.note = t("nothingRedo"); paintHead(); return; }
+    setTo(r.v, r.ids); var st = stack(r.v); st.push({ at: new Date().toISOString(), what: r.what, ids: r.ids }); lsSet(sk(r.v), st);
+    record(r.v, t("redone", { w: r.what || "" }), r.ids, false); S.note = t("redone", { w: r.what || "" }); paint(); }
+  function restorePoint(p, asCopy) { var v = L.version();
+    if (asCopy) { var id = makeVersion(t("workName", { d: stamp() }), "built"); setTo(id, p.ids); record(id, t("hRestore", { d: stamp(p.at) }), p.ids, true); S.note = t("restoredCopy", { d: stamp(p.at), v: vName(id) }); paint(); return; }
+    point(t("hBefore"), v); setTo(v, p.ids); S.redo = []; record(v, t("hRestore", { d: stamp(p.at) }), p.ids, true); S.note = t("restored", { d: stamp(p.at) }); paint(); }
+  /* a copy made the main version: the main version as it was is kept as a version of its own; the main version then holds exactly what the
+     copy holds (a fresh start, then each of the copy's changes, under ids of its own) */
+  function promote() { var v = L.version(); if (!v) return; var was = t("mainWas", { d: stamp() }), keepId = "v" + Date.now().toString(36) + "m", vs = versions();
+    vs.push({ id: keepId, name: was, made: new Date().toISOString() }); setVersions(vs); L.setList(keepId, L.stepsOf("")); point(t("hKept"), keepId);
+    firstPoint(""); var now = new Date().toISOString(), n = 0, copy = L.stepsOf(v).map(function (o) { var c = JSON.parse(JSON.stringify(o)); c.id = "m" + Date.now().toString(36) + (n++).toString(36) + Math.random().toString(36).slice(2, 5); return c; });
+    var name = vName(v); L.use(""); L.setList("", [{ t: "reset", id: "m" + Date.now().toString(36) + "r", when: now }].concat(copy)); point(t("hMain"), "");
+    S.note = t("madeMain", { v: name, w: was }); paint(); }
+  /* a version deleted goes to Deleted versions, with every change it held */
+  function trash() { var x = lsGet("trash", []); return Array.isArray(x) ? x : []; }
+  function delVersion(id) { var vs = versions(), v = vs.filter(function (x) { return x.id === id; })[0]; if (!v) return; point(t("hRemove"), id);
+    var tr = trash(); tr.push({ id: id, name: v.name, made: v.made, gone: new Date().toISOString() }); lsSet("trash", tr); setVersions(vs.filter(function (x) { return x.id !== id; })); L.use(""); }
+  function bringBack(id) { var tr = trash(), x = tr.filter(function (y) { return y.id === id; })[0]; if (!x) return; var vs = versions(); vs.push({ id: x.id, name: x.name, made: x.made }); setVersions(vs);
+    lsSet("trash", tr.filter(function (y) { return y.id !== id; })); L.use(x.id); point(t("hBack"), x.id); paint(); }
+  function forGood(id) { lsSet("trash", trash().filter(function (y) { return y.id !== id; })); L.dropList(id); try { localStorage.removeItem(SK + hk(id)); localStorage.removeItem(SK + sk(id)); } catch (e) {} paint(); }
+  /* two versions compared: the page turns from one to the other; what only one of them holds is listed */
+  function cmpBar() { var b = $("opsCmp"); if (!S.cmp) { if (b) b.remove(); return; } if (!b) { b = mk("div"); b.id = "opsCmp"; D.body.appendChild(b); } b.innerHTML = "";
+    b.appendChild(mk("b", null, t("cmpTitle", { a: vName(S.cmp.a), b: vName(S.cmp.b) })));
+    [S.cmp.a, S.cmp.b].forEach(function (v) { var k = key(t("cmpShow", { v: vName(v) }), function () { endInline(false); L.use(v); paint(); }); k.setAttribute("aria-pressed", L.version() === v ? "true" : "false"); b.appendChild(k); });
+    b.appendChild(key(t("cmpStop"), function () { S.cmp = null; cmpBar(); paintBody(); })); }
+  D.addEventListener("keydown", function (e) { if (!S.open || !(e.metaKey || e.ctrlKey) || String(e.key).toLowerCase() !== "z") return;
+    var a = D.activeElement; if (S.edit || (a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))) return;
+    e.preventDefault(); if (e.shiftKey) redo(); else undo(); }, true);
 
   /* ---------------------------------------------------------------- the studio itself */
   var S = { open: false, tab: "page", sel: "", picking: false, edit: null, wlang: hallLang(), wq: "", ask: null };
@@ -180,7 +276,7 @@
   function setOpen(v) {
     S.open = !!v; if (S.open) { barEdge(); if (D.documentElement.classList.contains("in-room")) S.tab = "rooms"; } box.hidden = !S.open; D.documentElement.classList.toggle("op-authoring", S.open);
     if (akey) akey.setAttribute("aria-pressed", S.open ? "true" : "false");
-    if (!S.open) { stopPick(); endInline(false); selBox.style.display = "none"; } else paint();
+    if (!S.open) { stopPick(); endInline(false); selBox.style.display = "none"; S.cmp = null; cmpBar(); } else { firstPoint(L.version()); paint(); }
   }
   WIN.__opAuthorOpen = function () { setOpen(true); };
   WIN.__opStudio = { open: function () { setOpen(true); }, close: function () { setOpen(false); }, isOpen: function () { return S.open; } };
@@ -200,30 +296,35 @@
     row.appendChild(key(t("newV"), function () { S.ask = { kind: "newV" }; paintHead(); }));
     if (cur) { row.appendChild(key(t("rename"), function () { S.ask = { kind: "rename" }; paintHead(); })); row.appendChild(key(t("del"), function () { S.ask = { kind: "delV" }; paintHead(); })); }
     head.appendChild(row);
+    var ur = mk("div", "ops-row ops-undo"); ur.appendChild(key("\u21b6 " + t("undoK"), undo)); ur.appendChild(key(t("redoK") + " \u21b7", redo));
+    if (cur) ur.appendChild(key(t("makeMain"), function () { S.ask = { kind: "main" }; paintHead(); }, "pri")); head.appendChild(ur);
+    var nt = mk("p", "ops-note"); nt.setAttribute("aria-live", "polite"); nt.textContent = S.note || (cur ? t("onCopy", { v: vName(cur) }) : t("onMain")); head.appendChild(nt); S.note = "";
+    if (S.ask && S.ask.kind === "main" && cur) { var qm = mk("div", "ops-ask"); qm.appendChild(mk("p", null, t("makeMainAsk", { v: vName(cur), w: t("mainWas", { d: stamp() }) }))); var rm = mk("div", "ops-row");
+      rm.appendChild(key(t("yesMain"), function () { S.ask = null; promote(); }, "pri")); rm.appendChild(key(t("cancel"), function () { S.ask = null; paintHead(); })); qm.appendChild(rm); head.appendChild(qm); }
     if (S.ask && (S.ask.kind === "newV" || S.ask.kind === "rename")) {
       var a = mk("div", "ops-ask"), nm = text(S.ask.kind === "rename" ? vName(cur) : "", function () {}); nm.placeholder = t("vName"); a.appendChild(field(t("vName"), nm));
-      var r2 = mk("div", "ops-row"), from = "main";
-      if (S.ask.kind === "newV") { var fs = select([["main", t("fromMain")], ["built", t("fromBuilt")]], "main", function (v) { from = v; }); r2.appendChild(fs); }
+      var r2 = mk("div", "ops-row"), from = cur ? "this" : "main";  /* (a copy open: a new version is made from it, unless she chooses otherwise) */
+      if (S.ask.kind === "newV") { var fs = select((cur ? [["this", t("fromThis", { v: vName(cur) })]] : []).concat([["main", t("fromMain")], ["built", t("fromBuilt")]]), from, function (v) { from = v; }); r2.appendChild(fs); }
       r2.appendChild(key(S.ask.kind === "newV" ? t("vMake") : t("rename"), function () { var n = nm.value.trim() || t("newV");
         if (S.ask.kind === "newV") makeVersion(n, from); else { var vs = versions(); vs.forEach(function (x) { if (x.id === cur) x.name = n; }); setVersions(vs); }
         S.ask = null; paint(); }, "pri"));
       r2.appendChild(key(t("cancel"), function () { S.ask = null; paintHead(); })); a.appendChild(r2); head.appendChild(a); setTimeout(function () { try { nm.focus(); } catch (e) {} }, 30);
     }
     if (S.ask && S.ask.kind === "delV" && cur) {
-      var q = mk("div", "ops-ask"); q.appendChild(mk("p", null, t("vDel", { v: vName(cur) }))); var r3 = mk("div", "ops-row");
-      r3.appendChild(key(t("yesDel"), function () { var id = L.version(); L.use(""); L.dropList(id); setVersions(versions().filter(function (x) { return x.id !== id; })); S.ask = null; paint(); }, "pri"));
+      var q = mk("div", "ops-ask"); q.appendChild(mk("p", null, t("vDelKept", { v: vName(cur) }))); var r3 = mk("div", "ops-row");
+      r3.appendChild(key(t("yesDel"), function () { delVersion(L.version()); S.ask = null; paint(); }, "pri"));
       r3.appendChild(key(t("cancel"), function () { S.ask = null; paintHead(); })); q.appendChild(r3); head.appendChild(q);
     }
   }
   function paintState() { var st = $("opsState"); if (!st) return; var n = L.local().length; st.className = "ops-state" + (L.full() ? " warn" : "");
     st.innerHTML = ""; if (L.full()) { st.textContent = t("full"); return; } st.appendChild(mk("b", null, t("kept"))); st.appendChild(D.createTextNode(" \u00b7 " + (n === 1 ? t("count1") : t("countN", { n: n })))); }
-  var TABS = [["page", "tPage"], ["rooms", "tRooms"], ["look", "tLook"], ["log", "tLog"], ["pub", "tPub"]];
+  var TABS = [["page", "tPage"], ["rooms", "tRooms"], ["look", "tLook"], ["log", "tLog"], ["hist", "tHist"], ["pub", "tPub"]];
   function paintTabs() { tabs.innerHTML = ""; TABS.forEach(function (x) { var b = key(t(x[1]), function () { S.tab = x[0]; endInline(true); stopPick(); paintTabs(); paintBody(); });
     b.setAttribute("role", "tab"); b.setAttribute("aria-selected", S.tab === x[0] ? "true" : "false"); tabs.appendChild(b); }); }
-  function paintBody() { var y = body.scrollTop; body.innerHTML = ""; ({ page: tabPage, rooms: tabRooms, look: tabLook, log: tabLog, pub: tabPub })[S.tab](); body.scrollTop = y; }
-  function after() { paintState(); placeSel(); }
+  function paintBody() { var y = body.scrollTop; body.innerHTML = ""; ({ page: tabPage, rooms: tabRooms, look: tabLook, log: tabLog, hist: tabHist, pub: tabPub })[S.tab](); body.scrollTop = y; }
+  function after() { paintState(); placeSel(); if (S.cmp) cmpBar(); }
   WIN.__opAfterRender = (function (prev) { return function () { try { if (prev) prev(); } catch (e) {} if (!S.open) return; after(); }; })(WIN.__opAfterRender);
-  function push(op) { var r = L.push(op); after(); return r; }
+  function push(op) { var r; change(function () { r = L.push(op); }, sayOp(op)); return r; }
 
   /* ---------------------------------------------------------------- the page: choosing a part */
   function surfaces() { var s = H.surfaces || {}; return Object.keys(s).map(function (k) { return s[k]; }).filter(Boolean); }
@@ -443,12 +544,13 @@
   }
 
   /* ---------------------------------------------------------------- the change log */
+  function plain(h) { try { return new DOMParser().parseFromString(String(h || ""), "text/html").body.textContent.replace(/\s+/g, " ").trim(); } catch (e) { return String(h || "").replace(/<[^>]+>/g, " "); } }
   function said(op) { var el = op.el ? L.find(op.el) : null, what = el ? snip(el.textContent, 70) : "";
     switch (op.t) {
-      case "html": return [t("sHtml"), snip(String(op.html || "").replace(/<[^>]+>/g, " "), 80)];
+      case "html": return [t("sHtml"), snip(plain(op.html), 80)];
       case "attr": return [t("sAttr"), op.name + (what ? " \u00b7 " + what : "")];
       case "del": return [t("sDel"), what]; case "move": return [t("sMove"), what];
-      case "ins": return [t("sIns"), snip(String(op.html || "").replace(/<[^>]+>/g, " "), 80) || (/op-fig/.test(op.html) ? t("kPic") : /op-fn/.test(op.html) ? t("aNote") : t("kPart"))];
+      case "ins": return [t("sIns"), snip(plain(op.html), 80) || (/op-fig/.test(op.html) ? t("kPic") : /op-fn/.test(op.html) ? t("aNote") : t("kPart"))];
       case "look": return [t("sLook"), op.key === "*" ? t("lookReset") : op.key];
       case "app": return [t("sApp"), op.k + " \u00b7 " + op.field + (op.lang ? " (" + op.lang + ")" : "")];
       case "word": return [t("sWord"), op.key + " (" + op.lang + ")"];
@@ -459,7 +561,7 @@
   function tabLog() {
     var all = L.version() ? L.local() : L.baked().concat(L.local()), mine = {}; L.local().forEach(function (o) { mine[o.id] = 1; });
     var c = mk("div", "ops-card"); c.appendChild(mk("h3", null, t("tLog")));
-    var r = mk("div", "ops-row"); if (L.local().length) r.appendChild(key(t("undoLast"), function () { L.pop(); after(); paintBody(); }));
+    var r = mk("div", "ops-row"); if (L.local().length) r.appendChild(key(t("undoLast"), function () { change(function () { L.pop(); }, t("hUndoLast")); paintBody(); }));
     r.appendChild(key(t("again"), function () { S.ask = { kind: "again" }; paintBody(); })); c.appendChild(r);
     if (S.ask && S.ask.kind === "again") { var a = mk("div", "ops-ask"); a.appendChild(mk("p", null, t("againAsk"))); var r2 = mk("div", "ops-row");
       r2.appendChild(key(t("yesAgain"), function () { S.ask = null; push({ t: "reset" }); paintBody(); }, "pri")); r2.appendChild(key(t("cancel"), function () { S.ask = null; paintBody(); })); a.appendChild(r2); c.appendChild(a); }
@@ -468,8 +570,39 @@
     all.slice().reverse().forEach(function (op) { var li = mk("li"), w = mk("div", "what"), s = said(op); w.appendChild(mk("b", null, s[0])); if (s[1]) w.appendChild(D.createTextNode(" \u00b7 " + s[1]));
       var when = op.when ? new Date(op.when) : null, sm = mk("small", null, (when && !isNaN(when) ? when.toLocaleString(lang() === "fr" ? "fr-FR" : "en-GB", { dateStyle: "medium", timeStyle: "short" }) : "") + (mine[op.id] ? "" : " \u00b7 " + t("published")));
       if (L.found(op.id) === false && op.t !== "reset") { var g2 = mk("span", "gone", " \u00b7 " + t("notFound")); sm.appendChild(g2); } w.appendChild(sm); li.appendChild(w);
-      if (mine[op.id]) li.appendChild(key(t("undo"), function () { L.remove(op.id); after(); paintBody(); })); ul.appendChild(li); });
+      if (mine[op.id]) li.appendChild(key(t("undo"), function () { change(function () { L.remove(op.id); }, t("hRemove") + " \u00b7 " + sayOp(op)); paintBody(); })); ul.appendChild(li); });
     c.appendChild(ul); body.appendChild(c);
+  }
+
+  /* ---------------------------------------------------------------- history: every point of this version, every version, the deleted ones */
+  function tabHist() {
+    var v = L.version(); firstPoint(v);
+    var c = mk("div", "ops-card"); c.appendChild(mk("h3", null, t("histOf", { v: vName(v) }))); c.appendChild(mk("p", "hint", t("histHint")));
+    var h = hist(v); if (!h.length) c.appendChild(mk("p", "hint", t("histNone")));
+    var ul = mk("ul", "ops-list"); h.slice().reverse().forEach(function (p, i) { var li = mk("li"), w = mk("div", "what"); w.appendChild(mk("b", null, p.what || t("hOpened")));
+      w.appendChild(mk("small", null, stamp(p.at) + " \u00b7 " + (p.ids.length === 1 ? t("step1") : t("steps", { n: p.ids.length })))); li.appendChild(w);
+      if (i > 0) { li.appendChild(key(t("restore"), function () { restorePoint(p, false); })); li.appendChild(key(t("restoreCopy"), function () { restorePoint(p, true); })); } ul.appendChild(li); });
+    c.appendChild(ul); body.appendChild(c);
+    var c2 = mk("div", "ops-card"); c2.appendChild(mk("h3", null, t("versAll"))); var ul2 = mk("ul", "ops-list");
+    [{ id: "", name: t("main") }].concat(versions()).forEach(function (x) { var li = mk("li"), w = mk("div", "what"); w.appendChild(mk("b", null, x.name)); w.appendChild(mk("small", null, (listNow(x.id).length === 1 ? t("step1") : t("steps", { n: listNow(x.id).length })))); li.appendChild(w);
+      if (x.id !== v) { li.appendChild(key(t("open"), function () { endInline(false); L.use(x.id); paint(); })); li.appendChild(key(t("cmpWith"), function () { S.cmp = { a: v, b: x.id }; cmpBar(); paintBody(); })); }
+      ul2.appendChild(li); });
+    c2.appendChild(ul2);
+    if (S.cmp) { var A = L.stepsOf(S.cmp.a), B = L.stepsOf(S.cmp.b), ia = {}, ib = {}; A.forEach(function (o) { ia[o.id] = 1; }); B.forEach(function (o) { ib[o.id] = 1; });
+      var oa = A.filter(function (o) { return !ib[o.id]; }), ob = B.filter(function (o) { return !ia[o.id]; });
+      var cc = mk("div", "ops-ask"); cc.appendChild(mk("b", null, t("cmpTitle", { a: vName(S.cmp.a), b: vName(S.cmp.b) })));
+      if (!oa.length && !ob.length) cc.appendChild(mk("p", "hint", t("cmpSame")));
+      [[S.cmp.a, oa], [S.cmp.b, ob]].forEach(function (g) { if (!g[1].length) return; cc.appendChild(mk("p", "hint", t("cmpOnly", { v: vName(g[0]) }))); var u = mk("ul", "ops-list");
+        g[1].forEach(function (o) { var li = mk("li"); li.appendChild(mk("div", "what", sayOp(o))); u.appendChild(li); }); cc.appendChild(u); });
+      c2.appendChild(cc); }
+    body.appendChild(c2);
+    var c3 = mk("div", "ops-card"); c3.appendChild(mk("h3", null, t("trash"))); var tr = trash(); if (!tr.length) c3.appendChild(mk("p", "hint", t("trashNone")));
+    var ul3 = mk("ul", "ops-list"); tr.slice().reverse().forEach(function (x) { var li = mk("li"), w = mk("div", "what"); w.appendChild(mk("b", null, x.name)); w.appendChild(mk("small", null, t("gone", { d: stamp(x.gone) }))); li.appendChild(w);
+      li.appendChild(key(t("bringBack"), function () { bringBack(x.id); }, "pri"));
+      li.appendChild(key(t("forGood"), function () { if (S.ask && S.ask.kind === "forGood" && S.ask.id === x.id) { S.ask = null; forGood(x.id); } else { S.ask = { kind: "forGood", id: x.id }; paintBody(); } }));
+      if (S.ask && S.ask.kind === "forGood" && S.ask.id === x.id) li.appendChild(mk("p", "hint", t("forGoodAsk", { v: x.name })));
+      ul3.appendChild(li); });
+    c3.appendChild(ul3); body.appendChild(c3);
   }
 
   /* ---------------------------------------------------------------- publish */
@@ -483,10 +616,10 @@
     var ok = o && o.kind === "the-offline-project-author" && (Array.isArray(o.steps) || Array.isArray(o.versions));
     if (!ok) { tell(msg, t("impBad")); return; }
     function clean(l) { return (l || []).filter(function (s) { return s && typeof s.t === "string"; }); }
-    if (o.versions && here) { var cur = L.version(), mine = o.versions.filter(function (v) { return v && (v.id || "") === cur; })[0] || o.versions[0]; L.replaceLocal(clean(mine && mine.steps)); }
+    if (o.versions && here) { var cur = L.version(), mine = o.versions.filter(function (v) { return v && (v.id || "") === cur; })[0] || o.versions[0]; change(function () { L.replaceLocal(clean(mine && mine.steps)); }, t("hImport")); }
     else if (o.versions) { o.versions.forEach(function (v) { if (!v) return;
         var id = "v" + Date.now().toString(36) + Math.random().toString(36).slice(2, 4), vs = versions(); vs.push({ id: id, name: (v.name || t("newV")), made: new Date().toISOString() }); setVersions(vs); L.setList(id, clean(v.steps)); }); }
-    else if (here) L.replaceLocal(clean(o.steps));
+    else if (here) change(function () { L.replaceLocal(clean(o.steps)); }, t("hImport"));
     else { makeVersion((o.version && o.version.name) || t("newV"), "built"); L.replaceLocal(clean(o.steps)); }
     tell(msg, t("impDone")); paint();
   }

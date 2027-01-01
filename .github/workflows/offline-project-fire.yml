@@ -66,6 +66,7 @@ jobs:
       - name: Pack the site into the app
         run: |
           python3 the-offline-project-app/pack_site.py . "$PROJ/app/src/main/assets/site"
+          python3 the-offline-project-app/studio/check_studio.py "$PROJ/app/src/main/assets/site/index.html"  # (1 January 2027: a hall without the Author Studio stops the build; her words: "please make sure that this does not happen again")
           BUILD=$(grep -m1 '^Pass:' the-offline-project-app/BUILD_INFO.txt | tr -dc '0-9')
           echo "BUILD=$BUILD" >> "$GITHUB_ENV"
           sed -i "s/static final String BUILD = \"[0-9]*\";/static final String BUILD = \"$BUILD\";/" "$PROJ/app/src/main/java/com/yannieforest/theofflineproject/BuildConfigInfo.java"

@@ -103,3 +103,13 @@ html.ops-picking #main *,html.ops-picking #foot *{cursor:crosshair !important}
    by Day a warm gold on the paper, by Night a pale gold on the dark */
 .ops-lang .key[aria-pressed="true"],.ops-tabs .key[aria-selected="true"]{background:linear-gradient(180deg,rgba(176,134,52,.16),rgba(176,134,52,.30));border-color:rgba(156,116,41,.7);color:var(--ink-1);font-weight:700}
 :root[data-theme="night"] .ops-lang .key[aria-pressed="true"],:root[data-theme="dark"] .ops-lang .key[aria-pressed="true"],:root[data-theme="night"] .ops-tabs .key[aria-selected="true"],:root[data-theme="dark"] .ops-tabs .key[aria-selected="true"]{background:linear-gradient(180deg,rgba(220,187,112,.30),rgba(220,187,112,.16));border-color:rgba(220,187,112,.75);color:#f7efdc}
+/* 1 January 2027: safekeeping. Undo and Redo always in the head; where her changes go, said under them; comparing two versions, a bar at the
+   foot of the window that turns the page from one to the other; by Day on the paper, by Night on the dark */
+.ops-undo{margin:8px 0 4px}
+.ops-note{margin:4px 0 0;font:500 12.5px/1.45 var(--ft,Georgia,serif);color:var(--ink-2)}
+#opsCmp{position:fixed;z-index:2147483000;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:calc(100vw - 32px);
+  padding:10px 14px;border-radius:16px;background:var(--card,#fffdf8);color:var(--ink-1);border:1px solid rgba(156,116,41,.55);box-shadow:0 12px 30px -14px rgba(40,22,68,.45)}
+#opsCmp b{font:600 13px/1.3 var(--ft,Georgia,serif);margin-right:4px}
+#opsCmp .key[aria-pressed="true"]{background:linear-gradient(180deg,rgba(176,134,52,.16),rgba(176,134,52,.30));border-color:rgba(156,116,41,.7);font-weight:700}
+:root[data-theme="night"] #opsCmp,:root[data-theme="dark"] #opsCmp{background:#1f1b29;color:#f3eefb;border-color:rgba(220,187,112,.55);box-shadow:0 12px 30px -12px rgba(0,0,0,.7)}
+:root[data-theme="night"] #opsCmp .key[aria-pressed="true"],:root[data-theme="dark"] #opsCmp .key[aria-pressed="true"]{background:linear-gradient(180deg,rgba(220,187,112,.30),rgba(220,187,112,.16));border-color:rgba(220,187,112,.75);color:#f7efdc}
