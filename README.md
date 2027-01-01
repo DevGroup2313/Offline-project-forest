@@ -17,6 +17,10 @@ the hall and its five apps, and opens with no connection:
 How they are made, and how each is installed: `the-offline-project-app/README.md`. The releases named Lucerna on the same
 page are an older app of November 2026, not The Offline Project.
 
+**Build 18 (1 January 2027): the Author key always says Author.** On a phone the key had shrunk to a bare pen; it now keeps its
+word at every width, and the tests check it is in sight, pressable and labelled on a Mac, a small window, an iPad, a Fire
+tablet and an iPhone.
+
 **Build 17 (1 January 2027): two ways of editing, your choice.** At the top of the Author Studio, Editing rules offers
 **Strict**, as the studio always was: every change goes straight into the version that is open, the main one too, and a
 deletion is final; the studio opens in Strict. And **Flexible**: every change goes into a copy, with Undo, Redo, History,

@@ -107,6 +107,13 @@ const ok = (c, what, got) => { if (c) { pass++; console.log('PASS', what); } els
   await open();
   const kept = await p.evaluate(() => ({ versions: JSON.parse(localStorage.getItem('op:author:versions') || '[]').length, archive: Object.keys(JSON.parse(localStorage.getItem('op:author:archive') || '{}')).length, hist: !!localStorage.getItem('op:author:hist:main') }));
   ok(kept.versions >= 2 && kept.archive >= 2 && kept.hist, 'every version, every change and every history kept on this device', kept);
+  // 8. the Author key in sight and labelled at every size her apps open at: a Mac, a small window, an iPad, a Fire tablet and an iPhone
+  const { devices } = require('playwright');
+  for (const [name, o] of [['Mac', { viewport: { width: 1440, height: 900 } }], ['small window', { viewport: { width: 1024, height: 700 } }], ['iPad', devices['iPad (gen 7)']], ['Fire tablet', { viewport: { width: 800, height: 1280 }, isMobile: true, hasTouch: true }], ['iPhone', devices['iPhone 13']]]) {
+    const c2 = await b.newContext(o); const q = await c2.newPage(); await q.goto(url, { waitUntil: 'load' }); await q.waitForFunction(() => !!window.__opHall && !!document.getElementById('authorKey'), null, { timeout: 90000 }); await q.waitForTimeout(800);
+    const k = await q.evaluate(() => { const e = document.getElementById('authorKey'), r = e.getBoundingClientRect(), w = e.querySelector('.word'); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { inView: r.width > 0 && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight, pressable: !!hit && (hit === e || e.contains(hit)), word: w && getComputedStyle(w).display !== 'none' ? w.textContent.trim() : '' }; });
+    ok(k.inView && k.pressable && k.word === 'Author', 'the Author key in sight, pressable and labelled on ' + name, k); await c2.close(); }
   ok(errs.length === 0, 'no page error', errs.slice(0, 3));
   await b.close(); console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('FAILED', e.message); process.exit(2); });

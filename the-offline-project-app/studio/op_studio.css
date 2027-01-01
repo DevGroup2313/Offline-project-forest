@@ -120,3 +120,8 @@ html.ops-picking #main *,html.ops-picking #foot *{cursor:crosshair !important}
 .ops-mode .hint{margin-right:2px}
 .ops-mode .key[aria-pressed="true"]{transform:translateY(-2px);background:linear-gradient(180deg,rgba(176,134,52,.16),rgba(176,134,52,.30));border-color:rgba(156,116,41,.7);color:var(--ink-1);font-weight:700}
 :root[data-theme="night"] .ops-mode .key[aria-pressed="true"],:root[data-theme="dark"] .ops-mode .key[aria-pressed="true"]{background:linear-gradient(180deg,rgba(220,187,112,.30),rgba(220,187,112,.16));border-color:rgba(220,187,112,.75);color:#f7efdc}
+
+/* 1 January 2027: the Author key keeps its word at every width. On a phone the hall hides the small keys' words (.key.sm .word, under 640 px);
+   the Author key is never left a bare pen. Her words (1 January 2027): "You hid the Author Studio in your last build and it was really hard to
+   find ... please make sure that this does not happen again." */
+@media (max-width:640px){#authorKey .word{display:inline}#authorKey svg{margin-right:6px}}
