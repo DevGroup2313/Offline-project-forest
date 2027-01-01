@@ -17,6 +17,10 @@ the hall and its five apps, and opens with no connection:
 How they are made, and how each is installed: `the-offline-project-app/README.md`. The releases named Lucerna on the same
 page are an older app of November 2026, not The Offline Project.
 
+**Build 19 (1 January 2027): the Author Studio in every language.** The studio now speaks the language the hall is in:
+English (UK) and (US), French, Kreyòl, Spanish, Portuguese, Italian, Dutch and German, its Author key too. The translations
+were made by Claude; a native reader should check them, Kreyòl above all.
+
 **Build 18 (1 January 2027): the Author key always says Author.** On a phone the key had shrunk to a bare pen; it now keeps its
 word at every width, and the tests check it is in sight, pressable and labelled on a Mac, a small window, an iPad, a Fire
 tablet and an iPhone.

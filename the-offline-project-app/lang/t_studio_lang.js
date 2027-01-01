@@ -52,6 +52,19 @@ const ok = (c, what, got) => { if (c) { pass++; console.log('PASS', what); } els
   await p.reload({ waitUntil: 'load' }); await p.waitForFunction(() => !!window.__opHall && !!window.__opTabs, null, { timeout: 90000 }); await p.waitForTimeout(1200);
   await choose('es');
   ok(/Una frase inventada/.test(await lede()), 'after the page opens again, the Spanish edit is still there');
+  // the studio speaks the hall's language too (1 January 2027): its title, its Author key and its editing rules, in each language
+  const WANT = { es: ['Estudio del autor', 'Autor', 'Reglas de edición'], de: ['Autorenstudio', 'Autor', 'Bearbeitungsregeln'], ht: ['Atelye Otè', 'Otè', 'Règ pou modifye'],
+    pt: ['Estúdio do autor', 'Autor', 'Regras de edição'], it: ['Studio dell’autore', 'Autore', 'Regole di modifica'], nl: ['Auteursstudio', 'Auteur', 'Bewerkingsregels'],
+    fr: null, 'en-US': ['Author Studio', 'Author', 'Editing rules'], en: ['Author Studio', 'Author', 'Editing rules'] };
+  if (!(await p.evaluate(() => !document.getElementById('opStudio').hidden))) { await p.click('#authorKey'); await p.waitForTimeout(500); }
+  for (const l of Object.keys(WANT)) { if (!WANT[l]) continue; await choose(l); await p.waitForTimeout(900);
+    const got = await p.evaluate(() => [(document.querySelector('#opStudio h2') || {}).textContent || '', (document.querySelector('#authorKey .word') || {}).textContent || '',
+      ((document.querySelector('#opStudio .ops-mode .hint') || {}).textContent || '').replace(/:$/, '')]);
+    ok(got[0].trim() === WANT[l][0] && got[1].trim() === WANT[l][1] && got[2].trim() === WANT[l][2], 'the studio speaks ' + l + ': ' + got.join(' · '), got); }
+  await choose('en-US'); await p.evaluate(() => { const k = [...document.querySelectorAll('#opStudio .ops-tabs .key')].find(x => x.textContent.trim() === 'Look'); if (k) k.click(); }); await p.waitForTimeout(400);
+  const us = await p.evaluate(() => { const t = document.getElementById('opStudio').textContent; return { colors: /Colors/.test(t), colours: /Colours/.test(t) }; });
+  ok(us.colors && !us.colours, 'in English (US) the studio writes Colors, in its own spelling', us);
+  await choose('en');
   ok(errs.length === 0, 'no page error', errs.slice(0, 3));
   await b.close(); console.log(pass + ' passed, ' + fail + ' failed'); process.exit(fail ? 1 : 0);
 })();
