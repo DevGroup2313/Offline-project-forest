@@ -2,11 +2,11 @@ THE OFFLINE PROJECT  |  Copyright (c) 2026 Yannie D. Forest. All rights reserved
 NO LICENCE IS GRANTED. See LICENCE.txt.
 
 The Offline Project, its apps for every device
-Pass: 19
-Stamp: op19
-Build: 2027-01-01
+Pass: 20
+Stamp: op20
+Build: 2027-01-02
 Carries: the hall of the site, with each app's committee demo where it has one: Carpe Diem 1123 (no access code), The Forge 677 (FG-4DU782)
-and Ingenium 9.16 (IN-YMBQY5); Inkwell 7.57, and Clavis 224 (its committee demo, CV-JSZVXD); the hall without Inkwell carries the same.
+and Ingenium 9.19 (IN-YMBQY5); Inkwell 7.57, and Clavis 224 (its committee demo, CV-JSZVXD); the hall without Inkwell carries the same.
 Since build 3 (30 December 2026): the Offline Project's own Author Studio, opened from Author in the top bar (studio/).
 Since build 4 (30 December 2026): with Author open, a click on any words writes in them where they are; the hall's parts are tabs in its top bar.
 Since build 6 (30 December 2026): each app's committee demo is the one carried where it has one (Carpe Diem's, from 1122).
@@ -29,3 +29,7 @@ Since build 16 (1 January 2027): the Author Studio keeps every version and every
 Since build 17 (1 January 2027): two editing rules, chosen at the top of the Author Studio: Strict, as it always was (every change straight into the version open, the main one too; a deletion final), the studio's first; and Flexible (build 16's safekeeping, and any version published on its own, as a page or as its changes).
 Since build 18 (1 January 2027): the Author key keeps its word, Author, at every width (on a phone it had shown a bare pen); every build checks the key is in sight, pressable and labelled on a Mac, a small window, an iPad, a Fire tablet and an iPhone.
 Since build 19 (1 January 2027): the Author Studio speaks the hall's language, in all nine choices (its words in studio/words/, laid in by studio/words.py; American English respelt from the English); a copy's history reads Made from the main version.
+Since build 20 (2 January 2027): Ingenium 9.19's committee demo (IN-YMBQY5), made from its released demo edition, with the
+files it keeps beside its page since Ingenium 9.17 (its street of Babylon, its instruments in gold and in silver, its citadel,
+its flowers) beside it in apps/ in both halls, each checked by its length and fingerprint (bring_ingenium.py). The Forge's
+committee demo stays at 677 for now (its 679 follows in a later build).

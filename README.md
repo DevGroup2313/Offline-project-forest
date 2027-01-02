@@ -17,6 +17,12 @@ the hall and its five apps, and opens with no connection:
 How they are made, and how each is installed: `the-offline-project-app/README.md`. The releases named Lucerna on the same
 page are an older app of November 2026, not The Offline Project.
 
+**Build 20 (2 January 2027): Ingenium 9.19.** Ingenium's card opens its committee demo made from Ingenium 9.19's demo edition
+(IN-YMBQY5), with what 9.17 and 9.18 brought to every edition: the heads and their instruments, every instrument in one gold
+with Silver in each head's panel, and the street of Babylon. Their largest parts are kept beside the page in files of their
+own, in `apps/`, each checked as it is read. The other apps are as in build 14: Carpe Diem 1123, The Forge 677 (FG-4DU782),
+Inkwell 7.57 and Clavis 224 (CV-JSZVXD). No access codes.
+
 **Build 19 (1 January 2027): the Author Studio in every language.** The studio now speaks the language the hall is in:
 English (UK) and (US), French, Kreyòl, Spanish, Portuguese, Italian, Dutch and German, its Author key too. The translations
 were made by Claude; a native reader should check them, Kreyòl above all.
